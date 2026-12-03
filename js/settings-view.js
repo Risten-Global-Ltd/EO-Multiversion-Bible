@@ -285,6 +285,9 @@ export function render(host, params, navigate) {
     ['legal/terms.html', 'Terms of use'],
     ['legal/licences.html', 'Scripture licensing'],
     ['legal/faq.html', 'FAQ'],
+    ['bible/', 'Read the Bible online'],
+    ['translations/', 'About the translations'],
+    ['about/', 'About the app'],
   ]) {
     if (single) continue;
     docs.append(el('a', { class: 'btn', href, target: '_blank', rel: 'noopener', text: label }));

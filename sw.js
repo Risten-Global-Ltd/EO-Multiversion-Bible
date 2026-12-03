@@ -7,7 +7,7 @@
  *                is immutable, so once a book is saved it is simply kept.
  */
 const VERSION = 'v1';
-const SHELL = 'eo-shell-v3'; // bumped: app code is now network-first; Scripture cache is kept
+const SHELL = 'eo-shell-v4'; // bumped: app code is now network-first; Scripture cache is kept
 const SCRIPTURE = `eo-scripture-${VERSION}`;
 const KEEP = new Set([SHELL, SCRIPTURE]);
 
@@ -99,17 +99,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigations: network-first, fall back to the cached shell.
+  // Navigations: network-first, fall back to the cached shell. Only the app's own
+  // front page is remembered as the shell; the reading pages and legal pages
+  // (/bible/…, /legal/…) must never replace it, or going offline would open them
+  // instead of the app.
   if (request.mode === 'navigate') {
+    const isShell = url.pathname === '/' || url.pathname === '/index.html';
     event.respondWith((async () => {
       try {
         const res = await fetch(request);
-        const cache = await caches.open(SHELL);
-        cache.put('index.html', res.clone());
+        if (isShell && res.ok) {
+          const cache = await caches.open(SHELL);
+          cache.put('index.html', res.clone());
+        }
         return res;
       } catch {
         const cache = await caches.open(SHELL);
-        return (await cache.match('index.html')) || (await cache.match('./')) ||
+        return (await cache.match(request)) || (await cache.match('index.html')) || (await cache.match('./')) ||
           new Response('EO Multiversion Bible is offline and has not been installed yet.', {
             status: 503, headers: { 'Content-Type': 'text/plain' },
           });

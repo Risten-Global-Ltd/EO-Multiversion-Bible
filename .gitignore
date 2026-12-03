@@ -2,3 +2,9 @@
 node_modules/
 .vercel
 *.log
+
+# Reading pages are generated on every deploy by scripts/build-pages.mjs; never commit them.
+/bible/
+/about/
+/how-to-use/
+/translations/

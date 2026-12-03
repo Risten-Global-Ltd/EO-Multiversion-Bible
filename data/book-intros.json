@@ -1,0 +1,1060 @@
+{
+ "GEN": {
+  "author": "Traditionally Moses",
+  "date": "Composed over a long period; traditionally placed in the 15th–13th century BC",
+  "summary": "Genesis is the book of beginnings: of the world, of humanity, of sin and of the family through which the rest of the Bible unfolds. It moves from creation and the Flood to the calling of Abraham and the stories of Isaac, Jacob and Joseph.",
+  "themes": [
+   "Creation and human purpose",
+   "The fall and its consequences",
+   "Covenant promise to Abraham",
+   "God working through flawed families"
+  ],
+  "outline": [
+   "Creation, fall and Flood (chapters 1–11)",
+   "Abraham and Sarah (12–25)",
+   "Isaac and Jacob (25–36)",
+   "Joseph in Egypt (37–50)"
+  ]
+ },
+ "EXO": {
+  "author": "Traditionally Moses",
+  "date": "Traditionally placed in the 15th–13th century BC",
+  "summary": "Exodus tells of Israel's rescue from slavery in Egypt, the crossing of the sea and the covenant made at Sinai. It ends with the building of the tabernacle, the tent where God's presence dwelt among his people.",
+  "themes": [
+   "Deliverance from slavery",
+   "The covenant and the law",
+   "God's presence among his people",
+   "Worship and obedience"
+  ],
+  "outline": [
+   "Slavery and the call of Moses (1–4)",
+   "The plagues and Passover (5–13)",
+   "Sea crossing and wilderness (14–18)",
+   "Sinai and the tabernacle (19–40)"
+  ]
+ },
+ "LEV": {
+  "author": "Traditionally Moses",
+  "date": "Traditionally placed in the 15th–13th century BC",
+  "summary": "Leviticus is the priests' handbook for a holy people. It sets out the sacrifices, the duties of the priesthood, the laws of purity and the festivals that shaped Israel's worship and daily life.",
+  "themes": [
+   "Holiness",
+   "Sacrifice and atonement",
+   "The Day of Atonement",
+   "Loving one's neighbour"
+  ],
+  "outline": [
+   "Offerings (1–7)",
+   "Priests ordained (8–10)",
+   "Clean and unclean (11–15)",
+   "Atonement and holy living (16–27)"
+  ]
+ },
+ "NUM": {
+  "author": "Traditionally Moses",
+  "date": "Traditionally placed in the 15th–13th century BC",
+  "summary": "Numbers follows Israel through forty years in the wilderness, from the census at Sinai to the edge of the promised land. It records both faithfulness and repeated rebellion, and God's patience through both.",
+  "themes": [
+   "Wandering and testing",
+   "Complaint and rebellion",
+   "God's faithfulness",
+   "Preparing a new generation"
+  ],
+  "outline": [
+   "Counting and organising the camp (1–10)",
+   "Rebellion and judgment (11–20)",
+   "Journey to Moab (21–25)",
+   "Preparations to enter the land (26–36)"
+  ]
+ },
+ "DEU": {
+  "author": "Traditionally Moses",
+  "date": "Traditionally placed in the 15th–13th century BC",
+  "summary": "Deuteronomy records Moses' farewell addresses on the plains of Moab. He reminds a new generation of what God has done, restates the law and urges them to love and obey the Lord before they enter the land.",
+  "themes": [
+   "Remember what God has done",
+   "Love the Lord with all your heart",
+   "Blessing and curse",
+   "Renewal of the covenant"
+  ],
+  "outline": [
+   "Looking back (1–4)",
+   "The law restated (5–26)",
+   "Covenant blessings and curses (27–30)",
+   "Moses' final words and death (31–34)"
+  ]
+ },
+ "JOS": {
+  "author": "Traditionally Joshua",
+  "date": "Traditionally placed in the 13th–12th century BC",
+  "summary": "Joshua describes Israel's entry into Canaan under Moses' successor, from the crossing of the Jordan to the division of the land among the tribes. It closes with a call to serve the Lord faithfully.",
+  "themes": [
+   "God's promise fulfilled",
+   "Courage and obedience",
+   "Inheritance of the land",
+   "Choosing whom to serve"
+  ],
+  "outline": [
+   "Crossing the Jordan (1–5)",
+   "Conquest (6–12)",
+   "Dividing the land (13–22)",
+   "Joshua's farewell (23–24)"
+  ]
+ },
+ "JDG": {
+  "author": "Unknown; Jewish tradition names Samuel",
+  "date": "Events of roughly the 12th–11th century BC",
+  "summary": "Judges covers the unsettled centuries between Joshua and the kings. Again and again Israel drifts from God, suffers, cries out and is rescued by a judge, such as Deborah, Gideon or Samson, only for the cycle to restart.",
+  "themes": [
+   "The cycle of sin and rescue",
+   "The need for faithful leadership",
+   "Moral confusion",
+   "God's mercy toward a stubborn people"
+  ],
+  "outline": [
+   "Incomplete conquest (1–2)",
+   "The cycle of judges (3–16)",
+   "Disorder in Israel (17–21)"
+  ]
+ },
+ "RUT": {
+  "author": "Unknown; traditionally Samuel",
+  "date": "Set in the time of the judges",
+  "summary": "Ruth is a short story of loyalty and redemption. A foreign widow, Ruth, stays with her mother-in-law Naomi, finds protection and a husband in Boaz and becomes an ancestor of King David.",
+  "themes": [
+   "Loyalty and kindness",
+   "Redemption",
+   "God's quiet care",
+   "Welcome of the outsider"
+  ],
+  "outline": [
+   "Loss in Moab (1)",
+   "Gleaning in Boaz's field (2)",
+   "Ruth's request (3)",
+   "Redemption and marriage (4)"
+  ]
+ },
+ "1SA": {
+  "author": "Unknown; traditionally Samuel, Nathan and Gad",
+  "date": "Covers roughly the 11th century BC",
+  "summary": "First Samuel traces Israel's change from rule by judges to kingship. It follows Samuel, the first king Saul's decline and the rise of David, whom God chose to replace him.",
+  "themes": [
+   "Who truly rules Israel",
+   "Obedience over ritual",
+   "God looks at the heart",
+   "Faith and rivalry"
+  ],
+  "outline": [
+   "Samuel's birth and ministry (1–7)",
+   "Saul made king (8–15)",
+   "David's rise (16–20)",
+   "David on the run and Saul's end (21–31)"
+  ]
+ },
+ "2SA": {
+  "author": "Unknown; traditionally Nathan and Gad",
+  "date": "Covers roughly 1010–970 BC",
+  "summary": "Second Samuel tells of David's reign: his crowning, the capture of Jerusalem, God's covenant promise to him and the great sin that brought trouble on his household.",
+  "themes": [
+   "God's covenant with David",
+   "Power and failure",
+   "Repentance and consequences",
+   "Kingdom and family"
+  ],
+  "outline": [
+   "David becomes king (1–5)",
+   "The covenant (6–10)",
+   "Sin with Bathsheba (11–12)",
+   "Family crisis and rebellion (13–24)"
+  ]
+ },
+ "1KI": {
+  "author": "Unknown; Jewish tradition names Jeremiah",
+  "date": "Covers roughly 970–850 BC",
+  "summary": "First Kings follows the story from Solomon's wisdom and the building of the temple to the division of the kingdom and the prophet Elijah's confrontation with Ahab. Faithfulness to God decides each king's legacy.",
+  "themes": [
+   "Wisdom and its loss",
+   "The temple",
+   "A divided kingdom",
+   "Prophets and idolatry"
+  ],
+  "outline": [
+   "Solomon (1–11)",
+   "The kingdom divides (12–16)",
+   "Elijah and Ahab (17–22)"
+  ]
+ },
+ "2KI": {
+  "author": "Unknown; Jewish tradition names Jeremiah",
+  "date": "Covers roughly 850–560 BC",
+  "summary": "Second Kings records the long decline of both kingdoms. It tells of Elisha, a handful of reforming kings and finally the fall of Samaria to Assyria and of Jerusalem to Babylon.",
+  "themes": [
+   "Judgment and exile",
+   "Prophetic warning",
+   "Occasional reform",
+   "God's patience"
+  ],
+  "outline": [
+   "Elijah's departure and Elisha (1–8)",
+   "Israel's decline and fall (9–17)",
+   "Judah's last kings (18–25)"
+  ]
+ },
+ "1CH": {
+  "author": "Unknown; traditionally Ezra",
+  "date": "Written after the exile, roughly 5th century BC",
+  "summary": "First Chronicles retells Israel's story for a people returning from exile. It begins with genealogies from Adam, then concentrates on David, his preparations for the temple and the priests and Levites who served in worship.",
+  "themes": [
+   "Identity and heritage",
+   "Worship at the centre",
+   "David's legacy",
+   "Hope after exile"
+  ],
+  "outline": [
+   "Genealogies (1–9)",
+   "David's kingship (10–21)",
+   "Preparing the temple (22–29)"
+  ]
+ },
+ "2CH": {
+  "author": "Unknown; traditionally Ezra",
+  "date": "Written after the exile, roughly 5th century BC",
+  "summary": "Second Chronicles follows Solomon's temple and the kings of Judah to the exile. It emphasises repentance: when kings seek the Lord, the nation flourishes. It ends with the decree of Cyrus allowing a return.",
+  "themes": [
+   "Temple and worship",
+   "Seeking God",
+   "Reform and revival",
+   "Return from exile"
+  ],
+  "outline": [
+   "Solomon and the temple (1–9)",
+   "The kings of Judah (10–36)"
+  ]
+ },
+ "EZR": {
+  "author": "Traditionally Ezra",
+  "date": "Covers roughly 538–458 BC",
+  "summary": "Ezra describes the first returns of Jewish exiles from Babylon, the rebuilding of the temple under Zerubbabel and Ezra's own mission to teach the law and renew the community.",
+  "themes": [
+   "Return and rebuilding",
+   "Opposition and perseverance",
+   "The law taught",
+   "Purity of the community"
+  ],
+  "outline": [
+   "First return and the temple (1–6)",
+   "Ezra's journey and reforms (7–10)"
+  ]
+ },
+ "NEH": {
+  "author": "Traditionally Nehemiah",
+  "date": "Covers roughly 445–430 BC",
+  "summary": "Nehemiah, cupbearer to the Persian king, returns to Jerusalem to rebuild its walls despite opposition. The book ends with the people's renewed commitment to God's law.",
+  "themes": [
+   "Prayer and action",
+   "Leadership under pressure",
+   "Community rebuilding",
+   "Covenant renewal"
+  ],
+  "outline": [
+   "Nehemiah's call (1–2)",
+   "Rebuilding the walls (3–7)",
+   "Reading the law and renewal (8–10)",
+   "Reforms (11–13)"
+  ]
+ },
+ "EST": {
+  "author": "Unknown",
+  "date": "Set in the Persian period, about the 5th century BC",
+  "summary": "Esther is the story of a Jewish queen in Persia who risks her life to save her people from a plot to destroy them. God is never named in the book, yet his care is seen throughout.",
+  "themes": [
+   "Courage",
+   "Hidden providence",
+   "Reversal of fortunes",
+   "Identity under threat"
+  ],
+  "outline": [
+   "Esther becomes queen (1–2)",
+   "Haman's plot (3–4)",
+   "Esther's plan and the reversal (5–8)",
+   "Purim established (9–10)"
+  ]
+ },
+ "JOB": {
+  "author": "Unknown",
+  "date": "Set in the patriarchal age; date of writing uncertain",
+  "summary": "Job asks why the righteous suffer. After Job loses family, wealth and health, his friends argue that he must have sinned, but he insists on his innocence. God finally answers, not with explanations but with his own greatness.",
+  "themes": [
+   "Suffering and faith",
+   "The limits of human wisdom",
+   "Honest lament",
+   "God's sovereignty"
+  ],
+  "outline": [
+   "Prologue (1–2)",
+   "Dialogues with friends (3–37)",
+   "God speaks (38–41)",
+   "Restoration (42)"
+  ]
+ },
+ "PSA": {
+  "author": "David wrote many; others include Asaph, the sons of Korah and Moses",
+  "date": "Written over roughly a thousand years",
+  "summary": "Psalms is Israel's songbook and prayer book: 150 poems of praise, thanksgiving, lament, trust and wisdom. It gives words for every season of life, from joy to despair, and has shaped worship ever since.",
+  "themes": [
+   "Praise and thanksgiving",
+   "Lament and honest prayer",
+   "Trust in God's care",
+   "The king and the coming Messiah"
+  ],
+  "outline": [
+   "Book one (1–41)",
+   "Book two (42–72)",
+   "Book three (73–89)",
+   "Book four (90–106)",
+   "Book five (107–150)"
+  ]
+ },
+ "PRO": {
+  "author": "Largely Solomon, with other sages",
+  "date": "Traditionally 10th century BC onward",
+  "summary": "Proverbs gathers short sayings of practical wisdom on speech, work, money, family and character. Its central idea is that the fear of the Lord is where wisdom begins.",
+  "themes": [
+   "Wisdom and folly",
+   "Words and self-control",
+   "Diligence and honesty",
+   "The fear of the Lord"
+  ],
+  "outline": [
+   "Appeals of wisdom (1–9)",
+   "Sayings of Solomon (10–29)",
+   "Words of Agur and Lemuel (30–31)"
+  ]
+ },
+ "ECC": {
+  "author": "Traditionally Solomon",
+  "date": "Traditionally 10th century BC",
+  "summary": "Ecclesiastes is a thoughtful reflection on life \"under the sun\". The Teacher tests pleasure, work and wisdom, finds them fleeting without God, and concludes that life is best received as a gift and lived in reverence.",
+  "themes": [
+   "The limits of earthly achievement",
+   "Time and seasons",
+   "Enjoying God's gifts",
+   "Fear God and keep his commands"
+  ],
+  "outline": [
+   "Everything is fleeting (1–2)",
+   "Times and seasons (3–6)",
+   "Practical wisdom (7–11)",
+   "Remember your Creator (12)"
+  ]
+ },
+ "SNG": {
+  "author": "Traditionally Solomon",
+  "date": "Traditionally 10th century BC",
+  "summary": "The Song of Solomon is a love poem celebrating marriage and desire in vivid imagery. Jewish and Christian readers have also seen in it a picture of God's love for his people.",
+  "themes": [
+   "Married love",
+   "Longing and delight",
+   "Faithfulness",
+   "Love as a picture of God's love"
+  ],
+  "outline": [
+   "Courtship (1–3)",
+   "Wedding (4–5)",
+   "Longing and reunion (5–8)"
+  ]
+ },
+ "ISA": {
+  "author": "Isaiah son of Amoz",
+  "date": "Roughly 740–680 BC",
+  "summary": "Isaiah speaks to Judah in a time of threat from Assyria, warning of judgment and promising comfort. It contains some of the Bible's best-known promises of a coming king and a suffering servant.",
+  "themes": [
+   "God's holiness",
+   "Judgment and comfort",
+   "The coming Messiah",
+   "The suffering servant"
+  ],
+  "outline": [
+   "Judgment and warning (1–39)",
+   "Comfort for the exiles (40–55)",
+   "Restoration and a new creation (56–66)"
+  ]
+ },
+ "JER": {
+  "author": "Jeremiah son of Hilkiah, with Baruch as scribe",
+  "date": "Roughly 627–580 BC",
+  "summary": "Jeremiah, called young, warns Judah for decades that Babylon will overrun it. Often rejected and mistreated, he also speaks of a coming new covenant written on the heart.",
+  "themes": [
+   "Warning and rejection",
+   "Honest struggle with God",
+   "The new covenant",
+   "Hope beyond exile"
+  ],
+  "outline": [
+   "Call and early warnings (1–25)",
+   "Conflict and suffering (26–45)",
+   "Oracles against the nations (46–52)"
+  ]
+ },
+ "LAM": {
+  "author": "Traditionally Jeremiah",
+  "date": "Written after Jerusalem fell in 586 BC",
+  "summary": "Lamentations is a set of five poems mourning the destruction of Jerusalem. It grieves openly yet holds on to the belief that God's mercies are new every morning.",
+  "themes": [
+   "Grief and loss",
+   "Honest lament",
+   "God's steadfast love",
+   "Hope in the dark"
+  ],
+  "outline": [
+   "Five poems of mourning (1–5)"
+  ]
+ },
+ "EZK": {
+  "author": "Ezekiel the priest",
+  "date": "Roughly 593–570 BC",
+  "summary": "Ezekiel, a priest taken to Babylon with the exiles, speaks through vivid visions and acts. He announces Jerusalem's fall, then promises renewal, including the picture of dry bones coming to life.",
+  "themes": [
+   "God's glory and holiness",
+   "Responsibility and judgment",
+   "New life and a new heart",
+   "A restored temple"
+  ],
+  "outline": [
+   "Call and warnings (1–24)",
+   "Oracles against the nations (25–32)",
+   "Hope and restoration (33–48)"
+  ]
+ },
+ "DAN": {
+  "author": "Traditionally Daniel",
+  "date": "Set in the 6th century BC",
+  "summary": "Daniel follows a young Jew serving in the courts of Babylon and Persia. The stories of the fiery furnace and the lions' den are followed by visions of kingdoms rising and falling under God's rule.",
+  "themes": [
+   "Faithfulness under pressure",
+   "God rules over kings",
+   "Visions of the future",
+   "Prayer"
+  ],
+  "outline": [
+   "Stories in exile (1–6)",
+   "Visions of the kingdoms (7–12)"
+  ]
+ },
+ "HOS": {
+  "author": "Hosea son of Beeri",
+  "date": "Roughly 755–715 BC",
+  "summary": "Hosea's marriage to an unfaithful wife becomes a picture of Israel's unfaithfulness to God and of his persistent, forgiving love.",
+  "themes": [
+   "Unfaithfulness and idolatry",
+   "God's relentless love",
+   "Judgment and mercy",
+   "Return to the Lord"
+  ],
+  "outline": [
+   "Hosea's marriage (1–3)",
+   "Charges against Israel (4–13)",
+   "Call to return (14)"
+  ]
+ },
+ "JOL": {
+  "author": "Joel son of Pethuel",
+  "date": "Date uncertain; often placed in the 9th or 5th century BC",
+  "summary": "Joel responds to a devastating plague of locusts by calling the people to repent. He looks ahead to the Day of the Lord and to God pouring out his Spirit on all people.",
+  "themes": [
+   "Repentance",
+   "The Day of the Lord",
+   "Restoration",
+   "The outpouring of the Spirit"
+  ],
+  "outline": [
+   "The locust plague (1)",
+   "Call to repentance (2:1–17)",
+   "God's answer and promise (2:18–3:21)"
+  ]
+ },
+ "AMO": {
+  "author": "Amos, a shepherd and fig grower of Tekoa",
+  "date": "Roughly 760–750 BC",
+  "summary": "Amos, a herdsman from Judah, speaks to prosperous Israel about injustice and empty religion. He calls for justice to roll down like waters.",
+  "themes": [
+   "Justice for the poor",
+   "Empty worship",
+   "Judgment on the nations",
+   "Hope of restoration"
+  ],
+  "outline": [
+   "Judgment on the nations (1–2)",
+   "Sermons against Israel (3–6)",
+   "Visions and promise (7–9)"
+  ]
+ },
+ "OBA": {
+  "author": "Obadiah",
+  "date": "Probably 6th century BC",
+  "summary": "Obadiah is the shortest Old Testament book. It announces judgment on Edom for gloating over Jerusalem's fall and promises that the Lord's kingdom will prevail.",
+  "themes": [
+   "Pride and its fall",
+   "Justice",
+   "The Lord's kingdom"
+  ],
+  "outline": [
+   "Edom's downfall (1–14)",
+   "Day of the Lord and restoration (15–21)"
+  ]
+ },
+ "JON": {
+  "author": "Traditionally Jonah son of Amittai",
+  "date": "Set in the 8th century BC",
+  "summary": "Jonah is sent to warn the great city of Nineveh but runs the other way. After a storm and a great fish he obeys, the city repents and Jonah is left to learn about God's compassion.",
+  "themes": [
+   "God's mercy for all nations",
+   "Obedience and running away",
+   "Repentance",
+   "Prejudice challenged"
+  ],
+  "outline": [
+   "Running from God (1)",
+   "Prayer and rescue (2)",
+   "Nineveh repents (3)",
+   "Jonah's anger and God's answer (4)"
+  ]
+ },
+ "MIC": {
+  "author": "Micah of Moresheth",
+  "date": "Roughly 740–700 BC",
+  "summary": "Micah warns of judgment on corrupt leaders and also promises a ruler from Bethlehem. His summary of what God requires, to do justice, love mercy and walk humbly, is among the best known in the Bible.",
+  "themes": [
+   "Justice and mercy",
+   "Corrupt leadership",
+   "A ruler from Bethlehem",
+   "Walking humbly with God"
+  ],
+  "outline": [
+   "Judgment (1–3)",
+   "Hope for the future (4–5)",
+   "God's case and promise (6–7)"
+  ]
+ },
+ "NAM": {
+  "author": "Nahum of Elkosh",
+  "date": "Probably 7th century BC",
+  "summary": "Nahum announces the coming fall of Nineveh, the Assyrian capital, a word of comfort to those who had suffered under its cruelty. It declares that the Lord is a refuge in trouble.",
+  "themes": [
+   "God's justice",
+   "Comfort for the oppressed",
+   "The fall of tyranny"
+  ],
+  "outline": [
+   "God's power (1)",
+   "The fall of Nineveh (2–3)"
+  ]
+ },
+ "HAB": {
+  "author": "Habakkuk",
+  "date": "Probably late 7th century BC",
+  "summary": "Habakkuk questions God about violence and injustice. The answer is that the righteous will live by faith, and the prophet ends with a song of trust even when everything fails.",
+  "themes": [
+   "Questioning God honestly",
+   "Living by faith",
+   "Justice delayed",
+   "Joy in the Lord"
+  ],
+  "outline": [
+   "First complaint (1:1–11)",
+   "Second complaint (1:12–2:20)",
+   "Prayer of trust (3)"
+  ]
+ },
+ "ZEP": {
+  "author": "Zephaniah",
+  "date": "Roughly 640–620 BC",
+  "summary": "Zephaniah warns of the Day of the Lord against Judah and the nations, then promises that God will gather and rejoice over a humble remnant.",
+  "themes": [
+   "The Day of the Lord",
+   "Humility",
+   "A faithful remnant",
+   "God rejoicing over his people"
+  ],
+  "outline": [
+   "Judgment on Judah (1)",
+   "Call to seek the Lord (2–3:8)",
+   "Promise of restoration (3:9–20)"
+  ]
+ },
+ "HAG": {
+  "author": "Haggai",
+  "date": "About 520 BC",
+  "summary": "Haggai urged the returned exiles to finish rebuilding the temple, which they had neglected while building their own houses.",
+  "themes": [
+   "Priorities",
+   "Encouragement to work",
+   "God's presence"
+  ],
+  "outline": [
+   "Call to rebuild (1)",
+   "Promises of future glory (2)"
+  ]
+ },
+ "ZEC": {
+  "author": "Zechariah son of Berechiah",
+  "date": "About 520–480 BC",
+  "summary": "Zechariah encourages the returned exiles through a series of visions and promises, including the coming of a humble king riding on a donkey.",
+  "themes": [
+   "Encouragement",
+   "Visions of restoration",
+   "The coming king",
+   "God's Spirit"
+  ],
+  "outline": [
+   "Visions (1–6)",
+   "Questions about fasting (7–8)",
+   "Oracles of the coming king (9–14)"
+  ]
+ },
+ "MAL": {
+  "author": "Malachi",
+  "date": "Roughly 5th century BC",
+  "summary": "Malachi is the last Old Testament prophet. He rebukes lax worship and unfaithfulness, and promises a messenger who will prepare the way for the Lord.",
+  "themes": [
+   "Honouring God",
+   "Faithfulness",
+   "Justice",
+   "The messenger who prepares the way"
+  ],
+  "outline": [
+   "God's love and the priests' failures (1–2)",
+   "The coming messenger and the day of the Lord (3–4)"
+  ]
+ },
+ "MAT": {
+  "author": "Traditionally Matthew, the tax collector and apostle",
+  "date": "Probably written in the second half of the 1st century AD",
+  "summary": "Matthew presents Jesus as the promised Messiah and king, the fulfilment of Israel's Scriptures. It gathers his teaching in five great discourses, including the Sermon on the Mount, and ends with the commission to make disciples of all nations.",
+  "themes": [
+   "Jesus as Messiah and king",
+   "The kingdom of heaven",
+   "Teaching and discipleship",
+   "Fulfilment of prophecy"
+  ],
+  "outline": [
+   "Birth and preparation (1–4)",
+   "Sermon on the Mount (5–7)",
+   "Ministry and parables (8–18)",
+   "Journey to the cross (19–27)",
+   "Resurrection and commission (28)"
+  ]
+ },
+ "MRK": {
+  "author": "Traditionally John Mark, associated with Peter",
+  "date": "Probably 1st century AD, often placed around AD 60s",
+  "summary": "Mark is the shortest and most fast-paced Gospel. It moves quickly through Jesus' deeds and focuses on his suffering, death and resurrection, showing that the Messiah comes as a servant.",
+  "themes": [
+   "Jesus the Son of God",
+   "Servanthood and suffering",
+   "The cost of discipleship",
+   "Faith and fear"
+  ],
+  "outline": [
+   "Ministry in Galilee (1–8)",
+   "The road to Jerusalem (8–10)",
+   "Passion week (11–15)",
+   "Resurrection (16)"
+  ]
+ },
+ "LUK": {
+  "author": "Traditionally Luke, a physician and companion of Paul",
+  "date": "Probably 1st century AD, often placed around AD 60s",
+  "summary": "Luke writes an orderly account of Jesus' life, with special attention to the poor, women, outcasts and prayer. Only Luke records parables like the Good Samaritan and the Prodigal Son.",
+  "themes": [
+   "Salvation for all",
+   "Care for the poor and outcast",
+   "Prayer and the Holy Spirit",
+   "Joy"
+  ],
+  "outline": [
+   "Birth and childhood (1–2)",
+   "Galilean ministry (3–9)",
+   "Journey to Jerusalem (9–19)",
+   "Death and resurrection (19–24)"
+  ]
+ },
+ "JHN": {
+  "author": "Traditionally John the apostle",
+  "date": "Probably late 1st century AD",
+  "summary": "John gives a more reflective portrait of Jesus, the Word made flesh. Built around signs and \"I am\" sayings, it was written so readers might believe that Jesus is the Christ and have life in his name.",
+  "themes": [
+   "Jesus as the Word and the Son",
+   "Belief and eternal life",
+   "Light and darkness",
+   "Love"
+  ],
+  "outline": [
+   "The Word (1)",
+   "Signs and sayings (2–12)",
+   "The upper room (13–17)",
+   "Cross and resurrection (18–21)"
+  ]
+ },
+ "ACT": {
+  "author": "Luke",
+  "date": "Probably 1st century AD, often placed in the AD 60s",
+  "summary": "Acts is the sequel to Luke's Gospel. It tells how the Holy Spirit empowered the first believers, how the message spread from Jerusalem to Rome and how Paul became its chief messenger to the Gentiles.",
+  "themes": [
+   "The Holy Spirit",
+   "Witness to the nations",
+   "Courage under persecution",
+   "The church growing"
+  ],
+  "outline": [
+   "Jerusalem (1–7)",
+   "Judea and Samaria (8–12)",
+   "Paul's journeys (13–21)",
+   "Arrest and journey to Rome (21–28)"
+  ]
+ },
+ "ROM": {
+  "author": "Paul",
+  "date": "About AD 57",
+  "summary": "Romans is Paul's most thorough explanation of the gospel: all people are sinners, but God puts them right with himself through faith in Christ. It then turns to life in the Spirit and daily Christian living.",
+  "themes": [
+   "Righteousness by faith",
+   "Grace",
+   "Life in the Spirit",
+   "Israel and the Gentiles"
+  ],
+  "outline": [
+   "Sin and salvation (1–5)",
+   "New life (6–8)",
+   "God's plan for Israel (9–11)",
+   "Living the gospel (12–16)"
+  ]
+ },
+ "1CO": {
+  "author": "Paul",
+  "date": "About AD 55",
+  "summary": "In First Corinthians Paul addresses a gifted but divided church in Corinth, answering questions about unity, morality, worship, spiritual gifts and the resurrection. Chapter 13 is his famous hymn to love.",
+  "themes": [
+   "Unity",
+   "Holiness",
+   "Love above gifts",
+   "The resurrection"
+  ],
+  "outline": [
+   "Divisions (1–4)",
+   "Moral issues (5–7)",
+   "Worship and gifts (8–14)",
+   "The resurrection (15–16)"
+  ]
+ },
+ "2CO": {
+  "author": "Paul",
+  "date": "About AD 56",
+  "summary": "Second Corinthians is Paul's most personal letter. He defends his ministry, explains his sufferings and urges generosity, showing that God's power is made perfect in weakness.",
+  "themes": [
+   "Strength in weakness",
+   "Reconciliation",
+   "Generous giving",
+   "Authentic ministry"
+  ],
+  "outline": [
+   "Comfort and ministry (1–7)",
+   "The collection (8–9)",
+   "Paul's defence (10–13)"
+  ]
+ },
+ "GAL": {
+  "author": "Paul",
+  "date": "Probably AD 48–55",
+  "summary": "Galatians defends the gospel of grace. Paul argues that people are made right with God through faith in Christ, not by keeping the law, and calls believers to live by the Spirit in freedom.",
+  "themes": [
+   "Justification by faith",
+   "Freedom in Christ",
+   "Life by the Spirit",
+   "The danger of adding to the gospel"
+  ],
+  "outline": [
+   "Paul's defence (1–2)",
+   "Faith and the law (3–4)",
+   "Freedom and the Spirit (5–6)"
+  ]
+ },
+ "EPH": {
+  "author": "Paul",
+  "date": "Probably AD 60–62",
+  "summary": "Ephesians describes God's plan to unite all things in Christ. The first half explains what God has done in Christ; the second shows how the church should live in unity, holiness and love.",
+  "themes": [
+   "The church as one body",
+   "Grace",
+   "Unity",
+   "Spiritual armour"
+  ],
+  "outline": [
+   "What God has done (1–3)",
+   "How to live (4–6)"
+  ]
+ },
+ "PHP": {
+  "author": "Paul",
+  "date": "Probably AD 60–62",
+  "summary": "Philippians is a warm letter of thanks written from prison. It is full of joy and encouragement, and includes a famous hymn on the humility of Christ.",
+  "themes": [
+   "Joy in hardship",
+   "Humility",
+   "Partnership in the gospel",
+   "Contentment"
+  ],
+  "outline": [
+   "Paul's situation (1)",
+   "Christ's humility (2)",
+   "Pressing on (3)",
+   "Joy and thanks (4)"
+  ]
+ },
+ "COL": {
+  "author": "Paul",
+  "date": "Probably AD 60–62",
+  "summary": "Colossians stresses that Christ is supreme over all creation and enough for the believer. Paul warns against empty philosophy and urges a life shaped by the risen Christ.",
+  "themes": [
+   "The supremacy of Christ",
+   "Fullness in him",
+   "New life",
+   "Household relationships"
+  ],
+  "outline": [
+   "Christ is supreme (1–2)",
+   "Living in Christ (3–4)"
+  ]
+ },
+ "1TH": {
+  "author": "Paul",
+  "date": "About AD 50–51",
+  "summary": "First Thessalonians encourages a young, persecuted church. Paul reminds them of their faith, hope and love, and comforts them about believers who have died and the return of Christ.",
+  "themes": [
+   "Faith, hope and love",
+   "Encouragement in persecution",
+   "The return of Christ"
+  ],
+  "outline": [
+   "Thanks and reminders (1–3)",
+   "Living to please God and the hope of Christ's return (4–5)"
+  ]
+ },
+ "2TH": {
+  "author": "Paul",
+  "date": "About AD 51–52",
+  "summary": "Second Thessalonians corrects confusion about the Day of the Lord and urges the church to stand firm and keep working rather than waiting idly.",
+  "themes": [
+   "Perseverance",
+   "The Day of the Lord",
+   "Responsible living"
+  ],
+  "outline": [
+   "Encouragement in suffering (1)",
+   "The Day of the Lord (2)",
+   "Steadfastness and work (3)"
+  ]
+ },
+ "1TI": {
+  "author": "Paul",
+  "date": "About AD 62–64",
+  "summary": "First Timothy is advice from Paul to his younger colleague Timothy on leading the church in Ephesus: sound teaching, orderly worship, qualified leaders and godly conduct.",
+  "themes": [
+   "Sound teaching",
+   "Leadership in the church",
+   "Godliness",
+   "Pastoral care"
+  ],
+  "outline": [
+   "Warnings about false teaching (1)",
+   "Worship and leaders (2–3)",
+   "Advice to a leader (4–6)"
+  ]
+ },
+ "2TI": {
+  "author": "Paul",
+  "date": "About AD 64–67",
+  "summary": "Second Timothy is Paul's last letter, written near the end of his life. He urges Timothy to stay faithful, to endure hardship and to hold to the Scriptures.",
+  "themes": [
+   "Faithfulness to the end",
+   "Endurance",
+   "The Scriptures",
+   "Passing on the faith"
+  ],
+  "outline": [
+   "Encouragement (1)",
+   "Endure hardship (2)",
+   "Scripture and the final charge (3–4)"
+  ]
+ },
+ "TIT": {
+  "author": "Paul",
+  "date": "About AD 62–64",
+  "summary": "Titus gives guidance for appointing leaders and shaping church life on the island of Crete, stressing that good works should follow from God's grace.",
+  "themes": [
+   "Good works",
+   "Sound doctrine",
+   "Leadership",
+   "Grace"
+  ],
+  "outline": [
+   "Appointing elders (1)",
+   "Teaching sound doctrine (2)",
+   "Doing good (3)"
+  ]
+ },
+ "PHM": {
+  "author": "Paul",
+  "date": "About AD 60–62",
+  "summary": "Philemon is a short, personal letter asking a Christian slave-owner to welcome back his runaway slave Onesimus as a brother in Christ.",
+  "themes": [
+   "Forgiveness",
+   "Reconciliation",
+   "Brotherhood in Christ"
+  ],
+  "outline": [
+   "Greeting and thanks (1–7)",
+   "Paul's appeal (8–22)",
+   "Closing (23–25)"
+  ]
+ },
+ "HEB": {
+  "author": "Unknown; the author is not named",
+  "date": "Probably before AD 70",
+  "summary": "Hebrews shows that Jesus is greater than the prophets, angels, Moses and the priesthood. It urges believers to hold on and run with endurance, and has a famous chapter on faith.",
+  "themes": [
+   "The superiority of Christ",
+   "Faith",
+   "Perseverance",
+   "A better covenant"
+  ],
+  "outline": [
+   "Christ greater than angels and Moses (1–4)",
+   "Christ the high priest (5–10)",
+   "Faith and endurance (11–13)"
+  ]
+ },
+ "JAS": {
+  "author": "James, traditionally the brother of Jesus",
+  "date": "Probably 1st century AD",
+  "summary": "James is practical wisdom for believers: faith must show itself in actions, in controlled speech, care for the poor and patient endurance.",
+  "themes": [
+   "Faith and works",
+   "Wisdom",
+   "Speech",
+   "Perseverance"
+  ],
+  "outline": [
+   "Trials and wisdom (1)",
+   "Faith that acts (2)",
+   "Tongue and wisdom (3–4)",
+   "Patience and prayer (5)"
+  ]
+ },
+ "1PE": {
+  "author": "Peter",
+  "date": "Probably AD 62–64",
+  "summary": "First Peter encourages scattered believers facing hostility. It calls them to live honourably, to hope in Christ's resurrection and to follow Christ's example in suffering.",
+  "themes": [
+   "Hope in suffering",
+   "Holy living",
+   "Christ's example",
+   "Living as strangers in the world"
+  ],
+  "outline": [
+   "A living hope (1)",
+   "God's people (2)",
+   "Suffering and conduct (3–5)"
+  ]
+ },
+ "2PE": {
+  "author": "Peter",
+  "date": "Probably AD 64–68",
+  "summary": "Second Peter is Peter's last letter, warning against false teachers and urging believers to grow in knowledge and to wait for the Lord's return.",
+  "themes": [
+   "Growth in faith",
+   "False teaching",
+   "The Lord's return"
+  ],
+  "outline": [
+   "Make your calling sure (1)",
+   "False teachers (2)",
+   "The Day of the Lord (3)"
+  ]
+ },
+ "1JN": {
+  "author": "Traditionally John the apostle",
+  "date": "Probably late 1st century AD",
+  "summary": "First John gives assurance to believers by describing the marks of life in God: walking in the light, obeying his commands and, above all, loving one another.",
+  "themes": [
+   "Love",
+   "Light and truth",
+   "Assurance",
+   "Fellowship"
+  ],
+  "outline": [
+   "Walking in the light (1–2)",
+   "Children of God (3–4)",
+   "Assurance of eternal life (5)"
+  ]
+ },
+ "2JN": {
+  "author": "Traditionally John the apostle",
+  "date": "Probably late 1st century AD",
+  "summary": "Second John is a brief letter to a church, urging them to walk in truth and love and to be careful about false teaching.",
+  "themes": [
+   "Truth",
+   "Love",
+   "Discernment"
+  ],
+  "outline": [
+   "Truth and love (1–6)",
+   "Warning (7–13)"
+  ]
+ },
+ "3JN": {
+  "author": "Traditionally John the apostle",
+  "date": "Probably late 1st century AD",
+  "summary": "Third John commends Gaius for his hospitality to travelling teachers, and contrasts him with Diotrephes, who put himself first.",
+  "themes": [
+   "Hospitality",
+   "Truth",
+   "Humility"
+  ],
+  "outline": [
+   "Praise for Gaius (1–8)",
+   "Diotrephes and Demetrius (9–15)"
+  ]
+ },
+ "JUD": {
+  "author": "Jude, traditionally the brother of James and of Jesus",
+  "date": "Probably 1st century AD",
+  "summary": "Jude urges believers to contend for the faith against false teachers, and ends with one of the New Testament's best-known blessings.",
+  "themes": [
+   "Defending the faith",
+   "Warning",
+   "Perseverance"
+  ],
+  "outline": [
+   "The call to contend (1–4)",
+   "Warning examples (5–16)",
+   "Staying faithful (17–25)"
+  ]
+ },
+ "REV": {
+  "author": "Traditionally John",
+  "date": "Probably late 1st century AD",
+  "summary": "Revelation is a vision of Christ's victory, given to encourage churches under pressure. In symbolic language it shows God's judgment on evil and the promise of a new heaven and a new earth.",
+  "themes": [
+   "Christ's victory",
+   "Perseverance",
+   "Worship",
+   "A new creation"
+  ],
+  "outline": [
+   "Letters to seven churches (1–3)",
+   "Visions of heaven and judgment (4–19)",
+   "New heaven and new earth (20–22)"
+  ]
+ }
+}
