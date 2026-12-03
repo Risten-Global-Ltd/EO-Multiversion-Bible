@@ -5,6 +5,7 @@ node_modules/
 
 # Reading pages are generated on every deploy by scripts/build-pages.mjs; never commit them.
 /bible/
-/about/
-/how-to-use/
-/translations/
+/bible.html
+/about.html
+/how-to-use.html
+/translations.html
