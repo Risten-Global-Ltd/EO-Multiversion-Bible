@@ -1,16 +1,16 @@
 /* home.js — the calm entry point.
  *
- * First visit each day: a full-screen greeting with the verse of the day,
- * acknowledged with "Amen" before the dashboard is revealed. Once
- * acknowledged, later visits that same day go straight to the dashboard —
- * the greeting isn't repeated every time the Home tab is tapped, only once
- * a day, keyed to the device's own local calendar date.
+ * Home opens straight onto a "Today" card: the verse of the day and a short
+ * affirmation, side by side as tabs. Nothing blocks the page. "Amen" simply
+ * records that today's reading is done, keyed to the device's own calendar
+ * date, so the card shows it as done for the rest of the day.
  */
 import * as bible from './bible-engine.js';
 import * as settings from './settings.js';
 import * as study from './study.js';
 import * as library from './library.js';
 import * as store from './storage.js';
+import * as audio from './audio.js';
 import { el, clear, icon, toast, shareText, MONOGRAM } from './ui.js';
 
 /* A rota of references, not text. The verse itself is always read from the
@@ -28,22 +28,52 @@ const DAILY = [
   ['JOB', 19, 25], ['PSA', 103, 2], ['ISA', 53, 5], ['LUK', 6, 31], ['2TI', 1, 7],
 ];
 
-const dayIndex = () => {
+const dayOfYear = () => {
   const d = new Date();
   const start = Date.UTC(d.getFullYear(), 0, 0);
-  const day = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - start) / 86400000);
-  return day % DAILY.length;
+  return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - start) / 86400000);
+};
+const dayIndex = () => dayOfYear() % DAILY.length;
+
+/** "Thursday 24th December" */
+function longDate(d = new Date()) {
+  const n = d.getDate();
+  const suffix = (n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+  const weekday = d.toLocaleDateString('en-GB', { weekday: 'long' });
+  const month = d.toLocaleDateString('en-GB', { month: 'long' });
+  return `${weekday} ${n}${suffix} ${month}`;
+}
+
+/* The affirmations are original text, one is shown per day. */
+let affirmationsPromise = null;
+const loadAffirmations = () => (affirmationsPromise ||= fetch('data/affirmations.json')
+  .then((r) => (r.ok ? r.json() : []))
+  .catch(() => []));
+
+/* Webster's marks supplied words in [square brackets]; a reading card looks
+   better without them. */
+const cleanVerse = (t) => String(t || '').replace(/[\[\]]/g, '');
+
+/* In some translations a Psalm's heading ("To the chief Musician… A Psalm of
+   David.") is printed as part of verse 1. The heading is not the verse, so
+   the Today card shows only what follows it. */
+const TITLE_LEAD = /^(?:To the chief Musician[^.]*\.\s*)?(?:(?:A |An |Maschil|Michtam|Shiggaion|Al-taschith)[^.]*\.\s*)?/;
+const stripPsalmTitle = (t, bookId, verse) => {
+  if (bookId === 'PSA') t = t.replace(/^[A-Z]{3,6}\.\s+(?=[A-Z])/, ''); // Psalm 119's Hebrew letter headings
+  if (bookId !== 'PSA' || verse !== 1) return t;
+  const rest = t.replace(TITLE_LEAD, '');
+  return rest.length > 20 ? rest : t;
 };
 
-/* ---- once-a-day greeting gate ---------------------------------------------
- * Keyed to the device's local calendar date, not a session, so dismissing it
- * sticks until a new day genuinely begins. */
+/* ---- Today ----------------------------------------------------------------
+ * Keyed to the device's local calendar date, not a session. The storage key
+ * keeps its original name so a day already acknowledged stays acknowledged. */
 const localDateKey = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
-export const isGreetingDismissed = () => store.get('dailyVerseSeen', null) === localDateKey();
-const dismissGreeting = () => store.set('dailyVerseSeen', localDateKey());
+const amenDone = () => store.get('dailyVerseSeen', null) === localDateKey();
+const markAmen = () => store.set('dailyVerseSeen', localDateKey());
 
 function greeting() {
   const mode = settings.get('greetingMode');
@@ -61,128 +91,160 @@ export async function render(host, params, navigate) {
   host.className = 'view';
   clear(host);
   document.title = 'The EO Multiversion Bible';
-
-  const tr = settings.get('translation');
-
-  host.append(el('header', { class: 'hero' },
-    el('div', { html: MONOGRAM(), style: 'width:4.5rem; margin:0 auto 1rem; color:var(--brand)' }),
-    el('h1', { class: 'wordmark', style: 'font-size:1rem', text: 'EO Multiversion Bible' }),
-    el('div', { class: 'hero__rule', 'aria-hidden': 'true' }),
-    el('p', { class: 'tagline', text: 'Five Translations. One Scripture Library.' })
-  ));
-
-  host.append(await buildDashboard(tr, navigate));
+  host.append(await buildDashboard(settings.get('translation'), navigate));
 }
 
-/* ---- the gate: a full-screen takeover, dismissed only by Amen -------------
- * Exported standalone and shown once per day from the app's boot sequence —
- * before the first route renders, whatever that route turns out to be — so
- * the greeting appears the first time the app is opened each day regardless
- * of which screen someone lands on, not only when that screen is Home.
- */
+async function todayCard(tr, navigate) {
+  const [bookId, chapter, verse] = DAILY[dayIndex()];
+  let verseText = '';
+  try { verseText = await bible.getVerse(tr, bookId, chapter, verse); } catch { verseText = ''; }
+  if (!verseText) {
+    try { verseText = await bible.getVerse('webster', bookId, chapter, verse); } catch { /* offline */ }
+  }
+  verseText = stripPsalmTitle(cleanVerse(verseText), bookId, verse);
 
-export function showGreetingGate() {
-  return new Promise(async (resolve) => {
-    const tr = settings.get('translation');
-    const [bookId, chapter, verse] = DAILY[dayIndex()];
-    let text = '';
-    try { text = await bible.getVerse(tr, bookId, chapter, verse); } catch { text = ''; }
-    if (!text) {
-      try { text = await bible.getVerse('webster', bookId, chapter, verse); } catch { /* offline */ }
-    }
+  const list = await loadAffirmations();
+  const aff = list.length ? list[(dayOfYear() + 7) % list.length] : null;
 
-    const appRoot = document.querySelector('.app');
-    const ref = bible.formatRef(bookId, chapter, verse);
-    const abbr = bible.getTranslation(tr).abbr;
+  const abbr = bible.getTranslation(tr).abbr;
+  const verseRef = bible.formatRef(bookId, chapter, verse);
+  const affRef = aff ? bible.formatRef(aff.ref[0], aff.ref[1], aff.ref[2]) : '';
 
-    // Save keeps the verse in Favourites; Share hands off to the system sheet
-    // (or the clipboard). Neither closes the gate — only Amen does that.
-    const saveBtn = el('button', {
-      class: 'gate__act', id: 'gate-save',
-      onclick: () => {
-        const on = study.toggleFavourite(bookId, chapter, verse, tr);
-        paintSave();
-        toast(on ? 'Saved to favourites' : 'Removed from favourites');
-      },
-    }, el('span', { class: 'gate__act-icon', html: icon('star') }),
-       el('span', { class: 'gate__act-label', text: 'Save' }));
+  let current = 'verse';
 
-    function paintSave() {
-      const on = study.isFavourite(bookId, chapter, verse);
-      saveBtn.setAttribute('aria-pressed', String(on));
-      saveBtn.setAttribute('aria-label',
-        on ? `Remove ${ref} from favourites` : `Save ${ref} to favourites`);
-    }
+  /* actions */
+  const actLabel = (text) => el('span', { class: 'today__act-label', text });
+
+  const listenLabel = actLabel('Listen');
+  const listenBtn = audio.isSupported() ? el('button', {
+    class: 'today__act', 'aria-label': 'Listen', 'aria-pressed': 'false', onclick: onListen,
+  }, el('span', { class: 'today__act-icon', html: icon('speaker') }), listenLabel) : null;
+
+  const saveBtn = el('button', { class: 'today__act', onclick: onSave },
+    el('span', { class: 'today__act-icon', html: icon('star') }), actLabel('Save'));
+
+  const shareBtn = el('button', { class: 'today__act', 'aria-label': 'Share', onclick: onShare },
+    el('span', { class: 'today__act-icon', html: icon('share') }), actLabel('Share'));
+
+  const amenBtn = el('button', { class: 'today__amen', id: 'amen-btn', onclick: onAmen },
+    el('span', { class: 'today__amen-check', html: icon('check'), 'aria-hidden': 'true' }),
+    el('span', { text: 'Amen' }));
+
+  function paintSave() {
+    const on = study.isFavourite(bookId, chapter, verse);
+    saveBtn.setAttribute('aria-pressed', String(on));
+    saveBtn.setAttribute('aria-label', on ? `Remove ${verseRef} from favourites` : `Save ${verseRef} to favourites`);
+  }
+  function paintAmen() {
+    amenBtn.setAttribute('aria-pressed', String(amenDone()));
+    amenBtn.setAttribute('aria-label', amenDone() ? 'Amen. Done for today.' : 'Amen');
+  }
+
+  const currentText = () => (current === 'aff' && aff ? aff.text : `${verseText} ${verseRef}.`);
+
+  let poll = null;
+  function resetListen() {
+    clearInterval(poll); poll = null;
+    if (!listenBtn) return;
+    listenLabel.textContent = 'Listen';
+    listenBtn.setAttribute('aria-pressed', 'false');
+    listenBtn.setAttribute('aria-label', 'Listen');
+  }
+  function onListen() {
+    if (audio.isSpeaking()) { audio.stop(); resetListen(); return; }
+    audio.speakSample(settings.get('readingVoice'), settings.get('readingRate'), currentText());
+    listenLabel.textContent = 'Stop';
+    listenBtn.setAttribute('aria-pressed', 'true');
+    listenBtn.setAttribute('aria-label', 'Stop listening');
+    clearInterval(poll);
+    poll = setInterval(() => {
+      if (!card.isConnected || !audio.isSpeaking()) resetListen();
+    }, 600);
+  }
+  function onSave() {
+    const on = study.toggleFavourite(bookId, chapter, verse, tr);
     paintSave();
+    toast(on ? 'Saved to favourites' : 'Removed from favourites');
+  }
+  async function onShare() {
+    const isAff = current === 'aff' && aff;
+    const title = isAff ? 'Daily affirmation' : verseRef;
+    const body = isAff
+      ? `${aff.text}\n\u2014 ${affRef}`
+      : `\u201c${verseText}\u201d\n\u2014 ${verseRef} (${abbr})`;
+    const result = await shareText(title, `${body}\n\nThe EO Multiversion Bible \u00b7 eobibles.com`);
+    if (result === 'copied') toast('Copied');
+    else if (result === 'failed') toast('Could not share');
+  }
+  function onAmen() {
+    if (!amenDone()) { markAmen(); toast('Amen. Have a blessed day.'); }
+    paintAmen();
+  }
 
-    const shareBtn = el('button', {
-      class: 'gate__act', id: 'gate-share',
-      'aria-label': `Share ${ref}`,
-      onclick: async () => {
-        const result = await shareText(ref, `\u201c${text}\u201d\n\u2014 ${ref} (${abbr})`);
-        if (result === 'copied') toast('Verse copied');
-        else if (result === 'failed') toast('Could not share');
-      },
-    }, el('span', { class: 'gate__act-icon', html: icon('share') }),
-       el('span', { class: 'gate__act-label', text: 'Share' }));
+  /* panel and tabs */
+  const panel = el('div', { class: 'today__panel', id: 'today-panel', role: 'tabpanel' });
+  const tabVerse = el('button', {
+    class: 'today__tab', role: 'tab', id: 'tab-verse', 'aria-controls': 'today-panel',
+    onclick: () => show('verse'),
+  }, 'Verse');
+  const tabAff = aff ? el('button', {
+    class: 'today__tab', role: 'tab', id: 'tab-aff', 'aria-controls': 'today-panel',
+    onclick: () => show('aff'),
+  }, 'Affirmation') : null;
 
-    const backdrop = el('div', {
-      class: 'gate', role: 'alertdialog', 'aria-modal': 'true',
-      'aria-label': `${greeting()}. Verse of the day.`,
-    },
-      el('div', { class: 'gate__inner' },
-        el('div', { html: MONOGRAM(), class: 'gate__mark', 'aria-hidden': 'true' }),
-        el('p', { class: 'gate__eyebrow', text: 'Verse of the day' }),
-        el('h1', { class: 'gate__greeting', text: `${greeting()}.` }),
-        el('div', { class: 'gate__rule', 'aria-hidden': 'true' }),
-        el('p', { class: 'gate__verse', text: text || 'Available once this book has been downloaded.' }),
-        el('p', { class: 'gate__ref', text: `${bible.formatRef(bookId, chapter, verse)} · ${bible.getTranslation(tr).abbr}` }),
-        el('span', { class: 'gate__heart', html: icon('heart'), 'aria-hidden': 'true' }),
-        el('div', { class: 'gate__actions' },
-          saveBtn,
-          el('button', { class: 'amen-btn', id: 'amen-btn', onclick: onAmen }, 'Amen'),
-          shareBtn
-        ),
-        el('p', { class: 'gate__hint', text: 'Tap Amen to continue' })
-      )
-    );
-
-    document.body.append(backdrop);
-    document.body.style.overflow = 'hidden';
-    if (appRoot) appRoot.inert = true;
-    requestAnimationFrame(() => {
-      backdrop.classList.add('is-open');
-      document.getElementById('amen-btn')?.focus();
-    });
-
-    function onAmen() {
-      dismissGreeting();
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const cleanup = () => {
-        backdrop.remove();
-        document.body.style.overflow = '';
-        if (appRoot) appRoot.inert = false;
-        resolve();
-      };
-      if (reduceMotion) { cleanup(); return; }
-      backdrop.classList.add('is-closing');
-      backdrop.addEventListener('transitionend', cleanup, { once: true });
+  function show(which) {
+    if (which !== current) { audio.stop(); resetListen(); }
+    current = which;
+    tabVerse.setAttribute('aria-selected', String(which === 'verse'));
+    tabAff?.setAttribute('aria-selected', String(which === 'aff'));
+    panel.setAttribute('aria-labelledby', which === 'verse' ? 'tab-verse' : 'tab-aff');
+    clear(panel);
+    if (which === 'verse') {
+      panel.append(
+        el('p', { class: 'today__text', text: verseText ? `\u201c${verseText}\u201d` : 'This verse is available once its book has been downloaded.' }),
+        el('p', { class: 'today__ref', text: `${verseRef} \u00b7 ${abbr}` }));
+      saveBtn.hidden = false;
+    } else {
+      panel.append(
+        el('p', { class: 'today__text today__text--aff', text: aff.text }),
+        el('button', {
+          class: 'today__source',
+          onclick: () => navigate(`#/read/${tr}/${aff.ref[0]}/${aff.ref[1]}`),
+        }, `Read ${affRef}`));
+      saveBtn.hidden = true;
     }
-  });
+  }
+
+  const tabs = el('div', { class: 'today__tabs', role: 'tablist', 'aria-label': 'Today\u2019s reading' }, tabVerse);
+  if (tabAff) tabs.append(tabAff);
+
+  const actions = el('div', { class: 'today__actions' });
+  if (listenBtn) actions.append(listenBtn);
+  actions.append(saveBtn, shareBtn, amenBtn);
+
+  const card = el('section', { class: 'today', 'aria-labelledby': 'today-greeting' },
+    el('div', { class: 'today__head' },
+      el('div', {},
+        el('h2', { class: 'today__greeting', id: 'today-greeting', text: `${greeting()}.` }),
+        el('p', { class: 'today__date', text: longDate() })),
+      themeToggle()),
+    el('div', { class: 'today__rule', 'aria-hidden': 'true' }),
+    tabs, panel, actions);
+
+  paintSave();
+  paintAmen();
+  show('verse');
+  return card;
 }
 
 /* ---- the dashboard: a premium overview, revealed once the gate closes ----- */
 async function buildDashboard(tr, navigate) {
   const dashboard = el('div', { id: 'dashboard' });
-  dashboard.append(el('div', { class: 'dash-top' },
-    el('p', { class: 'dash-title', text: 'Dashboard' }),
-    themeToggle()));
+  dashboard.append(await todayCard(tr, navigate));
   dashboard.append(heroCard(tr, navigate));
   dashboard.append(testamentCards(navigate));
   dashboard.append(statGrid(navigate));
-  dashboard.append(libraryCard(navigate));
   dashboard.append(recentSection(navigate));
-  dashboard.append(quickActions(navigate));
   dashboard.append(el('div', { class: 'ad-slot', 'data-slot': 'home', 'aria-hidden': 'true', hidden: true },
     el('span', { class: 'ad-footnote__label', text: 'Advertisement' }),
     el('div', { class: 'ad-slot__body' })));
@@ -252,7 +314,7 @@ function statGrid(navigate) {
 
 function testamentCards(navigate) {
   return el('div', { class: 'section' },
-    el('div', { class: 'section__head' }, el('p', { class: 'eyebrow', text: 'Start reading' })),
+    el('div', { class: 'section__head' }, el('p', { class: 'eyebrow', text: 'Browse the Bible' })),
     el('div', { class: 'stack' },
       ...[library.TESTAMENTS.OT, library.TESTAMENTS.NT].map((t) => {
         const books = bible.booksIn(t.id);
@@ -266,39 +328,6 @@ function testamentCards(navigate) {
             el('span', { class: 'testament__blurb', text: t.blurb })),
           el('span', { class: 'testament__go', html: icon('chevronRight') }));
       })));
-}
-
-const QUICK_ACTIONS = [
-  { icon: 'search', label: 'Search', route: '#/search' },
-  { icon: 'study', label: 'Study', route: '#/study' },
-  { icon: 'plan', label: 'Reading Plans', route: '#/plans' },
-  { icon: 'speaker', label: 'Audio', route: '#/settings?section=audio' },
-  { icon: 'settings', label: 'Settings', route: '#/settings' },
-];
-
-function quickActions(navigate) {
-  return el('div', { class: 'section' },
-    el('div', { class: 'section__head' }, el('p', { class: 'eyebrow', text: 'Explore' })),
-    el('div', { class: 'grid-2' },
-      ...QUICK_ACTIONS.map((a) => el('button', {
-        class: 'quick-action',
-        'aria-label': a.label,
-        onclick: () => navigate(a.route),
-      },
-        el('span', { class: 'quick-action__icon', html: icon(a.icon) }),
-        el('span', { class: 'quick-action__label', text: a.label })))));
-}
-
-function libraryCard(navigate) {
-  return el('div', { class: 'section', style: 'text-align:center' },
-    el('button', {
-      class: 'library-link',
-      'aria-label': 'Open the Bible Library — browse all 66 books',
-      onclick: () => navigate('/library'),
-    }, 'Bible Library'),
-    el('p', { class: 'dash-library-sub',
-              text: `All 66 books, ${bible.TRANSLATIONS.length} translations` })
-  );
 }
 
 function recentSection(navigate) {

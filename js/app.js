@@ -133,7 +133,7 @@ async function route() {
       }
       case 'plans': {
         titleNode.textContent = 'Reading Plans';
-        setNav('#/study');
+        setNav('#/plans');
         plansView.render(outlet, params, navigate);
         break;
       }
@@ -174,6 +174,7 @@ for (const item of navItems) {
   item.addEventListener('click', () => navigate(item.dataset.route));
 }
 document.getElementById('brand-btn')?.addEventListener('click', () => navigate('/'));
+document.getElementById('settings-btn')?.addEventListener('click', () => navigate('/settings'));
 document.getElementById('skip-link')?.addEventListener('click', () => {
   outlet.focus();
   outlet.scrollIntoView({ block: 'start' });
@@ -228,12 +229,9 @@ window.addEventListener('hashchange', () => {
   document.getElementById('splash')?.remove();
   if (typeof window.__EO_BOOTED === 'function') window.__EO_BOOTED();
 
-  // Registered here, before the greeting gate, so it fires the instant the
-  // page loads -- not after someone taps Amen. The gate's `await` genuinely
-  // pauses this function until that tap happens, so anything placed after it
-  // (as this originally was) never runs for a visitor who hasn't dismissed
-  // the gate yet, and never runs at all for an automated scanner that never
-  // taps anything.
+  // Registered as early as possible, before the first route renders, so it
+  // fires the instant the page loads and never waits on anything a visitor
+  // (or an automated scanner) has to do.
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').catch(() => { /* offline support is optional */ });
   }
@@ -247,20 +245,5 @@ window.addEventListener('hashchange', () => {
 
   currentRoute = normalise(location.hash || '/');
 
-  let gateWasShown = false;
-  if (!home.isGreetingDismissed()) {
-    gateWasShown = true;
-    await home.showGreetingGate();
-  }
   await route();
-
-  // Only reveal the dashboard with a scroll + pop if a greeting was actually
-  // just dismissed. A plain repeat visit shouldn't animate every time.
-  const dash = document.getElementById('dashboard');
-  if (dash && gateWasShown) {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    dash.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    dash.classList.add('dash-pop');
-    dash.addEventListener('animationend', () => dash.classList.remove('dash-pop'), { once: true });
-  }
 })();
