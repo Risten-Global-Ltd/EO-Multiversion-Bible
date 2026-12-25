@@ -85,6 +85,7 @@ titleNode.addEventListener('keydown', (e) => {
 async function route() {
   const { segments, params } = parse();
   const view = segments[0] || 'home';
+  document.documentElement.dataset.view = view;
   reader.destroy();
   audio.stop();
   clear(outlet);
@@ -182,7 +183,9 @@ document.getElementById('skip-link')?.addEventListener('click', () => {
 
 /* ---- translation switcher ------------------------------------------------ */
 function updateTranslationButton() {
-  trButton.textContent = bible.getTranslation(settings.get('translation')).abbr;
+  const abbr = bible.getTranslation(settings.get('translation')).abbr;
+  trButton.textContent = abbr;
+  trButton.setAttribute('aria-label', `${abbr}. Change translation. Keeps your place.`);
 }
 
 trButton.addEventListener('click', () => {

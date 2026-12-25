@@ -35,14 +35,14 @@ export function render(host, params, navigate) {
     el('button', { class: 'btn btn--primary', html: icon('search'), 'aria-label': 'Search', onclick: () => run(input.value) }));
 
   const meta = el('p', {
-    style: 'margin-top:.6rem; font-size:.8125rem; color:var(--text-2)',
+    class: 'band__meta',
     text: `Searching ${t.name}. Change translation in Settings.`,
   });
 
   const status = el('div', { style: 'margin-top:1.5rem', role: 'status', 'aria-live': 'polite' });
   const results = el('div');
 
-  host.append(el('h1', { class: 'sr-only', text: 'Search' }), bar, meta, status, results);
+  host.append(el('header', { class: 'band band--search' }, el('h1', { class: 'sr-only', text: 'Search' }), bar, meta), status, results);
 
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') run(input.value); });
 

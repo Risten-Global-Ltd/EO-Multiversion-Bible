@@ -9,13 +9,11 @@ export function render(host, params, navigate) {
   clear(host);
   document.title = 'Reading Plans \u00b7 The EO Multiversion Bible';
 
-  host.append(el('p', { class: 'eyebrow', text: 'Reading plans' }));
-  host.append(el('h1', {
-    style: 'font-family:var(--serif); font-size:1.75rem; font-weight:550; margin:.35rem 0 .5rem; letter-spacing:-.01em',
-    text: 'A plan, not a race',
-  }));
-  host.append(el('p', { style: 'color:var(--text-2); font-size:.9375rem; margin-bottom:1.5rem; max-width:34rem',
-    text: 'Miss a day and pick up where you left off \u2014 nothing here tracks a streak or scolds you for a gap.' }));
+  host.append(el('header', { class: 'band' },
+    el('p', { class: 'eyebrow', text: 'Reading plans' }),
+    el('h1', { class: 'page-title', text: 'A plan, not a race' }),
+    el('p', { class: 'page-sub',
+      text: 'Miss a day and pick up where you left off \u2014 nothing here tracks a streak or scolds you for a gap.' })));
 
   const state = plans.active();
   if (state) host.append(activeCard(state, host, navigate));

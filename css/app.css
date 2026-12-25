@@ -518,7 +518,7 @@ button.card:active { transform: scale(.99); }
 }
 
 /* signature: chapter opening plate */
-.plate { margin: var(--sp-5) 0 var(--sp-6); text-align: center; }
+.plate { margin: 0 0 var(--sp-3); text-align: left; }
 .plate__book {
   font-family: var(--sans); font-size: .6875rem; font-weight: 650;
   letter-spacing: .28em; text-transform: uppercase; color: var(--text-2);
@@ -543,14 +543,14 @@ button.card:active { transform: scale(.99); }
   font-size: var(--reading-size);
   line-height: var(--reading-leading);
   color: var(--text);
-  text-align: justify; text-justify: inter-word; hyphens: auto;
-}
-/* Poetry keeps its own line breaks -- justifying them would stretch
-   deliberately short lines to fill the width and destroy the structure. */
-.v--poetic, .ln { text-align: left; hyphens: none; }  letter-spacing: .002em;
+  /* Left-aligned: justified text opened wide gaps between words on a phone. */
+  text-align: left; hyphens: manual;
+  letter-spacing: .002em;
   font-variation-settings: 'opsz' 16;
   hanging-punctuation: first last;
 }
+/* Poetry keeps its own line breaks. */
+.v--poetic, .ln { text-align: left; hyphens: none; }
 .scripture p { margin: 0 0 var(--sp-4); }
 
 .heading {
@@ -1098,7 +1098,7 @@ input[type='range'] {
 .sheet--goto .book-row__name { color: var(--accent); }
 .sheet--goto .book-row[aria-current='true'] .book-row__name { font-weight: 700; }
 .book-link {
-  display: inline-flex; align-items: center; gap: .3rem; margin: .25rem 0 0; padding: .5rem 0;
+  display: inline-flex; align-items: center; gap: .3rem; margin: .25rem 0 0; padding: .5rem 0; min-height: var(--target);
   font-size: .9375rem; font-weight: 650; color: var(--accent);
   text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
@@ -1149,3 +1149,74 @@ input[type='range'] {
 .row div:has(> select) > select { flex: 1 1 auto; }
 .row div:has(> select) > .btn { flex: none; }
 .speed-control--compact { margin-bottom: 1rem; }
+
+/* ==========================================================================
+   Phase 3: navy header, title bands, compact reader controls
+   Navy shares (390 px phone): reader ~15% (header and bar only), other
+   screens ~30% (header, title band and bar). Home keeps its ivory header
+   because the Today card already carries the navy.
+   ========================================================================== */
+
+/* -- navy header on every screen except Home -- */
+html[data-view]:not([data-view='home']) .topbar {
+  background: var(--nav-bg); color: var(--nav-fg-on);
+  border-bottom-color: var(--nav-line);
+}
+html[data-view]:not([data-view='home']) .topbar .icon-btn { color: var(--nav-fg); }
+html[data-view]:not([data-view='home']) .topbar .icon-btn:hover,
+html[data-view]:not([data-view='home']) .topbar .icon-btn:active { background: rgba(255,255,255,.08); color: var(--nav-fg-on); }
+html[data-view]:not([data-view='home']) .topbar__brand { color: var(--nav-fg-on); }
+html[data-view]:not([data-view='home']) .topbar .topbar__tr {
+  background: transparent; color: var(--nav-fg-on); border: 1px solid #5B6B88;
+}
+html[data-view]:not([data-view='home']) .topbar .topbar__tr:hover:not(:disabled) { border-color: var(--gold); }
+html[data-view]:not([data-view='home']) .topbar__title[data-goto]:hover { background: rgba(255,255,255,.08); }
+html[data-view]:not([data-view='home']) .topbar :focus-visible { outline-color: var(--gold); }
+
+/* -- title band: sits directly under the header and carries the screen's own title -- */
+.band {
+  position: relative;
+  margin: calc(-1 * var(--sp-5)) calc(-1 * var(--sp-4)) var(--sp-5);
+  padding: var(--sp-3) var(--sp-4) var(--sp-6);
+  min-height: 8.5rem; display: flex; flex-direction: column; justify-content: flex-end;
+  background: var(--nav-bg); color: var(--nav-fg-on);
+  box-shadow: 0 0 0 100vmax var(--nav-bg);
+  clip-path: inset(0 -100vmax);
+}
+.band .eyebrow { color: #A9B4C6; }
+.band .page-title { color: var(--nav-fg-on); margin-top: .35rem; }
+.band .page-sub { color: #A9B4C6; font-size: var(--fs-14); max-width: 34rem; }
+.band .back { color: var(--nav-fg-on); margin-bottom: .25rem; }
+.band .back:hover { color: var(--gold); }
+.band :focus-visible { outline-color: var(--gold); }
+.band--search { padding-top: var(--sp-4); min-height: 0; justify-content: flex-start; }
+.band__meta { margin-top: .6rem; font-size: var(--fs-14); color: #A9B4C6; }
+.band .searchbar input { background: var(--white); color: #0B1529; border-color: transparent; min-height: var(--target); }
+.band .searchbar input::placeholder { color: #536176; opacity: 1; }
+.band .searchbar .btn--primary { background: var(--gold); border-color: var(--gold); color: #0B1529; min-height: var(--target); min-width: var(--target); }
+@media (min-width: 62rem) {
+  /* beside the side rail the band is a navy panel inside the column, not full-bleed */
+  .band {
+    margin: 0 0 var(--sp-5); padding: var(--sp-5);
+    border-radius: var(--radius-surf);
+    box-shadow: none; clip-path: none;
+  }
+}
+
+/* -- reader: compact plate, one-line controls, 44 px targets -- */
+.plate { display: flex; align-items: baseline; gap: var(--sp-3); padding-top: var(--sp-1); }
+.plate__book { letter-spacing: .2em; }
+.plate__num { font-size: 2.5rem; margin-top: 0; line-height: 1; }
+.plate__rule { display: none; }
+.plate__tr { margin: 0 0 0 auto; }
+.reader .tools { gap: var(--sp-2); margin-bottom: var(--sp-4); }
+.tools .version-trigger__hint, .tools .goto-trigger__text br, .tools .version-trigger br { display: none; }
+.tools .version-trigger { flex: 1 1 0; min-width: 0; padding: .4rem .75rem; gap: .35rem; }
+.tools .goto-trigger--chapter { flex: 0 0 5.25rem; }
+.tools .goto-trigger__text, .tools .version-trigger > span:first-child { min-width: 0; overflow: hidden; }
+.tools .version-trigger__label { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tools .tool { flex: 1 1 0; justify-content: center; padding-inline: .5rem; }
+.speed-chip { min-height: var(--target); min-width: 3.25rem; padding: .35rem .8rem; }
+.audio-row__num-wrap input[type='number'] { min-height: var(--target); width: 4rem; }
+input[type='time'] { min-height: var(--target); padding: .4rem .6rem; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); }
+.reader #reader-speed { margin-bottom: var(--sp-4); }

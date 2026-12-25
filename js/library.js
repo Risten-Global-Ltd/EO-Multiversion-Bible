@@ -139,8 +139,9 @@ const noMatches = (query) => el('div', { class: 'empty', style: 'margin-top:1rem
 function renderHome(host, navigate) {
   document.title = 'Bible · EO Multiversion Bible';
 
-  host.append(el('p', { class: 'eyebrow', text: 'The Bible' }));
-  host.append(el('h1', { class: 'page-title', text: 'Sixty-six books' }));
+  host.append(el('header', { class: 'band' },
+    el('p', { class: 'eyebrow', text: 'The Bible' }),
+    el('h1', { class: 'page-title', text: 'Sixty-six books' })));
 
   const testamentSection = el('div', {});
   const list = el('div', { class: 'stack' });
@@ -203,10 +204,11 @@ function renderBooks(host, testament, navigate) {
   const t = TESTAMENTS[testament];
   document.title = `${t.name} · EO Multiversion Bible`;
 
-  host.append(backButton('The Bible', () => navigate('#/library')));
-  host.append(el('p', { class: 'eyebrow', text: 'Testament' }));
-  host.append(el('h1', { class: 'page-title', text: t.name }));
-  host.append(el('p', { class: 'page-sub', text: t.blurb }));
+  host.append(el('header', { class: 'band' },
+    backButton('The Bible', () => navigate('#/library')),
+    el('p', { class: 'eyebrow', text: 'Testament' }),
+    el('h1', { class: 'page-title', text: t.name }),
+    el('p', { class: 'page-sub', text: t.blurb })));
 
   const books = bible.booksIn(testament);
   const list = el('div', { class: 'books' });
@@ -241,14 +243,15 @@ function renderChapters(host, bookId, navigate) {
   document.title = `${b.name} · EO Multiversion Bible`;
 
   const t = TESTAMENTS[b.testament];
-  host.append(backButton(t.name, () => navigate(`#/library/${b.testament}`)));
-  host.append(el('p', { class: 'eyebrow', text: t.name }));
-  host.append(el('h1', { class: 'page-title', text: b.name }));
-  host.append(el('p', {
-    class: 'page-sub',
-    text: `${b.chapters.length} ${b.chapters.length === 1 ? 'chapter' : 'chapters'} · `
-        + `${b.chapters.reduce((a, c) => a + c, 0)} verses`,
-  }));
+  host.append(el('header', { class: 'band' },
+    backButton(t.name, () => navigate(`#/library/${b.testament}`)),
+    el('p', { class: 'eyebrow', text: t.name }),
+    el('h1', { class: 'page-title', text: b.name }),
+    el('p', {
+      class: 'page-sub',
+      text: `${b.chapters.length} ${b.chapters.length === 1 ? 'chapter' : 'chapters'} · `
+          + `${b.chapters.reduce((a, c) => a + c, 0)} verses`,
+    })));
 
   host.append(el('button', {
     class: 'book-link', 'aria-label': `Read ${b.name} from chapter 1`,

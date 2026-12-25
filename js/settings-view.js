@@ -14,11 +14,9 @@ export function render(host, params, navigate) {
   clear(host);
   document.title = 'Settings · EO Multiversion Bible';
 
-  host.append(el('p', { class: 'eyebrow', text: 'Settings' }));
-  host.append(el('h1', {
-    style: 'font-family:var(--serif); font-size:1.75rem; font-weight:550; margin:.35rem 0 1.5rem; letter-spacing:-.01em',
-    text: 'Reading and privacy',
-  }));
+  host.append(el('header', { class: 'band' },
+    el('p', { class: 'eyebrow', text: 'Settings' }),
+    el('h1', { class: 'page-title', text: 'Reading and privacy' })));
 
   /* ---- translation ---- */
   host.append(sectionTitle('Translation'));

@@ -99,11 +99,9 @@ export function render(host, params, navigate) {
   let tab = TABS.some(([id]) => id === params.tab) ? params.tab : 'bookmarks';
   let listenState = 'idle'; // idle | speaking | paused
 
-  host.append(el('p', { class: 'eyebrow', text: 'Personal study' }));
-  host.append(el('h1', {
-    style: 'font-family:var(--serif); font-size:1.75rem; font-weight:550; margin:.35rem 0 1.25rem; letter-spacing:-.01em',
-    text: 'What you have kept',
-  }));
+  host.append(el('header', { class: 'band' },
+    el('p', { class: 'eyebrow', text: 'Personal study' }),
+    el('h1', { class: 'page-title', text: 'What you have kept' })));
 
   host.append(el('button', {
     class: 'version-trigger goto-trigger', 'aria-haspopup': 'dialog',

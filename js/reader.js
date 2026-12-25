@@ -419,8 +419,21 @@ function readerTools(data, navigate, autoListen, listenBridge) {
                          text: 'Compare is on — tap any verse.' });
 
   const speedRow = audio.isSupported() ? speedControl({ compact: true }) : null;
+  let speedBtn = null;
+  if (speedRow) {
+    speedRow.hidden = true;
+    speedRow.id = 'reader-speed';
+    speedBtn = el('button', {
+      class: 'tool', 'aria-expanded': 'false', 'aria-controls': 'reader-speed',
+      onclick: () => {
+        speedRow.hidden = !speedRow.hidden;
+        speedBtn.setAttribute('aria-expanded', String(!speedRow.hidden));
+      },
+    }, el('span', { html: icon('speed'), style: 'display:contents' }), el('span', { text: 'Speed' }));
+  }
 
-  bar.append(bookBtn, chapterBtn, lineBreak, switcher, compareBtn, listenBtn);
+  bar.append(bookBtn, chapterBtn, switcher, lineBreak, compareBtn, listenBtn);
+  if (speedBtn) bar.append(speedBtn);
   if (autoListen) startListening();
   return el('div', {}, bar, hint, speedRow);
 }
