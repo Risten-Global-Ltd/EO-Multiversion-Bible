@@ -45,7 +45,7 @@ const appUrl = (tr, b, n) => `/#/read/${tr}/${b.id}/${n}`;
 
 /* ---- shared page shell ------------------------------------------------------ */
 const NAV = [['/', 'Open the app'], ['/bible', 'Bible'], ['/translations', 'Translations'], ['/how-to-use', 'How to use'], ['/about', 'About']];
-function page({ path, title, description, body, type = 'website', bodyClass = 'doc', mainClass = 'doc__main' }) {
+function page({ path, title, description, body, type = 'website', bodyClass = 'doc', mainClass = 'doc__main', topbar = null, preload = [] }) {
   const url = SITE + path;
   return `<!DOCTYPE html>
 <html lang="en-GB" data-theme="day">
@@ -62,15 +62,16 @@ function page({ path, title, description, body, type = 'website', bodyClass = 'd
 <meta property="og:url" content="${url}">
 <meta name="theme-color" content="#F8F6F0">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+${preload.map((f) => `<link rel="preload" href="/assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/app.css">
 <link rel="stylesheet" href="/css/pages.css">
 </head>
 <body class="${bodyClass}">
-<header class="doc__top">
+${topbar ?? `<header class="doc__top">
 <a class="doc__brand" href="/bible">${esc(APP_NAME)}</a>
 <nav aria-label="Site">${NAV.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}</nav>
-</header>
+</header>`}
 <main class="${mainClass}">
 ${body}
 </main>
@@ -238,46 +239,64 @@ const HERO = { book: 'JHN', ch: 1, v: 1 };
 const SPECIMEN = { book: 'JHN', ch: 3, v: 16 };
 const heroBook = canon.find((b) => b.id === HERO.book), specBook = canon.find((b) => b.id === SPECIMEN.book);
 const first = (t) => (t.includes('. ') ? t.slice(0, t.indexOf('. ') + 1) : t);
+const monogram = readFileSync(join(ROOT, 'assets/eo-monogram.svg'), 'utf8').trim().replace(' role="img" aria-label="EO"', ' aria-hidden="true" focusable="false"');
+const SHOW = (name, w, h) => ({ src: `/assets/showcase/${name}-${w[0]}.webp`, srcset: w.map((x) => `/assets/showcase/${name}-${x}.webp ${x}w`).join(', '), width: w[w.length - 1], height: h });
+const img = (name, widths, h, sizes, alt, { eager = false } = {}) => { const o = SHOW(name, widths, h); return `<img src="${o.src}" srcset="${o.srcset}" sizes="${sizes}" width="${widths[0]}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${esc(alt)}">`; };
+const welcomeTop = `<header class="w-top">
+<div class="w-top__in">
+<a class="w-top__brand" href="/welcome" aria-label="${esc(APP_NAME)}, home">${monogram}<span>${esc(APP_NAME)}</span></a>
+<nav class="w-top__nav" id="w-nav" aria-label="Site">
+<a href="/bible">Bible</a><a href="/translations">Translations</a><a href="/#/affirmation">Affirmations</a><a href="/#/search">Search</a><a href="/how-to-use">How to use</a><a href="/about">About</a>
+</nav>
+<a class="w-top__cta" href="/">Open the app</a>
+</div>
+</header>`;
 const welcomeBody = `<section class="w-hero" aria-labelledby="w-title">
+<div class="w-inner w-hero__grid">
+<div class="w-hero__copy">
+<h1 id="w-title"><span>The Word.</span> <em>Alive in You.</em></h1>
+<p class="w-tagline">${TAGLINE}</p>
+<p class="w-actions"><a class="w-btn w-btn--primary" href="/#/library">Start Reading →</a><a class="w-btn w-btn--line" href="/#/affirmation">Today’s Affirmation</a><a class="w-btn w-btn--line" href="/#/read/webster/JHN/1">Listen to Scripture</a></p>
+</div>
+<div class="w-stage">
+<div class="w-device w-device--desktop"><div class="w-device__bar" aria-hidden="true"><i></i><i></i><i></i></div>${img('reader-desktop', [800, 1120], 500, '(min-width: 64rem) 560px, 92vw', 'The reader on a desktop screen: John 1 in Webster’s Bible, set as a page of a book, with the book, chapter and translation selectors above the text.', { eager: true })}</div>
+<div class="w-device w-device--phone">${img('affirmation-mobile', [390, 780], 844, '(min-width: 64rem) 190px, 34vw', 'The app on a phone: a daily affirmation set in a large serif on ivory, under a Playfair Display title, with the bottom navigation bar.', { eager: true })}</div>
+</div>
+</div>
+</section>
+<section class="w-section w-section--trs">
+<div class="w-inner w-split">
+<div class="w-split__head"><h2>The five translations</h2><p class="w-more"><a href="/translations">Translations</a></p></div>
+<ul class="w-trs">
+${TR.map((t) => `<li class="w-tr"><div class="w-tr__text"><h3>${t.name}</h3><p>${t.text}</p></div><div class="w-tr__verse"><p class="w-spec"><sup>${SPECIMEN.v}</sup> ${esc(verseOf(t.id, SPECIMEN.book, SPECIMEN.ch, SPECIMEN.v))}</p><p class="w-spec-ref">${esc(specBook.name)} ${SPECIMEN.ch}:${SPECIMEN.v}</p></div></li>`).join('\n')}
+</ul>
+</div>
+</section>
+<section class="w-band" aria-label="The app on a phone">
+<div class="w-inner w-band__grid">
+<p class="w-lead">${esc(ABOUT_INTRO)}</p>
+<div class="w-phones">
+<div class="w-device w-device--phone">${img('reader-mobile', [390, 780], 844, '(min-width: 48rem) 220px, 42vw', 'The reader on a phone: John 1 set at a comfortable reading size, with the Compare, Listen and Speed controls above the verses.')}</div>
+<div class="w-device w-device--phone">${img('home-mobile', [390, 780], 844, '(min-width: 48rem) 220px, 42vw', 'The Today screen on a phone: the greeting, today’s verse and the Continue reading and Browse the Bible sections.')}</div>
+</div>
+</div>
+</section>
+<section class="w-section">
+<div class="w-inner w-split">
+<div class="w-split__head"><h2>How to use the app</h2><p class="w-more"><a href="/how-to-use">How to use</a></p></div>
+<ul class="w-feats">
+${HOW.map(([h, t]) => `<li><h3>${h}</h3><p>${first(t)}</p></li>`).join('\n')}
+</ul>
+</div>
+</section>
+<section class="w-close">
 <div class="w-inner">
-<h1 id="w-title">${esc(APP_NAME)}</h1>
 <figure class="w-fig">
 <blockquote class="w-verse"><p>${esc(verseOf('webster', HERO.book, HERO.ch, HERO.v))}</p></blockquote>
 <figcaption class="w-cite">${esc(heroBook.name)} ${HERO.ch}:${HERO.v} · ${esc(TRANSLATION.label)}</figcaption>
 </figure>
-<p class="w-actions"><a class="w-btn w-btn--gold" href="/">Open the app</a><a class="w-btn w-btn--line" href="/bible">Browse the books online</a></p>
-</div>
-</section>
-<section class="w-section">
-<div class="w-inner">
-<h2>${TAGLINE}</h2>
-<p class="w-lead">${esc(ABOUT_INTRO)}</p>
-</div>
-</section>
-<section class="w-band">
-<div class="w-inner">
-<picture>
-<source type="image/webp" srcset="/assets/welcome/home-390.webp 390w, /assets/welcome/home-780.webp 780w" sizes="(min-width: 48rem) 300px, 72vw">
-<img src="/assets/welcome/home-780.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="The app on a phone: today’s verse on a midnight card, with the Continue reading and Browse the Bible sections below.">
-</picture>
-</div>
-</section>
-<section class="w-section">
-<div class="w-inner">
-<h2>The five translations</h2>
-<ul class="w-trs">
-${TR.map((t) => `<li class="w-tr"><h3>${t.name}</h3><p class="w-spec"><sup>${SPECIMEN.v}</sup> ${esc(verseOf(t.id, SPECIMEN.book, SPECIMEN.ch, SPECIMEN.v))}</p><p class="w-spec-ref">${esc(specBook.name)} ${SPECIMEN.ch}:${SPECIMEN.v}</p><p>${t.text}</p></li>`).join('\n')}
-</ul>
-<p class="w-more"><a href="/translations">Translations</a></p>
-</div>
-</section>
-<section class="w-section">
-<div class="w-inner">
-<h2>How to use the app</h2>
-<ul class="w-feats">
-${HOW.map(([h, t]) => `<li><h3>${h}</h3><p>${first(t)}</p></li>`).join('\n')}
-</ul>
-<p class="w-more"><a href="/how-to-use">How to use</a></p>
+<p class="w-actions"><a class="w-btn w-btn--primary" href="/">Open the app</a><a class="w-btn w-btn--line" href="/bible">Browse the books online</a></p>
+<nav class="w-links" aria-label="Explore"><a href="/translations">Translations</a><a href="/#/affirmation">Affirmations</a><a href="/#/search">Search</a><a href="/how-to-use">How to use</a><a href="/about">About</a></nav>
 </div>
 </section>`;
 emit('/welcome', {
@@ -286,6 +305,8 @@ emit('/welcome', {
   priority: '0.8',
   bodyClass: 'doc welcome',
   mainClass: 'welcome__main',
+  topbar: welcomeTop,
+  preload: ['playfair-display.woff2', 'manrope.woff2'],
   body: welcomeBody,
 });
 
