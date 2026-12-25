@@ -82,7 +82,10 @@ export async function render(host, { translation, bookId, chapter, verse, autoLi
   const listenBridge = { onJump: null };
   inner.append(chapterPlate(data, translation));
   inner.append(readerTools(data, navigate, autoListen, listenBridge));
-  inner.append(scriptureBody(data, listenBridge));
+  // The hint every verse points at (aria-describedby). It sits beside the Scripture, never inside it,
+  // so reader mode, select-all and read-aloud do not pick it up as verse text.
+  inner.append(el('span', { id: 'verse-actions-hint', class: 'sr-only', text: 'Opens verse actions.' }),
+    scriptureBody(data, listenBridge));
   inner.append(footnoteAdSlot());
   inner.append(chapterNav(navigate));
 
@@ -118,8 +121,7 @@ function chapterPlate(data, translationId) {
 
 /* ---- scripture ----------------------------------------------------------- */
 function scriptureBody(data, listenBridge) {
-  const body = el('article', { class: 'scripture', lang: 'en' },
-    el('span', { id: 'verse-actions-hint', class: 'sr-only', text: 'Opens verse actions.' }));
+  const body = el('article', { class: 'scripture', lang: 'en' });
   const showHeadings = settings.get('showHeadings');
   const flowing = settings.get('verseLayout') === 'flowing';
   const poetry = settings.get('poetryLayout') !== 'prose' && data.poetry ? data.poetry : null;

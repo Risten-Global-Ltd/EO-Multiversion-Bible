@@ -125,7 +125,7 @@ function bookRow(b, navigate, showTestamentTag) {
     onclick: () => navigate(`#/library/book/${b.id}`),
   },
     el('span', { class: 'book-row__name', text: b.name }),
-    el('span', { class: 'book-row__id', text: b.id }),
+    el('span', { class: 'book-row__id', text: b.id, 'aria-hidden': 'true' }),
     showTestamentTag && el('span', { class: 'book-row__tag', text: b.testament }),
     el('span', { class: 'book-row__ch', text: String(b.chapters.length) }),
     el('span', { class: 'sr-only', text: ' chapters' })

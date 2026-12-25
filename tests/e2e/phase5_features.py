@@ -184,6 +184,22 @@ try:
         ok('longest greeting stays inside the Today card at 200% text, 320 px', g[0] <= g[1] + 0.5 and g[2] <= g[3], str(g))
         small.close()
 
+        # ---- desktop: the side rail is a vertical, labelled list that starts under the top bar ----
+        dk = b.new_context(viewport={'width': 1280, 'height': 800}, service_workers='block')
+        dk.add_init_script("try{localStorage.setItem('eo.bible.v1.gate','x')}catch(e){}")
+        dp = dk.new_page(); dp.goto(URL + '#/library'); dp.wait_for_selector('.nav__item'); dp.wait_for_timeout(500)
+        rail = dp.evaluate("""()=>{const n=document.querySelector('.nav'),t=document.querySelector('.topbar').getBoundingClientRect();
+            const it=[...document.querySelectorAll('.nav__item')].map(e=>{const r=e.getBoundingClientRect();return {l:r.left,t:r.top,w:r.width,txt:e.innerText.trim(),clip:e.scrollWidth>e.clientWidth+1}});
+            return {cols:getComputedStyle(n).gridTemplateColumns.split(' ').length, gap:Math.abs(n.getBoundingClientRect().top-t.bottom), it}}""")
+        ok('desktop rail is one column of full-width items', rail['cols'] == 1 and len({round(i['l']) for i in rail['it']}) == 1 and all(i['w'] > 150 for i in rail['it']), str(rail['cols']))
+        ok('desktop rail items are stacked and show their labels', all(b2['t'] > a['t'] for a, b2 in zip(rail['it'], rail['it'][1:])) and all(i['txt'] and not i['clip'] for i in rail['it']))
+        ok('desktop rail starts exactly under the top bar', rail['gap'] <= 1, str(rail['gap']))
+        dp.goto(URL + '#/read/webster/JHN/3'); dp.wait_for_selector('.v')
+        ok('Scripture container holds only verse text (no screen-reader hint inside it)',
+           'Opens verse actions' not in dp.evaluate("document.querySelector('.scripture').textContent")
+           and dp.locator('#verse-actions-hint').count() == 1)
+        dk.close()
+
         ok('no console or page errors in the whole run', not errs, str(errs[:3]))
         b.close()
 finally:

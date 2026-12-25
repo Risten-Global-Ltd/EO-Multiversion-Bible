@@ -978,10 +978,10 @@ input[type='range'] {
   .nav {
     grid-column: 1; grid-row: 2;
     align-content: start;
-    position: sticky; top: 3.5rem; align-self: start;
+    position: sticky; top: var(--topbar-h); align-self: start;
     left: auto; right: auto; bottom: auto; width: auto;
     grid-template-columns: 1fr; border: 0; border-right: 1px solid var(--rule);
-    height: calc(100dvh - 3.5rem); padding: var(--sp-4) var(--sp-3); gap: 2px;
+    height: calc(100dvh - var(--topbar-h)); padding: var(--sp-4) var(--sp-3); gap: 2px;
     background: none;
     --nav-fg: var(--text-3); --nav-fg-on: var(--text); --nav-mark: var(--accent);
   }
@@ -1264,7 +1264,7 @@ input[type='time'] { min-height: var(--target); padding: .4rem .6rem; border-rad
 .topbar { flex-wrap: wrap; row-gap: var(--sp-1); }
 .topbar__spacer { display: none; }
 .topbar__title { flex: 1 1 0; min-width: 5rem; }
-.nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 61.99rem) { .nav { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .nav__item { min-width: 0; }
 .nav__item > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .today__actions { flex-wrap: wrap; }

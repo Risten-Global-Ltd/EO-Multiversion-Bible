@@ -54,6 +54,7 @@
   --rail: 3px;
   --target: 2.75rem;         /* 44 px minimum touch target */
   --nav-h: 4rem;             /* docked bottom bar */
+  --topbar-h: 4.3125rem;     /* top bar on desktop: 44px controls plus 2 x .75rem padding plus 1px rule; the rail starts below it */
 
   /* elevation: flat with a hairline, or a popover with one soft shadow */
   --shadow-pop: 0 8px 24px -12px rgba(11,21,41,.35);

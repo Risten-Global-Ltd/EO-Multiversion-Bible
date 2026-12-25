@@ -148,7 +148,7 @@ export function openGoTo({ navigate, bookId = null, chapter = null, start = 'cha
             onclick: () => showChapters(b.id, true),
           },
             el('span', { class: 'book-row__name', text: b.name }),
-            el('span', { class: 'book-row__id', text: b.id }),
+            el('span', { class: 'book-row__id', text: b.id, 'aria-hidden': 'true' }),
             el('span', { class: 'book-row__ch', text: String(b.chapters.length) }),
             el('span', { class: 'sr-only', text: ' chapters' })));
         }
