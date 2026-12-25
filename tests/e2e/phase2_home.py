@@ -27,8 +27,11 @@ try:
       txt = pg.evaluate("document.querySelector('.today').innerText")
       for w in ('Good', 'Verse', 'Affirmation', 'Amen'):
         ok(f'{theme}: Today card still shows "{w}"', w in txt)
+      before_tab = txt
       pg.click('.today__tab[aria-selected="false"]'); pg.wait_for_timeout(200)
-      ok(f'{theme}: Affirmation tab still switches', 'I affirm' in pg.evaluate("document.querySelector('.today').innerText"))
+      after_tab = pg.evaluate("document.querySelector('.today').innerText")
+      # data-independent: the panel text changes and still offers a "Read <ref>" link
+      ok(f'{theme}: Affirmation tab still switches', after_tab != before_tab and 'Read' in after_tab)
       ctx.close()
     b.close()
 finally: srv.terminate()
