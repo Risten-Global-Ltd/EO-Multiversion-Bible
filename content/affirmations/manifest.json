@@ -2,10 +2,10 @@
   "startDate": "2026-12-25",
   "endDate": "2027-12-31",
   "requiredCount": 372,
-  "availableCount": 341,
-  "missingCount": 31,
+  "availableCount": 372,
+  "missingCount": 0,
   "approvedCount": 0,
-  "totalWords": 70731,
+  "totalWords": 77146,
   "productionReady": false,
   "dates": [
     {
@@ -1716,157 +1716,157 @@
     {
       "date": "2027-12-01",
       "sequence": 342,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-02",
       "sequence": 343,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-03",
       "sequence": 344,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-04",
       "sequence": 345,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-05",
       "sequence": 346,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-06",
       "sequence": 347,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-07",
       "sequence": 348,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-08",
       "sequence": 349,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-09",
       "sequence": 350,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-10",
       "sequence": 351,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-11",
       "sequence": 352,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-12",
       "sequence": 353,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-13",
       "sequence": 354,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-14",
       "sequence": 355,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-15",
       "sequence": 356,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-16",
       "sequence": 357,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-17",
       "sequence": 358,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-18",
       "sequence": 359,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-19",
       "sequence": 360,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-20",
       "sequence": 361,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-21",
       "sequence": 362,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-22",
       "sequence": 363,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-23",
       "sequence": 364,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-24",
       "sequence": 365,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-25",
       "sequence": 366,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-26",
       "sequence": 367,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-27",
       "sequence": 368,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-28",
       "sequence": 369,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-29",
       "sequence": 370,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-30",
       "sequence": 371,
-      "status": "missing"
+      "status": "draft_available"
     },
     {
       "date": "2027-12-31",
       "sequence": 372,
-      "status": "missing"
+      "status": "draft_available"
     }
   ]
 }

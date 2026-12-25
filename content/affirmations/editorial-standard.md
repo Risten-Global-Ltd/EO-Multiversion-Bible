@@ -20,6 +20,8 @@ Original to EO Bibles. No impersonation of any minister or author, and no reprod
 ## Scripture
 Three to six references per entry, held separately from the text. Each must exist in the Scripture datasets and be used in its context. Automated checks confirm existence only; contextual review is still required.
 
+The affirmations paraphrase Scripture far more than they quote it, and where a passage is echoed closely it follows the sense of a modern translation rather than any of the five public-domain texts in the app. Before any entry is approved, the owner must check that no passage reproduces the wording of a copyrighted translation (ESV, NIV, NLT and similar) beyond what is permitted, and reword it where it does. Do not mark entries approved without that review.
+
 ## Care
 No promises of guaranteed medical cures, immunity from adversity or guaranteed financial outcomes, and no suggestion that suffering shows weak faith. Spiritual confidence without irresponsible factual guarantees.
 
