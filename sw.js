@@ -7,7 +7,7 @@
  *                is immutable, so once a book is saved it is simply kept.
  */
 const VERSION = 'v1';
-const SHELL = 'eo-shell-v15'; // bumped: affirmation save, highlight, note and image share; Scripture cache is kept
+const SHELL = 'eo-shell-v16'; // bumped: new type system (Manrope, Playfair Display, Source Serif 4); Scripture cache is kept
 const SCRIPTURE = `eo-scripture-${VERSION}`;
 const KEEP = new Set([SHELL, SCRIPTURE]);
 
@@ -45,9 +45,11 @@ const PRECACHE = [
   'js/ads-config.js',
   'js/ads.js',
   'js/consent.js',
-  'assets/fonts/literata.woff2',
-  'assets/fonts/literata-italic.woff2',
-  'assets/fonts/archivo.woff2',
+  'assets/fonts/source-serif-4.woff2',
+  'assets/fonts/source-serif-4-italic.woff2',
+  'assets/fonts/manrope.woff2',
+  'assets/fonts/playfair-display.woff2',
+  'assets/fonts/playfair-display-italic.woff2',
   'assets/icon.svg',
   'data/canon.json',
   'data/affirmations.json',

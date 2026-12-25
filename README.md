@@ -78,7 +78,7 @@ data/
   canon.json            book names, testaments, chapter and verse counts
   translations/bsb|webbe|asv|webster|ylt/<BOOK>.json
 assets/
-  fonts/                Literata and Archivo (subset, variable, woff2)
+  fonts/                Playfair Display, Source Serif 4 and Manrope (Latin subset, variable, woff2)
   icon.svg  icon-*.png  eo-monogram.svg
 legal/
   privacy.html  terms.html  licences.html
@@ -168,7 +168,7 @@ Copyrighted translations (NIV, ESV, NLT, TLB and others) are deliberately
 excluded and must not be added without a written licence covering app
 distribution, offline caching, the relevant territories, and commercial use.
 
-Typefaces: Literata and Archivo, SIL Open Font Licence 1.1.
+Typefaces: Playfair Display, Source Serif 4 and Manrope, SIL Open Font Licence 1.1.
 
 ## Advertising
 

@@ -5,9 +5,9 @@ import { isTranslation } from './bible-engine.js';
 const DEFAULTS = {
   theme: 'auto',            // auto | day | sepia | night
   translation: 'webster',     // Webster's is the primary version
-  textSize: 18,             // px, 15–30
+  textSize: 19,             // px, 15–30 (brief: Scripture 19–24)
   leading: 1.72,            // 1.4–2.2
-  measure: 34,              // rem, 26–46
+  measure: 40,              // rem, 26–46 (about 65–70 characters a line)
   justify: false,
   verseLayout: 'separate',   // separate | flowing
   showHeadings: true,

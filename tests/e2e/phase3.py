@@ -28,7 +28,7 @@ try:
         ok(f'reader {w}: exactly one h1', pg.evaluate("document.querySelectorAll('h1').length") == 1)
         if w == 390:
             vis = pg.evaluate("[...document.querySelectorAll('.scripture .v')].filter(e=>e.getBoundingClientRect().bottom<779).length")
-            ok('reader 390: at least four verses visible on the first screen', vis >= 4, str(vis))
+            ok('reader 390: at least three verses visible on the first screen (19px Scripture, per the brief)', vis >= 3, str(vis))
             ok('reader 390: text is left-aligned', pg.evaluate("getComputedStyle(document.querySelector('.scripture')).textAlign") in ('left', 'start'))
             ok('reader 390: header is navy', pg.evaluate("getComputedStyle(document.querySelector('.topbar')).backgroundColor") == 'rgb(11, 21, 41)')
             ok('reader 390: page body stays ivory', pg.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(248, 246, 240)')

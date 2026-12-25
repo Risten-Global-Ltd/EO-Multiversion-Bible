@@ -10,7 +10,8 @@ const MIDNIGHT = '#0B1529';
 const IVORY = '#F6F1E5';
 const GOLD = '#C9A95A';
 const SLATE = '#A9B2C4';
-const SERIF = "'Literata', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif";
+const SERIF = "'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif";
+const DISPLAY = "'Playfair Display', 'Source Serif 4', Georgia, serif";
 const SANS = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 
 function wrap(ctx, text, maxWidth) {
@@ -31,7 +32,7 @@ function layout(ctx, { title, text, refs, quote }) {
   ctx.font = `${bodyPx}px ${SERIF}`;
   const body = wrap(ctx, quote ? `\u201c${text}\u201d` : text, inner);
 
-  ctx.font = `700 60px ${SERIF}`;
+  ctx.font = `700 60px ${DISPLAY}`;
   const head = quote ? [] : wrap(ctx, title, inner);
   ctx.font = `600 36px ${SERIF}`;
   const attribution = quote ? wrap(ctx, `\u2014 ${title}`, inner) : [];
@@ -63,7 +64,7 @@ function layout(ctx, { title, text, refs, quote }) {
     if ('letterSpacing' in ctx) ctx.letterSpacing = '10px';
     ctx.fillText('AFFIRMATION', MARGIN, eyebrowY);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-    ctx.fillStyle = IVORY; ctx.font = `700 60px ${SERIF}`;
+    ctx.fillStyle = IVORY; ctx.font = `700 60px ${DISPLAY}`;
     head.forEach((l, i) => ctx.fillText(l, MARGIN, headY + 50 + i * 74));
     ctx.fillStyle = GOLD; ctx.fillRect(MARGIN, ruleY, 96, 4);
     ctx.fillStyle = IVORY; ctx.font = `${bodyPx}px ${SERIF}`;
@@ -81,7 +82,8 @@ function layout(ctx, { title, text, refs, quote }) {
 /** A PNG of the affirmation. With `quote: true` the text is a chosen phrase, shown larger. */
 export async function renderCard({ title, text, refs = [], quote = false }) {
   try {
-    await Promise.all(['34px', '700 60px', '600 30px'].map((f) => document.fonts.load(`${f} Literata`)));
+    await Promise.all(['34px', '600 30px'].map((f) => document.fonts.load(`${f} 'Source Serif 4'`)));
+    await document.fonts.load("700 60px 'Playfair Display'");
     await document.fonts.ready;
   } catch { /* fall back to system fonts */ }
   const probe = document.createElement('canvas').getContext('2d');
