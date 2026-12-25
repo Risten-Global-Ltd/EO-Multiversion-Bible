@@ -91,7 +91,10 @@ export async function render(host, params, navigate) {
   host.className = 'view';
   clear(host);
   document.title = 'The EO Multiversion Bible';
-  host.append(await buildDashboard(settings.get('translation'), navigate));
+  host.append(
+    el('h1', { class: 'sr-only', text: 'EO Multiversion Bible' }),
+    await buildDashboard(settings.get('translation'), navigate),
+  );
 }
 
 async function todayCard(tr, navigate) {

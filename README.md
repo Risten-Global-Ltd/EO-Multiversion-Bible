@@ -30,8 +30,9 @@ Created under the EO / Elias Okafor personal brand. *Ideas. Purpose. Impact.*
 - Verse comparison across all three translations
 - Bookmarks, five highlight colours, private notes, favourites, reading history
 - Day / Sepia / Night themes; adjustable text size, line spacing and reading width
-- YourUKHelpDesk Swiss Editorial palette: Canvas #F5F5F5, Navy #1B2A4A,
-  Terracotta #C15F3C, Gold #D4AF37, Teal #008080, Sage #8FBC8F
+- Brand palette (css/tokens.css): Midnight #0B1529, Heritage gold #B39349, Ivory #F8F6F0,
+  White #FFFFFF, Slate #536176, with a deeper gold (#7A5F20) for text on light surfaces.
+  Terracotta, teal and sage remain only as reader highlight colours
 - Works fully offline once books are cached; installable to a home screen
 - No accounts, no analytics, no tracking. Personal data never leaves the device.
 

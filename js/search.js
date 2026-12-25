@@ -42,7 +42,7 @@ export function render(host, params, navigate) {
   const status = el('div', { style: 'margin-top:1.5rem', role: 'status', 'aria-live': 'polite' });
   const results = el('div');
 
-  host.append(bar, meta, status, results);
+  host.append(el('h1', { class: 'sr-only', text: 'Search' }), bar, meta, status, results);
 
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') run(input.value); });
 

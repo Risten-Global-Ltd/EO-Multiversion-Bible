@@ -74,7 +74,7 @@ export function apply() {
 
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', theme === 'night' ? '#121A2B' : theme === 'sepia' ? '#F2EADC' : '#F5F5F5');
+    meta.setAttribute('content', theme === 'night' ? '#0B1529' : theme === 'sepia' ? '#F2EADC' : '#F8F6F0');
   }
 }
 

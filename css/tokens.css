@@ -1,0 +1,119 @@
+/* ==========================================================================
+   EO BIBLES — design tokens
+   The one place that holds colour, type, space, shape, elevation and motion.
+   Brand palette: midnight navy, heritage gold, warm ivory, white, slate.
+   Every value used for text has been checked for contrast (WCAG 2.2 AA):
+     ivory page  / midnight text ...... 16.9:1     white / midnight ...... 18.2:1
+     ivory page  / slate text ......... 5.8:1      ivory / deep gold ..... 5.6:1
+     midnight    / ivory text ......... 16.9:1     midnight / gold ....... 6.2:1
+   Heritage gold (#B39349) is only 2.7:1 on ivory, so on light surfaces it is a
+   fill or a rule, never text; text uses deep gold (#7A5F20).
+   ========================================================================== */
+
+:root {
+  /* brand */
+  --midnight: #0B1529;
+  --gold: #B39349;
+  --ivory: #F8F6F0;
+  --white: #FFFFFF;
+  --slate: #536176;
+  /* derived companions */
+  --gold-deep: #7A5F20;      /* gold text on light surfaces */
+  --midnight-raised: #111E36;/* raised surface in Night */
+  --midnight-sunk: #182846;
+  --ivory-sunk: #EFEBE0;
+  --hairline: #E4E0D4;
+  --hairline-night: #24324F;
+
+  /* highlighter colours: functional, chosen by readers, unchanged */
+  --terracotta: #C15F3C;
+  --teal: #008080;
+  --sage: #8FBC8F;
+  --navy: var(--midnight);
+
+  /* type */
+  --serif: 'Literata', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  /* scale, about 1.25 */
+  --fs-12: .75rem;   --fs-14: .875rem;  --fs-16: 1rem;      --fs-18: 1.125rem;
+  --fs-20: 1.25rem;  --fs-25: 1.5625rem; --fs-31: 1.9375rem; --fs-39: 2.4375rem;
+  --fs-49: 3.0625rem;
+
+  --reading-size: 18px;
+  --reading-leading: 1.72;
+  --reading-measure: 34rem;
+
+  /* space: 4 px base */
+  --sp-1: .25rem; --sp-2: .5rem;  --sp-3: .75rem; --sp-4: 1rem;
+  --sp-5: 1.5rem; --sp-6: 2rem;   --sp-7: 3rem;   --sp-8: 4rem; --sp-9: 6rem;
+
+  /* shape: 8 px controls, 12 px surfaces */
+  --radius-ctl: 8px;
+  --radius-surf: 12px;
+  --radius: var(--radius-surf);
+  --rail: 3px;
+  --target: 2.75rem;         /* 44 px minimum touch target */
+  --nav-h: 4rem;             /* docked bottom bar */
+
+  /* elevation: flat with a hairline, or a popover with one soft shadow */
+  --shadow-pop: 0 8px 24px -12px rgba(11,21,41,.35);
+  --shadow: none;
+
+  /* motion: 120 to 200 ms, state changes only */
+  --ease: cubic-bezier(.2,.7,.3,1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+
+  /* docked bar: midnight on phones; the desktop rail resets these */
+  --nav-bg: var(--midnight);
+  --nav-fg: #A9B4C6;
+  --nav-fg-on: #F8F6F0;
+  --nav-mark: var(--gold);
+  --nav-line: transparent;
+}
+
+/* Day: ivory page, midnight type */
+[data-theme='day'] {
+  --bg: var(--ivory);  --surface: var(--white); --surface-2: var(--ivory-sunk);
+  --text: var(--midnight); --text-2: var(--slate); --text-3: #5B687C;
+  --rule: var(--hairline);
+  --brand: var(--midnight);
+  --accent: var(--gold-deep);
+  --accent-bright: var(--gold);
+  --gold-line: var(--gold);
+  --focus: var(--midnight);
+  --hl-gold:#F0E3B0; --hl-terracotta:#F3D5C8; --hl-teal:#C3E2E2;
+  --hl-sage:#D7E9D7; --hl-navy:#D3DAE8;
+  color-scheme: light;
+}
+/* Sepia: warmer page for long reading, same ink and gold logic */
+[data-theme='sepia'] {
+  --bg: #F2EADC;  --surface: #FAF4E9; --surface-2: #E7DCC8;
+  --text: var(--midnight); --text-2: #5A5240; --text-3: #686048;
+  --rule: #DACFB8;
+  --brand: var(--midnight);
+  --accent: #6E5519;
+  --accent-bright: #A68A42;
+  --gold-line: #A68A42;
+  --focus: var(--midnight);
+  --hl-gold:#EBDCA0; --hl-terracotta:#EDCBBC; --hl-teal:#BFDCDC;
+  --hl-sage:#CFE2CF; --hl-navy:#CBD4E4;
+  color-scheme: light;
+}
+/* Night: midnight page, ivory-grey type */
+[data-theme='night'] {
+  --bg: var(--midnight);  --surface: var(--midnight-raised); --surface-2: var(--midnight-sunk);
+  --text: #E9ECF2; --text-2: #A9B4C6; --text-3: #8E9BB3;
+  --rule: var(--hairline-night);
+  --brand: #E9ECF2;
+  --accent: var(--gold);
+  --accent-bright: var(--gold);
+  --gold-line: var(--gold);
+  --focus: var(--gold);
+  --nav-bg: var(--midnight-raised);
+  --nav-line: var(--hairline-night);
+  --hl-gold:#5A4A14; --hl-terracotta:#5A3324; --hl-teal:#124545;
+  --hl-sage:#2B4630; --hl-navy:#2A3A5E;
+  --shadow-pop: 0 8px 24px -12px rgba(0,0,0,.8);
+  color-scheme: dark;
+}

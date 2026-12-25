@@ -7,7 +7,7 @@
  *                is immutable, so once a book is saved it is simply kept.
  */
 const VERSION = 'v1';
-const SHELL = 'eo-shell-v5'; // bumped: app code is now network-first; Scripture cache is kept
+const SHELL = 'eo-shell-v6'; // bumped: design tokens file added; Scripture cache is kept
 const SCRIPTURE = `eo-scripture-${VERSION}`;
 const KEEP = new Set([SHELL, SCRIPTURE]);
 
@@ -15,6 +15,7 @@ const PRECACHE = [
   './',
   'index.html',
   'manifest.webmanifest',
+  'css/tokens.css',
   'css/app.css',
   'js/app.js',
   'js/bible-engine.js',

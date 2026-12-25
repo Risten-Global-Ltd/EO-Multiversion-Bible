@@ -59,8 +59,9 @@ function page({ path, title, description, body, type = 'website' }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta name="theme-color" content="#f5f5f5">
+<meta name="theme-color" content="#F8F6F0">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/app.css">
 <link rel="stylesheet" href="/css/pages.css">
 </head>
