@@ -38,7 +38,7 @@ try:
     ok('page: full text, not truncated', shown.strip() == E[0]['text'].strip())
     ok('page: title is the h1', pg.inner_text('h1.aff-page__title') == E[0]['title'])
     ok('page: scripture references listed', pg.locator('.aff-refs li').count() == len(E[0]['refs']))
-    ok('page: Copy and Share present', pg.get_by_role('button', name='Copy').count() == 1 and pg.get_by_role('button', name='Share').count() == 1)
+    ok('page: Copy and Share present', pg.get_by_role('button', name='Copy', exact=True).count() == 1 and pg.get_by_role('button', name='Share', exact=True).count() == 1)
     page_text = pg.inner_text('.aff-page')
     ok('page: no calendar date shown', not any(m in page_text for m in ('December', 'January', '2026', '2027')))
     ok('page: no previous entry on day 1', pg.locator('.aff-nav__btn').count() == 0 and pg.locator('.aff-archive').count() == 0)

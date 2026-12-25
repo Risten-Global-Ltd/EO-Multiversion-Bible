@@ -1,0 +1,113 @@
+/* affirmation-image.js — draws an affirmation as a shareable picture.
+ *
+ * A fixed, brand-coloured card (midnight, ivory and gold) that does not follow the
+ * reader's theme, so it looks the same wherever it is sent. Drawn on a canvas on
+ * this device; nothing is uploaded.
+ */
+const W = 1080;
+const MARGIN = 96;
+const MIDNIGHT = '#0B1529';
+const IVORY = '#F6F1E5';
+const GOLD = '#C9A95A';
+const SLATE = '#A9B2C4';
+const SERIF = "'Literata', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif";
+const SANS = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+
+function wrap(ctx, text, maxWidth) {
+  const lines = []; let line = '';
+  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+    const test = line ? `${line} ${word}` : word;
+    if (line && ctx.measureText(test).width > maxWidth) { lines.push(line); line = word; } else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/** Lay the card out for a given size, returning the height and a function that draws it. */
+function layout(ctx, { title, text, refs, quote }) {
+  const inner = W - MARGIN * 2;
+  const bodyPx = quote ? (text.length < 160 ? 58 : text.length < 420 ? 48 : 40) : 34;
+  const lh = Math.round(bodyPx * 1.6);
+  ctx.font = `${bodyPx}px ${SERIF}`;
+  const body = wrap(ctx, quote ? `\u201c${text}\u201d` : text, inner);
+
+  ctx.font = `700 60px ${SERIF}`;
+  const head = quote ? [] : wrap(ctx, title, inner);
+  ctx.font = `600 36px ${SERIF}`;
+  const attribution = quote ? wrap(ctx, `\u2014 ${title}`, inner) : [];
+  ctx.font = `600 30px ${SERIF}`;
+  /* references are kept whole: a line breaks between them, never inside one */
+  const refLines = [];
+  let refLine = '';
+  for (const r of refs || []) {
+    const next = refLine ? `${refLine}   \u00b7   ${r}` : r;
+    if (refLine && ctx.measureText(next).width > inner) { refLines.push(refLine); refLine = r; } else refLine = next;
+  }
+  if (refLine) refLines.push(refLine);
+
+  let y = 150; // eyebrow baseline
+  const eyebrowY = y; y += 70;
+  const headY = y; y += head.length * 74 + (head.length ? 24 : 0);
+  const ruleY = y; y += 60;
+  const bodyY = y; y += body.length * lh + 20;
+  const attrY = y; y += attribution.length * 48 + (attribution.length ? 20 : 0);
+  const refY = y + 20; y = refY + refLines.length * 44 + 70;
+  const footY = y + 40;
+  const height = Math.max(1350, footY + 80);
+
+  const draw = () => {
+    ctx.fillStyle = MIDNIGHT; ctx.fillRect(0, 0, W, height);
+    ctx.fillStyle = GOLD; ctx.fillRect(0, 0, W, 14);
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    ctx.fillStyle = GOLD; ctx.font = `600 26px ${SANS}`;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '10px';
+    ctx.fillText('AFFIRMATION', MARGIN, eyebrowY);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.fillStyle = IVORY; ctx.font = `700 60px ${SERIF}`;
+    head.forEach((l, i) => ctx.fillText(l, MARGIN, headY + 50 + i * 74));
+    ctx.fillStyle = GOLD; ctx.fillRect(MARGIN, ruleY, 96, 4);
+    ctx.fillStyle = IVORY; ctx.font = `${bodyPx}px ${SERIF}`;
+    body.forEach((l, i) => ctx.fillText(l, MARGIN, bodyY + bodyPx + i * lh));
+    ctx.fillStyle = GOLD; ctx.font = `600 36px ${SERIF}`;
+    attribution.forEach((l, i) => ctx.fillText(l, MARGIN, attrY + 36 + i * 48));
+    ctx.fillStyle = GOLD; ctx.font = `600 30px ${SERIF}`;
+    refLines.forEach((l, i) => ctx.fillText(l, MARGIN, refY + 30 + i * 44));
+    ctx.fillStyle = SLATE; ctx.font = `500 26px ${SANS}`;
+    ctx.fillText('The EO Multiversion Bible  \u00b7  eobibles.com', MARGIN, footY);
+  };
+  return { height, draw };
+}
+
+/** A PNG of the affirmation. With `quote: true` the text is a chosen phrase, shown larger. */
+export async function renderCard({ title, text, refs = [], quote = false }) {
+  try {
+    await Promise.all(['34px', '700 60px', '600 30px'].map((f) => document.fonts.load(`${f} Literata`)));
+    await document.fonts.ready;
+  } catch { /* fall back to system fonts */ }
+  const probe = document.createElement('canvas').getContext('2d');
+  const { height, draw } = layout(probe, { title, text, refs, quote });
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const sized = layout(ctx, { title, text, refs, quote });
+  sized.draw();
+  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('no image'))), 'image/png'));
+}
+
+export const fileName = (title) =>
+  `${String(title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'affirmation'}.png`;
+
+/** Offer the picture to the share sheet, or save it where sharing files is not supported. */
+export async function shareOrSave(blob, name, title) {
+  const file = new File([blob], name, { type: 'image/png' });
+  if (navigator.canShare?.({ files: [file] }) && navigator.share) {
+    try { await navigator.share({ files: [file], title }); return 'shared'; }
+    catch (err) { if (err && err.name === 'AbortError') return 'cancelled'; /* otherwise fall through to saving */ }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  return 'saved';
+}

@@ -3,6 +3,8 @@ import * as bible from './bible-engine.js';
 import * as settings from './settings.js';
 import * as study from './study.js';
 import * as audio from './audio.js';
+import * as keep from './affirmation-study.js';
+import * as daily from './affirmations.js';
 import { openGoTo } from './goto-picker.js';
 import { el, clear, icon, toast } from './ui.js';
 
@@ -11,6 +13,7 @@ const TABS = [
   ['highlights', 'Highlights'],
   ['notes', 'Notes'],
   ['favourites', 'Favourites'],
+  ['affirmations', 'Affirmations'],
 ];
 
 const REORDERABLE = new Set(['bookmarks', 'highlights', 'favourites']);
@@ -117,7 +120,7 @@ export function render(host, params, navigate) {
   const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Saved items' });
   const list = el('div');
   attachDragReorder(list, () => tab, () => paint());
-  const counts = study.counts();
+  const counts = { ...study.counts(), affirmations: keep.count() };
 
   for (const [id, label] of TABS) {
     seg.append(el('button', {
@@ -185,6 +188,7 @@ export function render(host, params, navigate) {
   function paint() {
     for (const b of seg.children) b.setAttribute('aria-pressed', String(b.dataset.tab === tab));
     clear(list);
+    if (tab === 'affirmations') { listenBtn.hidden = true; paintAffirmations(); return; }
     const entries = study.collect(tab);
     listenBtn.hidden = !entries.length;
 
@@ -201,6 +205,42 @@ export function render(host, params, navigate) {
     }
   }
 
+  async function paintAffirmations() {
+    const items = keep.kept();
+    if (!items.length) {
+      list.append(el('div', { class: 'empty' },
+        el('p', { text: emptyCopy('affirmations') }),
+        el('p', { style: 'margin-top:.75rem' },
+          el('button', { class: 'btn', text: 'Today\u2019s affirmation', onclick: () => navigate('#/affirmation') }))));
+      return;
+    }
+    const data = await daily.loadDaily();
+    if (tab !== 'affirmations') return; // the person moved to another tab while this loaded
+    const byN = new Map((data?.entries || []).map((x) => [x.n, x]));
+    for (const it of items) {
+      const entry = byN.get(it.n);
+      if (!entry) continue;
+      const tags = [];
+      if (it.saved) tags.push('Saved');
+      if (it.highlights) tags.push(`${it.highlights} highlight${it.highlights > 1 ? 's' : ''}`);
+      if (it.note) tags.push('Note');
+      const body = el('div', { style: 'flex:1; min-width:0' },
+        el('div', { class: 'result__ref', text: entry.title }),
+        el('div', { class: 'result__text', text: daily.excerpt(entry.text, 20) }),
+        el('div', { class: 'aff-kept' }, ...tags.map((t) => el('span', { class: 'aff-kept__tag', text: t }))));
+      if (it.note) body.append(el('p', {
+        style: 'margin-top:.6rem; padding-left:.75rem; border-left:2px solid var(--accent-bright); font-size:.875rem; color:var(--text)',
+        text: it.note,
+      }));
+      list.append(el('div', { class: 'row', style: 'align-items:flex-start', dataset: { key: `aff.${it.n}` } },
+        el('button', { class: 'row__label', style: 'text-align:left; padding:0', onclick: () => navigate(`#/affirmation/${it.n}`) }, body),
+        el('button', {
+          class: 'icon-btn', html: icon('trash'), 'aria-label': `Remove everything you kept on ${entry.title}`,
+          onclick: () => { keep.removeAll(it.n); toast('Removed'); paint(); },
+        })));
+    }
+  }
+
   paint();
 }
 
@@ -210,6 +250,7 @@ function emptyCopy(tab) {
     highlights: 'Highlights you make while reading will be collected here.',
     notes: 'Notes are private to this device. Write one from any verse.',
     favourites: 'Build a collection of the Scriptures that matter most to you.',
+    affirmations: 'Save an affirmation, highlight a phrase or write a note, and it will be kept here.',
   }[tab];
 }
 

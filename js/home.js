@@ -11,6 +11,7 @@ import * as study from './study.js';
 import * as library from './library.js';
 import * as store from './storage.js';
 import * as audio from './audio.js';
+import * as keep from './affirmation-study.js';
 import * as daily from './affirmations.js';
 import { el, clear, icon, toast, shareText, MONOGRAM } from './ui.js';
 
@@ -140,10 +141,13 @@ async function todayCard(tr, navigate) {
     el('span', { class: 'today__amen-check', html: icon('check'), 'aria-hidden': 'true' }),
     el('span', { text: 'Amen' }));
 
+  const savingAff = () => current === 'aff' && Boolean(longAff);
   function paintSave() {
-    const on = study.isFavourite(bookId, chapter, verse);
+    const on = savingAff() ? keep.isSaved(longAff.n) : study.isFavourite(bookId, chapter, verse);
     saveBtn.setAttribute('aria-pressed', String(on));
-    saveBtn.setAttribute('aria-label', on ? `Remove ${verseRef} from favourites` : `Save ${verseRef} to favourites`);
+    saveBtn.setAttribute('aria-label', savingAff()
+      ? (on ? 'Remove this affirmation from your saved list' : 'Save this affirmation')
+      : (on ? `Remove ${verseRef} from favourites` : `Save ${verseRef} to favourites`));
   }
   function paintAmen() {
     amenBtn.setAttribute('aria-pressed', String(amenDone()));
@@ -175,6 +179,12 @@ async function todayCard(tr, navigate) {
     }, 600);
   }
   function onSave() {
+    if (savingAff()) {
+      const saved = keep.toggleSaved(longAff.n);
+      paintSave();
+      toast(saved ? 'Saved to your affirmations' : 'Removed from saved');
+      return;
+    }
     const on = study.toggleFavourite(bookId, chapter, verse, tr);
     paintSave();
     toast(on ? 'Saved to favourites' : 'Removed from favourites');
@@ -217,6 +227,7 @@ async function todayCard(tr, navigate) {
         el('p', { class: 'today__text', text: verseText ? `\u201c${verseText}\u201d` : 'This verse is available once its book has been downloaded.' }),
         el('p', { class: 'today__ref', text: `${verseRef} \u00b7 ${abbr}` }));
       saveBtn.hidden = false;
+      paintSave();
     } else {
       if (longAff) {
         panel.append(
@@ -231,7 +242,8 @@ async function todayCard(tr, navigate) {
             onclick: () => navigate(`#/read/${tr}/${aff.ref[0]}/${aff.ref[1]}`),
           }, `Read ${affRef}`));
       }
-      saveBtn.hidden = true;
+      saveBtn.hidden = !longAff; // the short declarations cannot be saved; a long-form entry can
+      paintSave();
     }
   }
 
