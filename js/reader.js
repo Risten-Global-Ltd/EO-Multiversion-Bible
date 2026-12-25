@@ -118,7 +118,8 @@ function chapterPlate(data, translationId) {
 
 /* ---- scripture ----------------------------------------------------------- */
 function scriptureBody(data, listenBridge) {
-  const body = el('article', { class: 'scripture', lang: 'en' });
+  const body = el('article', { class: 'scripture', lang: 'en' },
+    el('span', { id: 'verse-actions-hint', class: 'sr-only', text: 'Opens verse actions.' }));
   const showHeadings = settings.get('showHeadings');
   const flowing = settings.get('verseLayout') === 'flowing';
   const poetry = settings.get('poetryLayout') !== 'prose' && data.poetry ? data.poetry : null;
@@ -149,10 +150,11 @@ function scriptureBody(data, listenBridge) {
       'data-hl': hi[key]?.colour || null,
       'data-bm': bm[key] ? '1' : null,
       'data-note': nt[key] ? '1' : null,
-      'aria-label': `Verse ${v}. Open verse actions.`,
+      'aria-describedby': 'verse-actions-hint',
     });
 
-    const number = () => el('span', { class: 'v__n', 'aria-hidden': 'true', text: String(v) });
+    // The verse number is part of the button's name ("3 Jesus answered…"); the sr-only space keeps it apart from the text.
+    const number = () => el('span', { class: 'v__n' }, String(v), el('span', { class: 'sr-only', text: ' ' }));
 
     if (!text) {
       // Absent from this translation's source text (a critical-text omission).

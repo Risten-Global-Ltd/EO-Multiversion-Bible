@@ -1269,6 +1269,8 @@ input[type='time'] { min-height: var(--target); padding: .4rem .6rem; border-rad
 .nav__item > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .today__actions { flex-wrap: wrap; }
 .today__head { flex-wrap: wrap; }
+.today__head > div:first-child { min-width: 0; max-width: 100%; }
+.today__greeting, .today__date { overflow-wrap: anywhere; } /* "afternoon." at 200% text on a 320 px screen */
 .searchbar input { min-width: 0; }
 .books { grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
 .book-row { min-width: 0; }

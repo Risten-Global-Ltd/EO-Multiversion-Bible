@@ -106,7 +106,6 @@ export function render(host, params, navigate) {
   host.append(el('button', {
     class: 'version-trigger goto-trigger', 'aria-haspopup': 'dialog',
     style: 'margin:0 0 1.25rem; width:100%',
-    'aria-label': 'Go to a book and chapter',
     onclick: () => openGoTo({ navigate }),
   },
     el('span', {},

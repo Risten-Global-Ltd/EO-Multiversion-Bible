@@ -99,6 +99,7 @@ export async function render(host, params, navigate) {
 
 async function todayCard(tr, navigate) {
   const [bookId, chapter, verse] = DAILY[dayIndex()];
+  const affirmationsReady = loadAffirmations(); // fetched alongside the verse, not after it
   let verseText = '';
   try { verseText = await bible.getVerse(tr, bookId, chapter, verse); } catch { verseText = ''; }
   if (!verseText) {
@@ -106,7 +107,7 @@ async function todayCard(tr, navigate) {
   }
   verseText = stripPsalmTitle(cleanVerse(verseText), bookId, verse);
 
-  const list = await loadAffirmations();
+  const list = await affirmationsReady;
   const aff = list.length ? list[(dayOfYear() + 7) % list.length] : null;
 
   const abbr = bible.getTranslation(tr).abbr;
@@ -323,7 +324,6 @@ function testamentCards(navigate) {
         const books = bible.booksIn(t.id);
         return el('button', {
           class: 'card testament',
-          'aria-label': `${t.name}, ${books.length} books`,
           onclick: () => navigate(`#/library/${t.id}`),
         },
           el('span', { class: 'testament__body' },

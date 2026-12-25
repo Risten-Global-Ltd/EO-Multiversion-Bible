@@ -144,13 +144,13 @@ export function openGoTo({ navigate, bookId = null, chapter = null, start = 'cha
           shown++;
           list.append(el('button', {
             class: 'book-row', 'aria-current': String(b.id === bookId),
-            'aria-label': `${b.name}, ${b.chapters.length} chapters`,
             dataset: { book: b.id },
             onclick: () => showChapters(b.id, true),
           },
             el('span', { class: 'book-row__name', text: b.name }),
             el('span', { class: 'book-row__id', text: b.id }),
-            el('span', { class: 'book-row__ch', text: String(b.chapters.length) })));
+            el('span', { class: 'book-row__ch', text: String(b.chapters.length) }),
+            el('span', { class: 'sr-only', text: ' chapters' })));
         }
       }
       if (!shown) list.append(el('div', { class: 'empty', style: 'margin-top:1rem', text: `No book matches “${q}”.` }));

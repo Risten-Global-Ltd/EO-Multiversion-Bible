@@ -7,7 +7,7 @@
  *                is immutable, so once a book is saved it is simply kept.
  */
 const VERSION = 'v1';
-const SHELL = 'eo-shell-v8'; // bumped: Phase 4 responsive and appearance styles; Scripture cache is kept
+const SHELL = 'eo-shell-v9'; // bumped: Phase 4 responsive and appearance styles; Scripture cache is kept
 const SCRIPTURE = `eo-scripture-${VERSION}`;
 const KEEP = new Set([SHELL, SCRIPTURE]);
 

@@ -54,7 +54,7 @@ function versionPicker(onChange) {
     wrap.append(el('span', { class: 'version-group', style: 'grid-column:1/-1', text: g.label }));
     for (const t of set) {
       wrap.append(el('button', {
-        class: 'version', dataset: { tr: t.id }, 'aria-label': `${t.name} (${t.year})`,
+        class: 'version', dataset: { tr: t.id },
         onclick: () => {
           settings.set('translation', t.id);
           paint();
@@ -122,13 +122,13 @@ function filterBox(placeholder, onFilter, onEnter) {
 function bookRow(b, navigate, showTestamentTag) {
   return el('button', {
     class: 'book-row',
-    'aria-label': `${b.name}, ${b.chapters.length} chapters`,
     onclick: () => navigate(`#/library/book/${b.id}`),
   },
     el('span', { class: 'book-row__name', text: b.name }),
     el('span', { class: 'book-row__id', text: b.id }),
     showTestamentTag && el('span', { class: 'book-row__tag', text: b.testament }),
-    el('span', { class: 'book-row__ch', text: String(b.chapters.length) })
+    el('span', { class: 'book-row__ch', text: String(b.chapters.length) }),
+    el('span', { class: 'sr-only', text: ' chapters' })
   );
 }
 
@@ -150,7 +150,6 @@ function renderHome(host, navigate) {
     const chapters = books.reduce((a, b) => a + b.chapters.length, 0);
     list.append(el('button', {
       class: 'card testament',
-      'aria-label': `${t.name}, ${books.length} books`,
       onclick: () => navigate(`#/library/${t.id}`),
     },
       el('span', { class: 'testament__body' },
@@ -254,7 +253,7 @@ function renderChapters(host, bookId, navigate) {
     })));
 
   host.append(el('button', {
-    class: 'book-link', 'aria-label': `Read ${b.name} from chapter 1`,
+    class: 'book-link',
     onclick: () => navigate(`#/read/${settings.get('translation')}/${b.id}/1`),
   },
     el('span', { text: `Read ${b.name} from the start` }),

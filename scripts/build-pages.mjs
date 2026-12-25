@@ -254,7 +254,7 @@ const welcomeBody = `<section class="w-hero" aria-labelledby="w-title">
 <p class="w-lead">${esc(ABOUT_INTRO)}</p>
 </div>
 </section>
-<section class="w-band" aria-label="${esc(APP_NAME)}">
+<section class="w-band">
 <div class="w-inner">
 <picture>
 <source type="image/webp" srcset="/assets/welcome/home-390.webp 390w, /assets/welcome/home-780.webp 780w" sizes="(min-width: 48rem) 300px, 72vw">
