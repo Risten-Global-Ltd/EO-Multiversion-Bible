@@ -1,0 +1,1872 @@
+{
+  "startDate": "2026-12-25",
+  "endDate": "2027-12-31",
+  "requiredCount": 372,
+  "availableCount": 7,
+  "missingCount": 365,
+  "approvedCount": 0,
+  "totalWords": 1446,
+  "productionReady": false,
+  "dates": [
+    {
+      "date": "2026-12-25",
+      "sequence": 1,
+      "status": "draft_available"
+    },
+    {
+      "date": "2026-12-26",
+      "sequence": 2,
+      "status": "draft_available"
+    },
+    {
+      "date": "2026-12-27",
+      "sequence": 3,
+      "status": "draft_available"
+    },
+    {
+      "date": "2026-12-28",
+      "sequence": 4,
+      "status": "draft_available"
+    },
+    {
+      "date": "2026-12-29",
+      "sequence": 5,
+      "status": "draft_available"
+    },
+    {
+      "date": "2026-12-30",
+      "sequence": 6,
+      "status": "draft_available"
+    },
+    {
+      "date": "2026-12-31",
+      "sequence": 7,
+      "status": "draft_available"
+    },
+    {
+      "date": "2027-01-01",
+      "sequence": 8,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-02",
+      "sequence": 9,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-03",
+      "sequence": 10,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-04",
+      "sequence": 11,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-05",
+      "sequence": 12,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-06",
+      "sequence": 13,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-07",
+      "sequence": 14,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-08",
+      "sequence": 15,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-09",
+      "sequence": 16,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-10",
+      "sequence": 17,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-11",
+      "sequence": 18,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-12",
+      "sequence": 19,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-13",
+      "sequence": 20,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-14",
+      "sequence": 21,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-15",
+      "sequence": 22,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-16",
+      "sequence": 23,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-17",
+      "sequence": 24,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-18",
+      "sequence": 25,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-19",
+      "sequence": 26,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-20",
+      "sequence": 27,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-21",
+      "sequence": 28,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-22",
+      "sequence": 29,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-23",
+      "sequence": 30,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-24",
+      "sequence": 31,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-25",
+      "sequence": 32,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-26",
+      "sequence": 33,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-27",
+      "sequence": 34,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-28",
+      "sequence": 35,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-29",
+      "sequence": 36,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-30",
+      "sequence": 37,
+      "status": "missing"
+    },
+    {
+      "date": "2027-01-31",
+      "sequence": 38,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-01",
+      "sequence": 39,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-02",
+      "sequence": 40,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-03",
+      "sequence": 41,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-04",
+      "sequence": 42,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-05",
+      "sequence": 43,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-06",
+      "sequence": 44,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-07",
+      "sequence": 45,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-08",
+      "sequence": 46,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-09",
+      "sequence": 47,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-10",
+      "sequence": 48,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-11",
+      "sequence": 49,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-12",
+      "sequence": 50,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-13",
+      "sequence": 51,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-14",
+      "sequence": 52,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-15",
+      "sequence": 53,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-16",
+      "sequence": 54,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-17",
+      "sequence": 55,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-18",
+      "sequence": 56,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-19",
+      "sequence": 57,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-20",
+      "sequence": 58,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-21",
+      "sequence": 59,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-22",
+      "sequence": 60,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-23",
+      "sequence": 61,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-24",
+      "sequence": 62,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-25",
+      "sequence": 63,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-26",
+      "sequence": 64,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-27",
+      "sequence": 65,
+      "status": "missing"
+    },
+    {
+      "date": "2027-02-28",
+      "sequence": 66,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-01",
+      "sequence": 67,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-02",
+      "sequence": 68,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-03",
+      "sequence": 69,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-04",
+      "sequence": 70,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-05",
+      "sequence": 71,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-06",
+      "sequence": 72,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-07",
+      "sequence": 73,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-08",
+      "sequence": 74,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-09",
+      "sequence": 75,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-10",
+      "sequence": 76,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-11",
+      "sequence": 77,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-12",
+      "sequence": 78,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-13",
+      "sequence": 79,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-14",
+      "sequence": 80,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-15",
+      "sequence": 81,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-16",
+      "sequence": 82,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-17",
+      "sequence": 83,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-18",
+      "sequence": 84,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-19",
+      "sequence": 85,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-20",
+      "sequence": 86,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-21",
+      "sequence": 87,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-22",
+      "sequence": 88,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-23",
+      "sequence": 89,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-24",
+      "sequence": 90,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-25",
+      "sequence": 91,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-26",
+      "sequence": 92,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-27",
+      "sequence": 93,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-28",
+      "sequence": 94,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-29",
+      "sequence": 95,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-30",
+      "sequence": 96,
+      "status": "missing"
+    },
+    {
+      "date": "2027-03-31",
+      "sequence": 97,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-01",
+      "sequence": 98,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-02",
+      "sequence": 99,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-03",
+      "sequence": 100,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-04",
+      "sequence": 101,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-05",
+      "sequence": 102,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-06",
+      "sequence": 103,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-07",
+      "sequence": 104,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-08",
+      "sequence": 105,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-09",
+      "sequence": 106,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-10",
+      "sequence": 107,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-11",
+      "sequence": 108,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-12",
+      "sequence": 109,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-13",
+      "sequence": 110,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-14",
+      "sequence": 111,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-15",
+      "sequence": 112,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-16",
+      "sequence": 113,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-17",
+      "sequence": 114,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-18",
+      "sequence": 115,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-19",
+      "sequence": 116,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-20",
+      "sequence": 117,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-21",
+      "sequence": 118,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-22",
+      "sequence": 119,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-23",
+      "sequence": 120,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-24",
+      "sequence": 121,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-25",
+      "sequence": 122,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-26",
+      "sequence": 123,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-27",
+      "sequence": 124,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-28",
+      "sequence": 125,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-29",
+      "sequence": 126,
+      "status": "missing"
+    },
+    {
+      "date": "2027-04-30",
+      "sequence": 127,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-01",
+      "sequence": 128,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-02",
+      "sequence": 129,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-03",
+      "sequence": 130,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-04",
+      "sequence": 131,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-05",
+      "sequence": 132,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-06",
+      "sequence": 133,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-07",
+      "sequence": 134,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-08",
+      "sequence": 135,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-09",
+      "sequence": 136,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-10",
+      "sequence": 137,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-11",
+      "sequence": 138,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-12",
+      "sequence": 139,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-13",
+      "sequence": 140,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-14",
+      "sequence": 141,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-15",
+      "sequence": 142,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-16",
+      "sequence": 143,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-17",
+      "sequence": 144,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-18",
+      "sequence": 145,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-19",
+      "sequence": 146,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-20",
+      "sequence": 147,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-21",
+      "sequence": 148,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-22",
+      "sequence": 149,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-23",
+      "sequence": 150,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-24",
+      "sequence": 151,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-25",
+      "sequence": 152,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-26",
+      "sequence": 153,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-27",
+      "sequence": 154,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-28",
+      "sequence": 155,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-29",
+      "sequence": 156,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-30",
+      "sequence": 157,
+      "status": "missing"
+    },
+    {
+      "date": "2027-05-31",
+      "sequence": 158,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-01",
+      "sequence": 159,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-02",
+      "sequence": 160,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-03",
+      "sequence": 161,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-04",
+      "sequence": 162,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-05",
+      "sequence": 163,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-06",
+      "sequence": 164,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-07",
+      "sequence": 165,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-08",
+      "sequence": 166,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-09",
+      "sequence": 167,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-10",
+      "sequence": 168,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-11",
+      "sequence": 169,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-12",
+      "sequence": 170,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-13",
+      "sequence": 171,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-14",
+      "sequence": 172,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-15",
+      "sequence": 173,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-16",
+      "sequence": 174,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-17",
+      "sequence": 175,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-18",
+      "sequence": 176,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-19",
+      "sequence": 177,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-20",
+      "sequence": 178,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-21",
+      "sequence": 179,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-22",
+      "sequence": 180,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-23",
+      "sequence": 181,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-24",
+      "sequence": 182,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-25",
+      "sequence": 183,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-26",
+      "sequence": 184,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-27",
+      "sequence": 185,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-28",
+      "sequence": 186,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-29",
+      "sequence": 187,
+      "status": "missing"
+    },
+    {
+      "date": "2027-06-30",
+      "sequence": 188,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-01",
+      "sequence": 189,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-02",
+      "sequence": 190,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-03",
+      "sequence": 191,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-04",
+      "sequence": 192,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-05",
+      "sequence": 193,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-06",
+      "sequence": 194,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-07",
+      "sequence": 195,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-08",
+      "sequence": 196,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-09",
+      "sequence": 197,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-10",
+      "sequence": 198,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-11",
+      "sequence": 199,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-12",
+      "sequence": 200,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-13",
+      "sequence": 201,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-14",
+      "sequence": 202,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-15",
+      "sequence": 203,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-16",
+      "sequence": 204,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-17",
+      "sequence": 205,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-18",
+      "sequence": 206,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-19",
+      "sequence": 207,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-20",
+      "sequence": 208,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-21",
+      "sequence": 209,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-22",
+      "sequence": 210,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-23",
+      "sequence": 211,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-24",
+      "sequence": 212,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-25",
+      "sequence": 213,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-26",
+      "sequence": 214,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-27",
+      "sequence": 215,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-28",
+      "sequence": 216,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-29",
+      "sequence": 217,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-30",
+      "sequence": 218,
+      "status": "missing"
+    },
+    {
+      "date": "2027-07-31",
+      "sequence": 219,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-01",
+      "sequence": 220,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-02",
+      "sequence": 221,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-03",
+      "sequence": 222,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-04",
+      "sequence": 223,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-05",
+      "sequence": 224,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-06",
+      "sequence": 225,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-07",
+      "sequence": 226,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-08",
+      "sequence": 227,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-09",
+      "sequence": 228,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-10",
+      "sequence": 229,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-11",
+      "sequence": 230,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-12",
+      "sequence": 231,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-13",
+      "sequence": 232,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-14",
+      "sequence": 233,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-15",
+      "sequence": 234,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-16",
+      "sequence": 235,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-17",
+      "sequence": 236,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-18",
+      "sequence": 237,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-19",
+      "sequence": 238,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-20",
+      "sequence": 239,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-21",
+      "sequence": 240,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-22",
+      "sequence": 241,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-23",
+      "sequence": 242,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-24",
+      "sequence": 243,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-25",
+      "sequence": 244,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-26",
+      "sequence": 245,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-27",
+      "sequence": 246,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-28",
+      "sequence": 247,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-29",
+      "sequence": 248,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-30",
+      "sequence": 249,
+      "status": "missing"
+    },
+    {
+      "date": "2027-08-31",
+      "sequence": 250,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-01",
+      "sequence": 251,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-02",
+      "sequence": 252,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-03",
+      "sequence": 253,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-04",
+      "sequence": 254,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-05",
+      "sequence": 255,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-06",
+      "sequence": 256,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-07",
+      "sequence": 257,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-08",
+      "sequence": 258,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-09",
+      "sequence": 259,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-10",
+      "sequence": 260,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-11",
+      "sequence": 261,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-12",
+      "sequence": 262,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-13",
+      "sequence": 263,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-14",
+      "sequence": 264,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-15",
+      "sequence": 265,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-16",
+      "sequence": 266,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-17",
+      "sequence": 267,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-18",
+      "sequence": 268,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-19",
+      "sequence": 269,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-20",
+      "sequence": 270,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-21",
+      "sequence": 271,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-22",
+      "sequence": 272,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-23",
+      "sequence": 273,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-24",
+      "sequence": 274,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-25",
+      "sequence": 275,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-26",
+      "sequence": 276,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-27",
+      "sequence": 277,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-28",
+      "sequence": 278,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-29",
+      "sequence": 279,
+      "status": "missing"
+    },
+    {
+      "date": "2027-09-30",
+      "sequence": 280,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-01",
+      "sequence": 281,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-02",
+      "sequence": 282,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-03",
+      "sequence": 283,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-04",
+      "sequence": 284,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-05",
+      "sequence": 285,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-06",
+      "sequence": 286,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-07",
+      "sequence": 287,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-08",
+      "sequence": 288,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-09",
+      "sequence": 289,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-10",
+      "sequence": 290,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-11",
+      "sequence": 291,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-12",
+      "sequence": 292,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-13",
+      "sequence": 293,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-14",
+      "sequence": 294,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-15",
+      "sequence": 295,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-16",
+      "sequence": 296,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-17",
+      "sequence": 297,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-18",
+      "sequence": 298,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-19",
+      "sequence": 299,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-20",
+      "sequence": 300,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-21",
+      "sequence": 301,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-22",
+      "sequence": 302,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-23",
+      "sequence": 303,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-24",
+      "sequence": 304,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-25",
+      "sequence": 305,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-26",
+      "sequence": 306,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-27",
+      "sequence": 307,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-28",
+      "sequence": 308,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-29",
+      "sequence": 309,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-30",
+      "sequence": 310,
+      "status": "missing"
+    },
+    {
+      "date": "2027-10-31",
+      "sequence": 311,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-01",
+      "sequence": 312,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-02",
+      "sequence": 313,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-03",
+      "sequence": 314,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-04",
+      "sequence": 315,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-05",
+      "sequence": 316,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-06",
+      "sequence": 317,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-07",
+      "sequence": 318,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-08",
+      "sequence": 319,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-09",
+      "sequence": 320,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-10",
+      "sequence": 321,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-11",
+      "sequence": 322,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-12",
+      "sequence": 323,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-13",
+      "sequence": 324,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-14",
+      "sequence": 325,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-15",
+      "sequence": 326,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-16",
+      "sequence": 327,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-17",
+      "sequence": 328,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-18",
+      "sequence": 329,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-19",
+      "sequence": 330,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-20",
+      "sequence": 331,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-21",
+      "sequence": 332,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-22",
+      "sequence": 333,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-23",
+      "sequence": 334,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-24",
+      "sequence": 335,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-25",
+      "sequence": 336,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-26",
+      "sequence": 337,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-27",
+      "sequence": 338,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-28",
+      "sequence": 339,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-29",
+      "sequence": 340,
+      "status": "missing"
+    },
+    {
+      "date": "2027-11-30",
+      "sequence": 341,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-01",
+      "sequence": 342,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-02",
+      "sequence": 343,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-03",
+      "sequence": 344,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-04",
+      "sequence": 345,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-05",
+      "sequence": 346,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-06",
+      "sequence": 347,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-07",
+      "sequence": 348,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-08",
+      "sequence": 349,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-09",
+      "sequence": 350,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-10",
+      "sequence": 351,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-11",
+      "sequence": 352,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-12",
+      "sequence": 353,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-13",
+      "sequence": 354,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-14",
+      "sequence": 355,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-15",
+      "sequence": 356,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-16",
+      "sequence": 357,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-17",
+      "sequence": 358,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-18",
+      "sequence": 359,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-19",
+      "sequence": 360,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-20",
+      "sequence": 361,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-21",
+      "sequence": 362,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-22",
+      "sequence": 363,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-23",
+      "sequence": 364,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-24",
+      "sequence": 365,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-25",
+      "sequence": 366,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-26",
+      "sequence": 367,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-27",
+      "sequence": 368,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-28",
+      "sequence": 369,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-29",
+      "sequence": 370,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-30",
+      "sequence": 371,
+      "status": "missing"
+    },
+    {
+      "date": "2027-12-31",
+      "sequence": 372,
+      "status": "missing"
+    }
+  ]
+}

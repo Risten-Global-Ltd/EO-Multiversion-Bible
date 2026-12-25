@@ -1291,3 +1291,62 @@ input[type='range'] { max-width: 100%; }
 .page-title, .testament__name, .band .page-sub { overflow-wrap: break-word; }
 /* Night: a gold verse number on the dark-gold highlight was 2.96:1; ivory is 6:1 or better */
 [data-theme='night'] .v[data-hl] .v__n { color: var(--text); }
+
+
+/* ---- long-form daily affirmation ------------------------------------------ */
+.today__aff-title {
+  font-family: var(--serif); font-weight: 700; font-size: var(--fs-18); line-height: 1.3;
+  color: var(--gold); margin-bottom: .5rem;
+}
+.view--aff { padding: 0; }
+.aff-page {
+  max-width: 40rem; margin: 0 auto;
+  padding: var(--sp-6) var(--sp-4) calc(var(--nav-h) + var(--sp-8));
+  background: var(--bg); color: var(--text);
+}
+.aff-page__label { font-size: var(--fs-12); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.aff-page__eyebrow { margin-top: var(--sp-2); font-family: var(--serif); font-size: var(--fs-14); font-weight: 600; letter-spacing: .32em; color: var(--text-2); }
+.aff-page__title {
+  margin-top: var(--sp-4); font-family: var(--serif); font-weight: 700; color: var(--text);
+  font-size: clamp(1.9375rem, 6vw, 2.75rem); line-height: 1.12; letter-spacing: -.01em; text-wrap: balance;
+}
+.aff-page__text {
+  margin-top: var(--sp-5); font-family: var(--serif); color: var(--text);
+  font-size: clamp(1.1875rem, 1rem + .8vw, 1.375rem); line-height: 1.78; text-wrap: pretty;
+  max-width: 36rem; hyphens: manual;
+}
+.aff-page__rule { width: 3.5rem; height: 2px; margin: var(--sp-6) 0 var(--sp-5); background: var(--gold-line); }
+.aff-h2 { font-family: var(--sans); font-size: var(--fs-14); font-weight: 700; letter-spacing: .08em; color: var(--text-2); margin-bottom: var(--sp-2); }
+.aff-refs { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); }
+.aff-refs li { font-family: var(--serif); font-size: var(--fs-16); color: var(--accent); font-weight: 600; }
+.aff-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-6); }
+.aff-act {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: var(--target); min-width: var(--target); padding: 0 var(--sp-4);
+  border: 1px solid var(--rule); border-radius: var(--radius-ctl); background: var(--surface); color: var(--text);
+  font-size: var(--fs-14); font-weight: 600; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.aff-act:hover { border-color: var(--accent-bright); }
+.aff-act[aria-pressed='true'] { border-color: var(--accent-bright); color: var(--accent); }
+.aff-act__icon { display: grid; place-items: center; }
+.aff-act__icon svg { width: 1.25rem; height: 1.25rem; }
+.aff-nav { display: grid; gap: var(--sp-3); margin-top: var(--sp-7); }
+.aff-nav__btn {
+  display: grid; gap: .125rem; text-align: left; min-height: var(--target); padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--rule); border-radius: var(--radius-surf); background: var(--surface); color: var(--text);
+  font-family: var(--serif); font-size: var(--fs-16); font-weight: 600; touch-action: manipulation;
+}
+.aff-nav__btn--today { border-color: var(--accent-bright); }
+.aff-nav__kicker { font-family: var(--sans); font-size: var(--fs-12); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.aff-archive { margin-top: var(--sp-7); }
+.aff-archive__list { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
+.aff-archive__item {
+  width: 100%; text-align: left; min-height: var(--target); padding: var(--sp-3) 0; border-bottom: 1px solid var(--rule);
+  font-family: var(--serif); font-size: var(--fs-16); color: var(--text); touch-action: manipulation;
+}
+.aff-archive__item:hover { color: var(--accent); }
+.aff-act:focus-visible, .aff-nav__btn:focus-visible, .aff-archive__item:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .aff-page { animation: aff-in .28s var(--ease) both; }
+  @keyframes aff-in { from { opacity: 0; } to { opacity: 1; } }
+}

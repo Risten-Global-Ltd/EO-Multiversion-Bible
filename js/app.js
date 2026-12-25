@@ -15,6 +15,7 @@ import * as search from './search.js';
 import * as studyView from './study-view.js';
 import * as plansView from './plans-view.js';
 import * as settingsView from './settings-view.js';
+import * as affirmationView from './affirmations.js';
 
 const outlet = document.getElementById('outlet');
 const titleNode = document.getElementById('view-title');
@@ -138,6 +139,12 @@ async function route() {
         plansView.render(outlet, params, navigate);
         break;
       }
+      case 'affirmation': {
+        titleNode.textContent = 'Affirmation';
+        setNav('#/');
+        await affirmationView.render(outlet, params, navigate, segments[1]);
+        break;
+      }
       case 'settings': {
         titleNode.textContent = 'Settings';
         setNav('#/settings');
@@ -205,6 +212,23 @@ trButton.addEventListener('click', () => {
     route();
   }
 });
+
+/* ---- a new day ------------------------------------------------------------
+   The affirmation follows the device's own calendar day. If the app is open (or
+   comes back to the front) after local midnight, Home and the affirmation page
+   redraw so they show the new day's entry. */
+let shownDay = affirmationView.localDayNumber();
+function newDayCheck() {
+  const now = affirmationView.localDayNumber();
+  if (now === shownDay) return;
+  shownDay = now;
+  const view = document.documentElement.dataset.view;
+  if (view === 'home' || view === 'affirmation') route();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) newDayCheck(); });
+window.addEventListener('focus', newDayCheck);
+window.addEventListener('pageshow', newDayCheck);
+setInterval(newDayCheck, 30000);
 
 /* ---- boot ---------------------------------------------------------------- */
 // Honour a deep link if one was supplied, and follow the back button where the

@@ -11,6 +11,7 @@ import * as study from './study.js';
 import * as library from './library.js';
 import * as store from './storage.js';
 import * as audio from './audio.js';
+import * as daily from './affirmations.js';
 import { el, clear, icon, toast, shareText, MONOGRAM } from './ui.js';
 
 /* A rota of references, not text. The verse itself is always read from the
@@ -100,6 +101,7 @@ export async function render(host, params, navigate) {
 async function todayCard(tr, navigate) {
   const [bookId, chapter, verse] = DAILY[dayIndex()];
   const affirmationsReady = loadAffirmations(); // fetched alongside the verse, not after it
+  const dailyReady = daily.loadDaily();
   let verseText = '';
   try { verseText = await bible.getVerse(tr, bookId, chapter, verse); } catch { verseText = ''; }
   if (!verseText) {
@@ -108,7 +110,11 @@ async function todayCard(tr, navigate) {
   verseText = stripPsalmTitle(cleanVerse(verseText), bookId, verse);
 
   const list = await affirmationsReady;
+  /* The long-form entry for today, when one has been written; otherwise the short
+     declaration below, exactly as before. */
+  const longAff = daily.entryFor(await dailyReady);
   const aff = list.length ? list[(dayOfYear() + 7) % list.length] : null;
+  const hasAff = !!(longAff || aff);
 
   const abbr = bible.getTranslation(tr).abbr;
   const verseRef = bible.formatRef(bookId, chapter, verse);
@@ -144,7 +150,10 @@ async function todayCard(tr, navigate) {
     amenBtn.setAttribute('aria-label', amenDone() ? 'Amen. Done for today.' : 'Amen');
   }
 
-  const currentText = () => (current === 'aff' && aff ? aff.text : `${verseText} ${verseRef}.`);
+  const currentText = () => {
+    if (current === 'aff' && longAff) return `${longAff.title}. ${longAff.text}`;
+    return current === 'aff' && aff ? aff.text : `${verseText} ${verseRef}.`;
+  };
 
   let poll = null;
   function resetListen() {
@@ -171,10 +180,10 @@ async function todayCard(tr, navigate) {
     toast(on ? 'Saved to favourites' : 'Removed from favourites');
   }
   async function onShare() {
-    const isAff = current === 'aff' && aff;
+    const isAff = current === 'aff' && hasAff;
     const title = isAff ? 'Daily affirmation' : verseRef;
     const body = isAff
-      ? `${aff.text}\n\u2014 ${affRef}`
+      ? (longAff ? daily.shareBody(longAff) : `${aff.text}\n\u2014 ${affRef}`)
       : `\u201c${verseText}\u201d\n\u2014 ${verseRef} (${abbr})`;
     const result = await shareText(title, `${body}\n\nThe EO Multiversion Bible \u00b7 eobibles.com`);
     if (result === 'copied') toast('Copied');
@@ -191,7 +200,7 @@ async function todayCard(tr, navigate) {
     class: 'today__tab', role: 'tab', id: 'tab-verse', 'aria-controls': 'today-panel',
     onclick: () => show('verse'),
   }, 'Verse');
-  const tabAff = aff ? el('button', {
+  const tabAff = hasAff ? el('button', {
     class: 'today__tab', role: 'tab', id: 'tab-aff', 'aria-controls': 'today-panel',
     onclick: () => show('aff'),
   }, 'Affirmation') : null;
@@ -209,12 +218,19 @@ async function todayCard(tr, navigate) {
         el('p', { class: 'today__ref', text: `${verseRef} \u00b7 ${abbr}` }));
       saveBtn.hidden = false;
     } else {
-      panel.append(
-        el('p', { class: 'today__text today__text--aff', text: aff.text }),
-        el('button', {
-          class: 'today__source',
-          onclick: () => navigate(`#/read/${tr}/${aff.ref[0]}/${aff.ref[1]}`),
-        }, `Read ${affRef}`));
+      if (longAff) {
+        panel.append(
+          el('p', { class: 'today__aff-title', text: longAff.title }),
+          el('p', { class: 'today__text today__text--aff', text: daily.excerpt(longAff.text) }),
+          el('button', { class: 'today__source', onclick: () => navigate('#/affirmation') }, 'Read full affirmation'));
+      } else {
+        panel.append(
+          el('p', { class: 'today__text today__text--aff', text: aff.text }),
+          el('button', {
+            class: 'today__source',
+            onclick: () => navigate(`#/read/${tr}/${aff.ref[0]}/${aff.ref[1]}`),
+          }, `Read ${affRef}`));
+      }
       saveBtn.hidden = true;
     }
   }
