@@ -9,6 +9,7 @@
  *   bible/<book>.html                   original introduction + chapter list
  *   bible/<book>/<n>.html               the chapter text (Webster's 1833, public domain)
  *   about.html how-to-use.html translations.html   short guide pages
+ *   welcome.html                        the landing page (existing copy only; see WELCOME below)
  *   sitemap.xml                         the core pages above plus every generated page
  *
  * Each page is a single .html file, like the legal pages. Cloudflare serves
@@ -44,7 +45,7 @@ const appUrl = (tr, b, n) => `/#/read/${tr}/${b.id}/${n}`;
 
 /* ---- shared page shell ------------------------------------------------------ */
 const NAV = [['/', 'Open the app'], ['/bible', 'Bible'], ['/translations', 'Translations'], ['/how-to-use', 'How to use'], ['/about', 'About']];
-function page({ path, title, description, body, type = 'website' }) {
+function page({ path, title, description, body, type = 'website', bodyClass = 'doc', mainClass = 'doc__main' }) {
   const url = SITE + path;
   return `<!DOCTYPE html>
 <html lang="en-GB" data-theme="day">
@@ -65,12 +66,12 @@ function page({ path, title, description, body, type = 'website' }) {
 <link rel="stylesheet" href="/css/app.css">
 <link rel="stylesheet" href="/css/pages.css">
 </head>
-<body class="doc">
+<body class="${bodyClass}">
 <header class="doc__top">
 <a class="doc__brand" href="/bible">${esc(APP_NAME)}</a>
 <nav aria-label="Site">${NAV.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}</nav>
 </header>
-<main class="doc__main">
+<main class="${mainClass}">
 ${body}
 </main>
 <footer class="doc__foot">
@@ -90,7 +91,7 @@ const emit = (path, p) => {
 
 /* clean out the last run so deleted or renamed pages never linger */
 rmSync(join(ROOT, 'bible'), { recursive: true, force: true });
-for (const f of ['bible.html', 'about.html', 'how-to-use.html', 'translations.html']) rmSync(join(ROOT, f), { force: true });
+for (const f of ['bible.html', 'about.html', 'how-to-use.html', 'translations.html', 'welcome.html']) rmSync(join(ROOT, f), { force: true });
 
 /* ---- chapter pages ---------------------------------------------------------- */
 let chapterCount = 0, verseCount = 0;
@@ -162,14 +163,36 @@ emit('/bible', {
 <h2>New Testament</h2>${group('NT')}`,
 });
 
+/* ---- shared copy -------------------------------------------------------------
+ * The guide pages and the landing page draw on the same strings, so nothing on
+ * the landing page is new wording. */
+const TAGLINE = 'Five translations. One Scripture library.';
+const ABOUT_INTRO = `${APP_NAME} is a free Bible app built to be simple, fast and private. You can read five public-domain English translations, compare them verse by verse, listen to a chapter read aloud, highlight and add notes, follow reading plans and use the app without a connection once a translation is saved to your device.`;
+const TR = [
+  { id: 'webster', name: 'Webster’s Bible (1833)', text: 'Noah Webster’s careful revision of the King James Version. It keeps the familiar sound of the KJV while correcting some grammar and replacing words that had become obscure. A good choice if you love traditional wording.' },
+  { id: 'asv', name: 'American Standard Version (1901)', text: 'A careful, literal revision of the KJV tradition, valued for its consistency and accuracy. It renders the divine name as “Jehovah”. Often used for close study of wording.' },
+  { id: 'bsb', name: 'Berean Standard Bible (2023)', text: 'A modern, readable translation that stays close to the original languages. A good everyday reading Bible and a helpful comparison beside older versions.' },
+  { id: 'webbe', name: 'World English Bible, British Edition', text: 'A modern update of the American Standard Version, written in clear contemporary English, with British spelling in this edition. Easy to read aloud.' },
+  { id: 'ylt', name: 'Young’s Literal Translation (1898)', text: 'A very literal rendering that follows the original word order and tenses closely. It can read stiffly, but it is useful for seeing exactly how the original expresses an idea.' },
+];
+const HOW = [
+  ['Reading', 'Choose a book and chapter from the Bible tab, or tap the book or chapter button while reading to jump somewhere else without going back. Swipe left or right to move between chapters. The Old and New Testament tabs keep long lists short.'],
+  ['Changing translation', 'Tap the version button to switch translation. The app keeps your place, so you can read the same chapter in another version straight away.'],
+  ['Comparing translations', 'Turn on Compare, then tap any verse to see it in every translation together. This is a quick way to see where wording differs and why.'],
+  ['Listening', 'Tap Listen to hear the chapter read aloud. You can pick a voice in Settings, and set any speed from very slow to fast. Tap a verse while listening to jump to it. The voice comes from your own device, so quality depends on the voices installed on your phone or computer.'],
+  ['Highlights, bookmarks and notes', 'Press and hold a verse to bookmark it, highlight it in a colour or write a private note. Everything you save appears in the Study tab and stays on your device.'],
+  ['Searching', 'Use the Search tab to find a word or phrase across the Bible.'],
+  ['Reading offline', 'In Settings, choose Save this translation for offline reading to download all 66 books to your device so the Bible works with no connection.'],
+];
+
 /* ---- guide pages ------------------------------------------------------------ */
 emit('/about', {
   title: `About ${APP_NAME}`,
   description: `${APP_NAME} is a free Bible reading and study app with five public-domain English translations, offline reading, audio and compare tools.`,
   priority: '0.6',
   body: `<h1>About ${esc(APP_NAME)}</h1>
-<p class="lead">Five translations. One Scripture library.</p>
-<p>${esc(APP_NAME)} is a free Bible app built to be simple, fast and private. You can read five public-domain English translations, compare them verse by verse, listen to a chapter read aloud, highlight and add notes, follow reading plans and use the app without a connection once a translation is saved to your device.</p>
+<p class="lead">${TAGLINE}</p>
+<p>${esc(ABOUT_INTRO)}</p>
 <h2>Why public-domain translations?</h2>
 <p>The text of Webster’s Bible, the American Standard Version, the Berean Standard Bible, the World English Bible (British Edition) and Young’s Literal Translation can be shared freely. That lets the app stay free for readers and keeps the text reliable and unaltered. Each translation has its own character, explained in the <a href="/translations">translations guide</a>.</p>
 <h2>Your reading stays yours</h2>
@@ -185,20 +208,7 @@ emit('/how-to-use', {
   priority: '0.6',
   body: `<h1>How to use the app</h1>
 <p class="lead">A quick tour of the main features.</p>
-<h2>Reading</h2>
-<p>Choose a book and chapter from the Bible tab, or tap the book or chapter button while reading to jump somewhere else without going back. Swipe left or right to move between chapters. The Old and New Testament tabs keep long lists short.</p>
-<h2>Changing translation</h2>
-<p>Tap the version button to switch translation. The app keeps your place, so you can read the same chapter in another version straight away.</p>
-<h2>Comparing translations</h2>
-<p>Turn on Compare, then tap any verse to see it in every translation together. This is a quick way to see where wording differs and why.</p>
-<h2>Listening</h2>
-<p>Tap Listen to hear the chapter read aloud. You can pick a voice in Settings, and set any speed from very slow to fast. Tap a verse while listening to jump to it. The voice comes from your own device, so quality depends on the voices installed on your phone or computer.</p>
-<h2>Highlights, bookmarks and notes</h2>
-<p>Press and hold a verse to bookmark it, highlight it in a colour or write a private note. Everything you save appears in the Study tab and stays on your device.</p>
-<h2>Searching</h2>
-<p>Use the Search tab to find a word or phrase across the Bible.</p>
-<h2>Reading offline</h2>
-<p>In Settings, choose Save this translation for offline reading to download all 66 books to your device so the Bible works with no connection.</p>
+${HOW.map(([h, t]) => `<h2>${h}</h2>\n<p>${t}</p>`).join('\n')}
 <p><a class="btn-link" href="/">Open the app</a></p>`,
 });
 
@@ -208,19 +218,75 @@ emit('/translations', {
   priority: '0.8',
   body: `<h1>The five translations</h1>
 <p class="lead">Each one is in the public domain, and each has a different strength. Reading two or three side by side is one of the best ways to understand a passage.</p>
-<h2>Webster’s Bible (1833)</h2>
-<p>Noah Webster’s careful revision of the King James Version. It keeps the familiar sound of the KJV while correcting some grammar and replacing words that had become obscure. A good choice if you love traditional wording.</p>
-<h2>American Standard Version (1901)</h2>
-<p>A careful, literal revision of the KJV tradition, valued for its consistency and accuracy. It renders the divine name as “Jehovah”. Often used for close study of wording.</p>
-<h2>Berean Standard Bible (2023)</h2>
-<p>A modern, readable translation that stays close to the original languages. A good everyday reading Bible and a helpful comparison beside older versions.</p>
-<h2>World English Bible, British Edition</h2>
-<p>A modern update of the American Standard Version, written in clear contemporary English, with British spelling in this edition. Easy to read aloud.</p>
-<h2>Young’s Literal Translation (1898)</h2>
-<p>A very literal rendering that follows the original word order and tenses closely. It can read stiffly, but it is useful for seeing exactly how the original expresses an idea.</p>
+${TR.map((t) => `<h2>${t.name}</h2>\n<p>${t.text}</p>`).join('\n')}
 <h2>Which should I choose?</h2>
 <p>For devotional reading, many people like Webster’s or the Berean Standard Bible. For study, compare the ASV and Young’s with a modern version. In the app, turn on Compare and tap any verse to see all five at once.</p>
 <p><a class="btn-link" href="/">Open the app</a> <a href="/bible">Browse the books online</a></p>`,
+});
+
+/* ---- landing page ------------------------------------------------------------
+ * /welcome. Every sentence here is existing website copy (TAGLINE, ABOUT_INTRO,
+ * TR, HOW and the navigation labels). The only words not already on the site are
+ * the screenshot's alt text. The hero verse and the specimen verses are read
+ * straight from the Scripture data; nothing is paraphrased. */
+const verseOf = (tr, bookId, ch, v) => {
+  const t = read(`data/translations/${tr}/${bookId}.json`).c[ch - 1][v - 1];
+  if (!t) throw new Error(`Missing ${tr} ${bookId} ${ch}:${v}`);
+  return t;
+};
+const HERO = { book: 'JHN', ch: 1, v: 1 };
+const SPECIMEN = { book: 'JHN', ch: 3, v: 16 };
+const heroBook = canon.find((b) => b.id === HERO.book), specBook = canon.find((b) => b.id === SPECIMEN.book);
+const first = (t) => (t.includes('. ') ? t.slice(0, t.indexOf('. ') + 1) : t);
+const welcomeBody = `<section class="w-hero" aria-labelledby="w-title">
+<div class="w-inner">
+<h1 id="w-title">${esc(APP_NAME)}</h1>
+<figure class="w-fig">
+<blockquote class="w-verse"><p>${esc(verseOf('webster', HERO.book, HERO.ch, HERO.v))}</p></blockquote>
+<figcaption class="w-cite">${esc(heroBook.name)} ${HERO.ch}:${HERO.v} · ${esc(TRANSLATION.label)}</figcaption>
+</figure>
+<p class="w-actions"><a class="w-btn w-btn--gold" href="/">Open the app</a><a class="w-btn w-btn--line" href="/bible">Browse the books online</a></p>
+</div>
+</section>
+<section class="w-section">
+<div class="w-inner">
+<h2>${TAGLINE}</h2>
+<p class="w-lead">${esc(ABOUT_INTRO)}</p>
+</div>
+</section>
+<section class="w-band" aria-label="${esc(APP_NAME)}">
+<div class="w-inner">
+<picture>
+<source type="image/webp" srcset="/assets/welcome/home-390.webp 390w, /assets/welcome/home-780.webp 780w" sizes="(min-width: 48rem) 300px, 72vw">
+<img src="/assets/welcome/home-780.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="The app on a phone: today’s verse on a midnight card, with the Continue reading and Browse the Bible sections below.">
+</picture>
+</div>
+</section>
+<section class="w-section">
+<div class="w-inner">
+<h2>The five translations</h2>
+<ul class="w-trs">
+${TR.map((t) => `<li class="w-tr"><h3>${t.name}</h3><p class="w-spec"><sup>${SPECIMEN.v}</sup> ${esc(verseOf(t.id, SPECIMEN.book, SPECIMEN.ch, SPECIMEN.v))}</p><p class="w-spec-ref">${esc(specBook.name)} ${SPECIMEN.ch}:${SPECIMEN.v}</p><p>${t.text}</p></li>`).join('\n')}
+</ul>
+<p class="w-more"><a href="/translations">Translations</a></p>
+</div>
+</section>
+<section class="w-section">
+<div class="w-inner">
+<h2>How to use the app</h2>
+<ul class="w-feats">
+${HOW.map(([h, t]) => `<li><h3>${h}</h3><p>${first(t)}</p></li>`).join('\n')}
+</ul>
+<p class="w-more"><a href="/how-to-use">How to use</a></p>
+</div>
+</section>`;
+emit('/welcome', {
+  title: `${APP_NAME} — ${TAGLINE}`,
+  description: `${APP_NAME} is a free Bible reading and study app with five public-domain English translations, offline reading, audio and compare tools.`,
+  priority: '0.8',
+  bodyClass: 'doc welcome',
+  mainClass: 'welcome__main',
+  body: welcomeBody,
 });
 
 /* ---- sitemap ---------------------------------------------------------------- */
@@ -232,4 +298,4 @@ ${[...core.map(([p, pri, f]) => entry(p, pri, f)), ...urls.map((u) => entry(u.pa
 </urlset>
 `);
 
-console.log(`Built ${urls.length} pages: ${chapterCount} chapters (${verseCount} verses), ${canon.length} books, index, 3 guides. Sitemap lists ${urls.length + core.length} URLs.`);
+console.log(`Built ${urls.length} pages: ${chapterCount} chapters (${verseCount} verses), ${canon.length} books, index, 4 guides. Sitemap lists ${urls.length + core.length} URLs.`);
