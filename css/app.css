@@ -1220,3 +1220,72 @@ html[data-view]:not([data-view='home']) .topbar :focus-visible { outline-color: 
 .audio-row__num-wrap input[type='number'] { min-height: var(--target); width: 4rem; }
 input[type='time'] { min-height: var(--target); padding: .4rem .6rem; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); }
 .reader #reader-speed { margin-bottom: var(--sp-4); }
+
+/* ==========================================================================
+   Phase 4: responsive fixes found by the 10-size sweep
+   ========================================================================== */
+/* Chapter navigation: long next/previous names ("2 Thessalonians 1") must never
+   push the page wider than the screen. On phones the two arrows share a row and
+   "Chapters" sits underneath at full width. */
+.chapter-nav { flex-wrap: wrap; }
+.chapter-nav .btn { min-width: 0; }
+.chapter-nav .btn > span:not([style]) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+@media (max-width: 30rem) {
+  .chapter-nav > .btn:not(.btn--ghost) { flex: 1 1 calc(50% - var(--sp-2)); justify-content: space-between; }
+  .chapter-nav > .btn--ghost { order: 3; flex: 1 1 100%; border-color: var(--rule); }
+}
+/* Study tabs and other segmented controls on the smallest phones */
+.seg button { min-width: 0; }
+@media (max-width: 23rem) {
+  .seg button { padding-inline: .3rem; font-size: var(--fs-12); }
+}
+
+/* Short landscape screens (a phone on its side, about 390 px tall): the header and
+   bottom bar together used to take 30% of the height. The header now scrolls away
+   with the page and the bar becomes a slim row of icon plus label. */
+@media (max-height: 32rem) and (orientation: landscape) and (max-width: 61.99rem) {
+  :root { --nav-h: 2.75rem; }
+  .topbar { position: static; min-height: 2.75rem; padding-block: .2rem; }
+  .nav__item { grid-auto-flow: column; grid-auto-columns: max-content; align-content: center; justify-content: center; gap: .45rem; padding-block: 0; }
+  .nav__item svg { width: 1.15rem; height: 1.15rem; }
+  .band { min-height: 0; padding-block: var(--sp-3); }
+  .view { padding-top: var(--sp-4); }
+  .plate { padding-top: 0; }
+}
+/* Very narrow phones (320 px): the home button is dropped from the header so the
+   title can use two readable lines. The Today tab does the same job. */
+@media (max-width: 21.99rem) {
+  .topbar__brand { display: none; }
+}
+
+/* Large text (Android "largest font", browser text at 150-200%): rem-based sizes
+   grow, so anything that could not shrink is allowed to wrap instead of pushing
+   the page wider than the screen. */
+.topbar { flex-wrap: wrap; row-gap: var(--sp-1); }
+.topbar__spacer { display: none; }
+.topbar__title { flex: 1 1 0; min-width: 5rem; }
+.nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.nav__item { min-width: 0; }
+.nav__item > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.today__actions { flex-wrap: wrap; }
+.today__head { flex-wrap: wrap; }
+.searchbar input { min-width: 0; }
+.books { grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+.book-row { min-width: 0; }
+input[type='range'] { max-width: 100%; }
+.plate { flex-wrap: wrap; }
+.tools .tool { min-width: 0; }
+.tools .tool > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); }
+.stat-tile { min-width: 0; }
+.stat-tile__l { overflow-wrap: anywhere; }
+.seg { flex-wrap: wrap; }
+.seg button { flex: 1 1 auto; }
+.row > div { min-width: 0; max-width: 100%; }
+.row input[type='range'] { width: auto; flex: 0 1 10rem; min-width: 0; }
+.audio-row { flex-wrap: wrap; }
+.today__tabs { flex-wrap: wrap; }
+.today__tab { min-width: 0; }
+.page-title, .testament__name, .band .page-sub { overflow-wrap: break-word; }
+/* Night: a gold verse number on the dark-gold highlight was 2.96:1; ivory is 6:1 or better */
+[data-theme='night'] .v[data-hl] .v__n { color: var(--text); }

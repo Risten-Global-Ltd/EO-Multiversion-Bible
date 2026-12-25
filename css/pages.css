@@ -78,3 +78,11 @@ body.welcome .w-btn--line:hover { border-color: var(--ivory); }
   .w-actions { flex-direction: column; }
   body.welcome .w-btn { width: 100%; }
 }
+
+/* large text: long words in headings wrap instead of widening the page */
+.doc h1, .doc h2, .doc h3 { overflow-wrap: break-word; }
+.w-trs, .w-feats { grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+.w-tr { min-width: 0; overflow-wrap: break-word; }
+.doc a { overflow-wrap: anywhere; }
+/* the gold button needs navy text in Night (white on gold is under 3:1) */
+@media (prefers-color-scheme: dark) { .btn-link { color: var(--midnight) !important; } }

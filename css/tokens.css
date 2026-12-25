@@ -117,3 +117,26 @@
   --shadow-pop: 0 8px 24px -12px rgba(0,0,0,.8);
   color-scheme: dark;
 }
+
+/* The static pages (guides, books, chapters, /welcome) have no script, so they cannot
+   read the saved theme. They follow the device setting instead, which is what the
+   app's "Auto" does. Scoped to pages with body.doc so the app is never affected.
+   Keep these values identical to the Night block above (tests/contrast.py checks it). */
+@media (prefers-color-scheme: dark) {
+  html:has(body.doc) {
+  --bg: var(--midnight);  --surface: var(--midnight-raised); --surface-2: var(--midnight-sunk);
+  --text: #E9ECF2; --text-2: #A9B4C6; --text-3: #8E9BB3;
+  --rule: var(--hairline-night);
+  --brand: #E9ECF2;
+  --accent: var(--gold);
+  --accent-bright: var(--gold);
+  --gold-line: var(--gold);
+  --focus: var(--gold);
+  --nav-bg: var(--midnight-raised);
+  --nav-line: var(--hairline-night);
+  --hl-gold:#5A4A14; --hl-terracotta:#5A3324; --hl-teal:#124545;
+  --hl-sage:#2B4630; --hl-navy:#2A3A5E;
+  --shadow-pop: 0 8px 24px -12px rgba(0,0,0,.8);
+  color-scheme: dark;
+  }
+}
