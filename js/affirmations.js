@@ -281,8 +281,23 @@ export async function render(outlet, params, navigate, which) {
       ...prior.map((p) => el('li', {}, el('button', { class: 'aff-archive__item', onclick: () => navigate(`#/affirmation/${p.n}`), text: p.title }))))) : null;
 
   paintText(); paintSave(); paintNote(false);
+  /* the close button always returns to Home, whichever way the page was reached */
+  const closePage = () => { audio.stop(); resetListen(); navigate('#/'); };
+  const closeBtn = el('button', {
+    type: 'button', class: 'aff-page__close', 'aria-label': 'Close affirmation', onclick: closePage, html: icon('close'),
+  });
+  const onEscape = (ev) => {
+    if (ev.key !== 'Escape' || ev.defaultPrevented) return;
+    const t = ev.target;
+    if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.isContentEditable)) return; // never lose a note being typed
+    if (!panel.hidden) return; // Escape belongs to the open highlight panel first
+    closePage();
+  };
+  document.addEventListener('keydown', onEscape);
   outlet.append(el('article', { class: 'aff-page' },
-    el('p', { class: 'aff-page__label', text: isToday ? 'Today\u2019s affirmation' : 'Earlier affirmation' }),
+    el('div', { class: 'aff-page__head' },
+      el('p', { class: 'aff-page__label', text: isToday ? 'Today\u2019s affirmation' : 'Earlier affirmation' }),
+      closeBtn),
     el('h1', { class: 'aff-page__title', text: e.title }),
     textEl,
     panel,
@@ -292,6 +307,6 @@ export async function render(outlet, params, navigate, which) {
       el('ul', { class: 'aff-refs' }, ...e.refs.map((r) => el('li', { text: r })))),
     keepRow, noteHost, shareRow, nav, archive));
   /* leave the selection listener behind when the page is replaced */
-  const watch = setInterval(() => { if (!outlet.isConnected || !textEl.isConnected) { stopWatching(); clearInterval(watch); } }, 1000);
+  const watch = setInterval(() => { if (!outlet.isConnected || !textEl.isConnected) { stopWatching(); clearInterval(watch); document.removeEventListener('keydown', onEscape); } }, 1000);
   outlet.scrollTop = 0; window.scrollTo(0, 0);
 }
