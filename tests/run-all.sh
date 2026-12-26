@@ -22,6 +22,7 @@ run "phase 4 responsive"    python3 tests/e2e/phase4.py .
 run "phase 5 features"      python3 tests/e2e/phase5_features.py .
 run "daily affirmation"     python3 tests/e2e/affirmation_daily.py .
 run "affirmation actions"   python3 tests/e2e/affirmation_actions.py .
+run "listen session / mini-player" python3 tests/e2e/phase6_audio.py .
 git checkout -q sitemap.xml 2>/dev/null || true   # the page build rewrites the tracked sitemap
 [ $fail -eq 0 ] && echo "== EVERYTHING PASSED ==" || echo "== FAILURES ABOVE =="
 exit $fail

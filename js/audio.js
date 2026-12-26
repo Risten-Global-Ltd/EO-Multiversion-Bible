@@ -255,7 +255,12 @@ export function pause() {
 export function resume() {
   if (isSupported() && window.speechSynthesis.paused) window.speechSynthesis.resume();
 }
+/* Counts every time the speech engine is taken over or stopped, so a long-lived listener (the Listen session
+ * and its mini-player) can tell when someone else has started speaking and its own audio is gone. */
+let epoch = 0;
+export const takeoverCount = () => epoch;
 function reset() {
+  epoch += 1;
   generation += 1;
   cancelled = true;
   queue = [];
@@ -285,6 +290,7 @@ export function unlock() {
 /** A short sample used when previewing a voice in Settings. */
 export function speakSample(voiceURI, rate = 0.85, text = 'The Lord is my shepherd; I shall not want.') {
   if (!isSupported()) return;
+  epoch += 1;
   const busy = clearEngine();
   const voice = voiceURI ? voices.find((v) => v.voiceURI === voiceURI) : null;
   const utter = new SpeechSynthesisUtterance(text);

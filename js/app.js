@@ -3,6 +3,8 @@ import * as bible from './bible-engine.js';
 import * as settings from './settings.js';
 import * as study from './study.js';
 import * as audio from './audio.js';
+import * as listenSession from './listen-session.js';
+import * as mini from './mini-player.js';
 import * as ads from './ads.js';
 import * as reminders from './reminders.js';
 import { openGoTo } from './goto-picker.js';
@@ -85,12 +87,15 @@ titleNode.addEventListener('keydown', (e) => {
   if (goToTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openFromTitle(); }
 });
 
+mini.init(navigate);
+
 async function route() {
   const { segments, params } = parse();
   const view = segments[0] || 'home';
   document.documentElement.dataset.view = view;
   reader.destroy();
-  audio.stop();
+  if (!listenSession.owns()) audio.stop(); // Listen keeps playing between pages; everything else stops
+  mini.setView(view);
   clear(outlet);
   setTitleAsGoTo(false);
 

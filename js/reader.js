@@ -6,6 +6,7 @@ import * as settings from './settings.js';
 import * as study from './study.js';
 import * as store from './storage.js';
 import * as audio from './audio.js';
+import * as session from './listen-session.js';
 import { speedControl } from './speed-control.js';
 import { el, clear, icon, toast, copyText, shareText } from './ui.js';
 import { openCompare } from './compare.js';
@@ -27,7 +28,7 @@ export function destroy() {
   railFill?.parentElement?.remove();
   railFill = null;
   state = null;
-  audio.stop();
+  if (!session.owns()) audio.stop();
   speakingEl = null;
 }
 
@@ -342,6 +343,7 @@ function readerTools(data, navigate, autoListen, listenBridge) {
         if (!entries.length) { toast('Nothing to read in this chapter'); return; }
     listenState = 'speaking';
     paintListen();
+    session.release();
     audio.speak(entries, {
       voiceURI: settings.get('readingVoice'),
       rate: settings.get('readingRate'),

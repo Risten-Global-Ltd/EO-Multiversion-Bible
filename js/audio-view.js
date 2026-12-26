@@ -4,6 +4,7 @@ import * as bible from './bible-engine.js';
 import * as settings from './settings.js';
 import * as study from './study.js';
 import * as audio from './audio.js';
+import * as session from './listen-session.js';
 import * as daily from './affirmations.js';
 import { todaysVerse, cleanVerse } from './daily-verse.js';
 import { slotMedia } from './visual-slot.js';
@@ -38,68 +39,48 @@ export async function render(host, params, navigate) {
     return;
   }
 
-  /* ---- player ---------------------------------------------------------- */
-  let now = null;           // { title, subtitle, entries, next? }
-  let index = 0; let state = 'idle';
+  /* ---- player (state lives in listen-session.js so it survives leaving this page) ---------------------- */
   const player = el('section', { class: 'player', 'aria-label': 'Player', hidden: true });
   slotMedia('audio-listen', { sizes: '(min-width: 62rem) 920px, 100vw', className: 'player__media' }).then((m) => player.prepend(m));
   const kicker = el('p', { class: 'player__kicker', text: 'Now playing' });
   const title = el('p', { class: 'player__title' });
   const sub = el('p', { class: 'player__sub' });
-  const fill = el('span', { class: 'player__fill' });
-  const bar = el('div', { class: 'player__bar', role: 'progressbar', 'aria-label': 'Progress', 'aria-valuemin': '0' }, fill);
+  const line = el('p', { class: 'player__line', 'aria-live': 'off' });
+  const scrub = el('input', {
+    type: 'range', class: 'player__scrub', min: '0', max: '0', step: '1', value: '0', 'aria-label': 'Position',
+    oninput: (e) => { scrubbing = true; count.textContent = `${+e.target.value + 1} of ${total()}`; },
+    onchange: (e) => { scrubbing = false; session.seek(+e.target.value); },
+  });
   const count = el('p', { class: 'player__count', 'aria-live': 'off' });
+  let scrubbing = false;
+  const total = () => session.get().now?.entries.length || 0;
   const btn = (label, ico, onclick, cls = '') => el('button', { class: `player__btn ${cls}`.trim(), 'aria-label': label, onclick }, el('span', { html: icon(ico), 'aria-hidden': 'true' }));
-  const playBtn = btn('Play', 'play', () => toggle(), 'player__btn--main');
-  const prevBtn = btn('Previous', 'chevronLeft', () => skip(-1));
-  const nextBtn = btn('Next', 'chevronRight', () => skip(1));
-  const stopBtn = btn('Stop', 'stop', () => stopAll());
-  const controls = el('div', { class: 'player__controls' }, prevBtn, playBtn, nextBtn, stopBtn);
-  player.append(el('div', { class: 'player__body' }, kicker, title, sub, bar, count, controls,
+  const playBtn = btn('Play', 'play', () => session.toggle(), 'player__btn--main');
+  const controls = el('div', { class: 'player__controls' },
+    btn('Previous', 'chevronLeft', () => session.skip(-1)), playBtn,
+    btn('Next', 'chevronRight', () => session.skip(1)), btn('Stop', 'stop', () => session.stop()));
+  player.append(el('div', { class: 'player__body' }, kicker, title, sub, line, scrub, count, controls,
     el('div', { class: 'player__speed' }, speedControl({ compact: true }))));
   host.append(player);
 
-  const paint = () => {
+  const paint = ({ now, index, state }) => {
     player.hidden = !now;
     if (!now) return;
     title.textContent = now.title; sub.textContent = now.subtitle;
-    const total = now.entries.length;
-    bar.setAttribute('aria-valuemax', String(total)); bar.setAttribute('aria-valuenow', String(Math.min(index + 1, total)));
-    fill.style.width = `${total ? Math.round(((index + (state === 'idle' ? 0 : 1)) / total) * 100) : 0}%`;
-    count.textContent = `${Math.min(index + 1, total)} of ${total}`;
+    const n = now.entries.length;
+    line.textContent = now.entries[Math.min(index, n - 1)]?.text || '';
+    scrub.max = String(Math.max(0, n - 1));
+    if (!scrubbing) { scrub.value = String(Math.min(index, n - 1)); count.textContent = `${Math.min(index + 1, n)} of ${n}`; }
+    scrub.style.setProperty('--p', `${n > 1 ? Math.round((Math.min(index, n - 1) / (n - 1)) * 100) : 100}%`);
+    scrub.setAttribute('aria-valuetext', `${Math.min(index + 1, n)} of ${n}`);
     const playing = state === 'speaking';
     playBtn.firstChild.innerHTML = icon(playing ? 'pause' : 'play');
     playBtn.setAttribute('aria-label', playing ? 'Pause' : state === 'paused' ? 'Resume' : 'Play');
     kicker.textContent = state === 'idle' ? 'Ready' : playing ? 'Now playing' : 'Paused';
   };
-
-  function begin(item) {
-    now = item; index = 0; state = 'speaking'; paint();
-    audio.speak(item.entries, {
-      voiceURI: settings.get('readingVoice'), rate: settings.get('readingRate'),
-      onVerseStart: (entry) => { index = Math.max(0, item.entries.findIndex((e) => e.verse === entry.verse)); paint(); },
-      onProblem: (m) => { state = 'idle'; paint(); toast(m); },
-      onEnd: () => {
-        if (now !== item) return;
-        const nxt = item.next?.();
-        state = 'idle'; index = item.entries.length - 1; paint();
-        if (nxt && settings.get('autoContinueListening')) nxt.then((it) => it && begin(it));
-      },
-    });
-  }
-  function toggle() {
-    if (!now) return;
-    if (state === 'speaking') { audio.pause(); state = 'paused'; }
-    else if (state === 'paused') { audio.resume(); state = 'speaking'; }
-    else begin(now);
-    paint();
-  }
-  function skip(dir) {
-    if (!now || state === 'idle') return;
-    const to = now.entries[Math.min(Math.max(index + dir, 0), now.entries.length - 1)];
-    if (audio.jumpToVerse(to.verse)) { state = 'speaking'; index = now.entries.indexOf(to); paint(); }
-  }
-  function stopAll() { audio.stop(); state = 'idle'; index = 0; paint(); }
+  let off = () => {};
+  off = session.subscribe((st) => { if (!host.isConnected) { off(); return; } paint(st); });
+  const begin = (item) => session.begin(item);
 
   /* ---- what to hear ----------------------------------------------------- */
   async function chapterItem(translation, bookId, chapter) {
