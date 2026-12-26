@@ -32,6 +32,8 @@ try:
             ok(f'{t} close button is labelled', pg.get_attribute('.aff-page__close', 'aria-label') == 'Close affirmation')
             ok(f'{t} close button stays on screen and clear of the text', box['x'] + box['width'] <= vp['width'] and pg.evaluate("(()=>{const c=document.querySelector('.aff-page__close').getBoundingClientRect(),t=document.querySelector('.aff-page__text').getBoundingClientRect();return c.bottom<=t.top})()"))
             ok(f'{t} full text and all actions still present', len(pg.inner_text('.aff-page__text')) > 300 and pg.locator('.aff-actions .aff-act').count() >= 3 and pg.locator('.aff-actions--share .aff-act').count() >= 3)
+            cen = pg.evaluate("(()=>{const m=s=>{const r=document.querySelector(s).getBoundingClientRect();return (r.left+r.right)/2};const a=document.querySelector('.aff-page').getBoundingClientRect();const c=(a.left+a.right)/2;const t=document.querySelector('.aff-page__title');return {label:m('.aff-page__label')-c,title:m('.aff-page__title')-c,align:getComputedStyle(t).textAlign,body:getComputedStyle(document.querySelector('.aff-page__text')).textAlign}})()")
+            ok(f'{t} header label and title are centred; the reading text stays left-aligned', abs(cen['label']) <= 1.5 and abs(cen['title']) <= 1.5 and cen['align'] == 'center' and cen['body'] in ('start', 'left'), str(cen))
             ok(f'{t} no horizontal overflow', pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
             pg.click('.aff-page__close'); home_ready()
             ok(f'{t} close returns to Home', pg.evaluate('location.hash') in ('', '#/', '#'), pg.evaluate('location.hash'))

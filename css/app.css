@@ -1961,3 +1961,13 @@ html[data-view='home'] .topbar__settings { grid-column: 3; justify-self: end; }
 .share__actions { display: grid; gap: var(--sp-2); margin-top: var(--sp-4); }
 .share__btn { width: 100%; min-height: 3rem; justify-content: center; gap: .5rem; }
 .share__btn svg { width: 1.2rem; height: 1.2rem; }
+
+/* Affirmation page header: label and title centred (close button stays top right) */
+.aff-page__head { display: grid; grid-template-columns: var(--target) minmax(0, 1fr) var(--target); align-items: center; }
+.aff-page__head .aff-page__label { grid-column: 2; text-align: center; }
+.aff-page__head .aff-page__close { grid-column: 3; justify-self: end; }
+.aff-page__title { text-align: center; }
+.aff-page__title::after { margin-inline: auto; }
+@media (max-width: 21.99rem) {
+  html[data-view]:not([data-view='home']) .topbar__title { font-size: .875rem; padding-right: .25rem; }
+}

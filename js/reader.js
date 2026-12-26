@@ -8,11 +8,13 @@ import * as store from './storage.js';
 import * as audio from './audio.js';
 import * as session from './listen-session.js';
 import { speedControl } from './speed-control.js';
-import { el, clear, icon, toast, copyText, shareText } from './ui.js';
+import { el, clear, icon, toast, copyText } from './ui.js';
 import { openCompare } from './compare.js';
 import { openCrossReferences } from './cross-refs-view.js';
 import { openTranslationPicker } from './version-picker.js';
 import { openGoTo } from './goto-picker.js';
+import { openShare } from './share-sheet.js';
+import * as picture from './affirmation-image.js';
 
 let state = null;      // { translation, bookId, chapter, focusVerse }
 let railFill = null;
@@ -719,9 +721,14 @@ async function openSheet(verse) {
         const ok = await copyText(`“${text}”\n— ${ref} (${abbr})`);
         toast(ok ? 'Verse copied' : 'Could not copy');
       }),
-      extra('share', 'Share', async () => {
-        const r = await shareText(ref, `“${text}”\n— ${ref} (${abbr})`);
-        if (r === 'copied') toast('Verse copied');
+      extra('share', 'Share', () => {
+        closeSheet();
+        openShare({
+          title: ref,
+          text: `“${text}”\n— ${ref} (${abbr})\n\nThe EO Multiversion Bible · eobibles.com`,
+          fileName: picture.fileName(ref),
+          makeImage: () => picture.renderVerseCard({ ref, text, abbr }),
+        });
       })
     );
   }
