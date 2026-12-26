@@ -69,7 +69,7 @@ ${preload.map((f) => `<link rel="preload" href="/assets/fonts/${f}" as="font" ty
 </head>
 <body class="${bodyClass}">
 ${topbar ?? `<header class="doc__top">
-<a class="doc__brand" href="/bible">${esc(APP_NAME)}</a>
+<a class="doc__brand" href="/" aria-label="${esc(APP_NAME)}, go to Home">${esc(APP_NAME)}</a>
 <nav aria-label="Site">${NAV.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}</nav>
 </header>`}
 <main class="${mainClass}">
@@ -255,7 +255,7 @@ const psaBook = canon.find((b) => b.id === 'PSA');
 const dailyFallback = verseOf('webster', 'PSA', 23, 1);
 const welcomeTop = `<header class="w-top">
 <div class="w-top__in">
-<a class="w-top__brand" href="/welcome" aria-label="${esc(APP_NAME)}, home">${monogram}<span>${esc(APP_NAME)}</span></a>
+<a class="w-top__brand" href="/" aria-label="${esc(APP_NAME)}, go to Home">${monogram}<span>${esc(APP_NAME)}</span></a>
 <nav class="w-top__nav" id="w-nav" aria-label="Site">
 <a href="/bible">Bible</a><a href="/translations">Translations</a><a href="/#/affirmation">Affirmations</a><a href="/#/search">Search</a><a href="/how-to-use">How to use</a><a href="/about">About</a>
 </nav>

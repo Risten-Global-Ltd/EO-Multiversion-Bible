@@ -1290,7 +1290,7 @@ input[type='time'] { min-height: var(--target); padding: .4rem .6rem; border-rad
 /* Very narrow phones (320 px): the home button is dropped from the header so the
    title can use two readable lines. The Today tab does the same job. */
 @media (max-width: 21.99rem) {
-  .topbar__brand { display: none; }
+  .topbar__brand { margin-right: -.25rem; }
 }
 
 /* Large text (Android "largest font", browser text at 150-200%): rem-based sizes
@@ -1894,3 +1894,30 @@ html[data-view='home'] .topbar__title { line-height: 1.2; }
 .aff-page__close:hover { border-color: var(--accent); color: var(--accent); }
 .aff-page__close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .aff-page__close svg { width: 1.25rem; height: 1.25rem; }
+
+/* The brand button: the logo everywhere, plus the wordmark on Home, always a 44 px target that goes Home. */
+.topbar__word { display: none; }
+html[data-view='home'] .topbar__brand {
+  width: auto; min-width: var(--target); padding: 0 .5rem 0 .25rem; display: flex; align-items: center; gap: .5rem; justify-content: flex-start;
+  flex: 1 1 auto; margin-right: 0;
+}
+html[data-view='home'] .topbar__word {
+  display: inline; font-family: var(--display); font-weight: 600; font-size: 1.375rem; letter-spacing: -.01em; line-height: 1.2; color: var(--ivory); white-space: nowrap;
+}
+html[data-view='home'] .topbar__title {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; flex: none; min-width: 0;
+}
+html[data-view='home'] .topbar__spacer { display: none; }
+.topbar__brand:focus-visible { outline: 2px solid var(--accent-bright, var(--gold)); outline-offset: 2px; }
+@media (max-width: 21.99rem) { html[data-view='home'] .topbar__word { display: none; } html[data-view='home'] .topbar__brand { flex: 1 1 auto; } }
+
+/* Brand button stays visible at 320 px: reclaim room so the header keeps one row */
+@media (max-width: 21.99rem) {
+  html[data-view]:not([data-view='home']) .topbar { padding-inline: .5rem; column-gap: .125rem; }
+  html[data-view]:not([data-view='home']) .topbar__title { min-width: 3.25rem; }
+  html[data-view]:not([data-view='home']) .topbar__brand { margin-right: 0; }
+}
+@media (max-width: 21.99rem) {
+  html[data-view]:not([data-view='home']) .topbar__title { font-size: .9375rem; min-width: 4.75rem; }
+  html[data-view]:not([data-view='home']) .topbar .topbar__tr { padding-inline: .6rem; }
+}

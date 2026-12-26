@@ -183,8 +183,7 @@ async function route() {
         break;
       }
       default: {
-        titleNode.textContent = 'EO ';
-        titleNode.append(Object.assign(document.createElement('span'), { className: 'topbar__gold', textContent: 'Bibles' }));
+        titleNode.textContent = 'EO Bibles';
         setNav('#/');
         await home.render(outlet, params, navigate);
       }
@@ -213,7 +212,15 @@ function setNav(target) {
 for (const item of navItems) {
   item.addEventListener('click', () => navigate(item.dataset.route));
 }
-document.getElementById('brand-btn')?.addEventListener('click', () => navigate('/'));
+/* The brand is the way Home from anywhere; on Home itself it brings the page back to the top. */
+document.getElementById('brand-btn')?.addEventListener('click', () => {
+  if (document.documentElement.dataset.view === 'home') {
+    const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    return;
+  }
+  navigate('/');
+});
 document.getElementById('settings-btn')?.addEventListener('click', () => navigate('/settings'));
 document.getElementById('search-btn')?.addEventListener('click', () => navigate('/search'));
 document.getElementById('skip-link')?.addEventListener('click', () => {

@@ -43,8 +43,9 @@ try:
     r = pg.evaluate("[...document.querySelectorAll('.chapter-nav .btn')].map(e=>{const r=e.getBoundingClientRect();return [r.left>=0,r.right<=innerWidth,r.height>=44]}).flat().every(Boolean)")
     ok('chapter navigation buttons fit and stay 44 px ("2 Thessalonians 1")', r); pg.context.close()
     pg = ctx(b, 320, 640); pg.goto(B + 'index.html'); pg.wait_for_timeout(500)
-    ok('320px: home button hidden, title readable (two lines max, not clipped)', pg.evaluate("getComputedStyle(document.getElementById('brand-btn')).display") == 'none'
-       and pg.evaluate("(()=>{const t=document.getElementById('view-title');return t.scrollHeight<=t.clientHeight+1})()")); pg.context.close()
+    ok('320px Home: brand button visible and 44 px', pg.evaluate("(()=>{const r=document.getElementById('brand-btn').getBoundingClientRect();return getComputedStyle(document.getElementById('brand-btn')).display!=='none'&&r.width>=43.5&&r.height>=43.5})()"))
+    pg.goto(B + 'index.html#/plans'); pg.wait_for_timeout(600)
+    ok('320px: inner header stays on one row, title readable (two lines max, not clipped)', pg.evaluate("(()=>{const t=document.getElementById('view-title'),b=document.getElementById('settings-btn').getBoundingClientRect();return t.scrollHeight<=t.clientHeight+1&&b.top<64})()")); pg.context.close()
     pg = ctx(b, 844, 390); pg.goto(B + 'index.html#/library'); pg.wait_for_timeout(500)
     ok('landscape phone: bar is slim (44 px) and header scrolls away', pg.evaluate("document.querySelector('.nav').getBoundingClientRect().height") <= 48
        and pg.evaluate("getComputedStyle(document.querySelector('.topbar')).position") == 'static'); pg.context.close()
