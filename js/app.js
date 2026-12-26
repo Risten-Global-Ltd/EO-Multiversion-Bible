@@ -20,6 +20,8 @@ import * as settingsView from './settings-view.js';
 import * as affirmationView from './affirmations.js';
 import * as dailyView from './daily-view.js';
 import * as audioView from './audio-view.js';
+import * as compareView from './compare-view.js';
+import { setNavigator as setCompareNavigator } from './compare.js';
 
 const outlet = document.getElementById('outlet');
 const titleNode = document.getElementById('view-title');
@@ -88,6 +90,7 @@ titleNode.addEventListener('keydown', (e) => {
 });
 
 mini.init(navigate);
+setCompareNavigator(navigate);
 
 async function route() {
   const { segments, params } = parse();
@@ -156,6 +159,15 @@ async function route() {
         titleNode.textContent = 'Daily Word';
         setNav('#/daily');
         await dailyView.render(outlet, params, navigate);
+        break;
+      }
+      case 'compare': {
+        const b = bible.book(segments[1]);
+        if (!b) { navigate('#/library'); return; }
+        const ch = Math.min(Math.max(parseInt(segments[2], 10) || 1, 1), b.chapters.length);
+        titleNode.textContent = `Compare ${b.name} ${ch}`;
+        setNav('#/library');
+        await compareView.render(outlet, { bookId: b.id, chapter: ch, verse: params.v ? parseInt(params.v, 10) : null, t: params.t || '' }, navigate);
         break;
       }
       case 'audio': {

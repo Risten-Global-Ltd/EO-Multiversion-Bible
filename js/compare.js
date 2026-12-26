@@ -5,6 +5,8 @@ import { el, clear, icon, toast, copyText } from './ui.js';
 let dialog = null;
 let backdrop = null;
 let lastFocus = null;
+let navigator_ = null;
+export const setNavigator = (fn) => { navigator_ = fn; };
 
 function ensure() {
   if (dialog) return;
@@ -69,6 +71,7 @@ export async function openCompare(bookId, chapter, verse) {
           toast(ok ? 'Comparison copied' : 'Could not copy');
         },
       }, el('span', { text: 'Copy all' })),
+      el('button', { class: 'btn btn--ghost', text: 'Open workspace', onclick: () => { close(); navigator_?.(`#/compare/${bookId}/${chapter}?v=${verse}`); } }),
       el('button', { class: 'btn btn--ghost', text: 'Close', onclick: close })
     )
   );
