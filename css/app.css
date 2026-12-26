@@ -1949,3 +1949,15 @@ html[data-view='home'] .topbar__settings { grid-column: 3; justify-self: end; }
     linear-gradient(90deg, rgba(9,15,28,.46) 0%, rgba(9,15,28,.3) 50%, rgba(9,15,28,.46) 100%),
     linear-gradient(180deg, rgba(9,15,28,.8) 0%, rgba(9,15,28,.62) 36%, rgba(9,15,28,.14) 60%, rgba(9,15,28,.55) 84%, var(--midnight) 100%);
 }
+
+/* Share sheet: a picture preview, then "Share as image" and "Share as text" */
+.sheet--share { padding-bottom: calc(var(--sp-5) + env(safe-area-inset-bottom)); }
+.share__preview {
+  display: flex; align-items: center; justify-content: center; min-height: 12rem; max-height: min(42dvh, 22rem);
+  margin-top: var(--sp-3); border-radius: .75rem; overflow: hidden; background: var(--surface-2); border: 1px solid var(--rule);
+}
+.share__img { display: block; max-width: 100%; max-height: min(42dvh, 22rem); width: auto; height: auto; object-fit: contain; }
+.share__making { padding: var(--sp-4); color: var(--text-2); font-size: var(--fs-14); text-align: center; }
+.share__actions { display: grid; gap: var(--sp-2); margin-top: var(--sp-4); }
+.share__btn { width: 100%; min-height: 3rem; justify-content: center; gap: .5rem; }
+.share__btn svg { width: 1.2rem; height: 1.2rem; }

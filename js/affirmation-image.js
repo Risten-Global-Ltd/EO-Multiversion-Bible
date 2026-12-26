@@ -37,9 +37,9 @@ function wrap(ctx, text, maxWidth) {
 }
 
 /** Lay the card out for a given size, returning the height and a function that draws it. */
-function layout(ctx, { title, text, refs, quote }) {
+function layout(ctx, { title, text, refs, quote, eyebrow = 'AFFIRMATION', balance = false }) {
   const inner = W - MARGIN * 2;
-  const bodyPx = quote ? (text.length < 160 ? 58 : text.length < 420 ? 48 : 40) : 34;
+  const bodyPx = quote ? (balance && text.length < 70 ? 84 : text.length < 160 ? (balance ? 66 : 58) : text.length < 420 ? 48 : 40) : 34;
   const lh = Math.round(bodyPx * 1.6);
   ctx.font = `${bodyPx}px ${SERIF}`;
   const body = wrap(ctx, quote ? `\u201c${text}\u201d` : text, inner);
@@ -67,43 +67,49 @@ function layout(ctx, { title, text, refs, quote }) {
   const refY = y + 20; y = refY + refLines.length * 44 + 70;
   const footY = y + 40;
   const height = Math.max(1350, footY + 80);
+  /* a short verse sits in the middle of the card rather than at the top */
+  const shift = balance ? Math.max(0, Math.floor((height - (footY + 80)) / 2)) : 0;
 
   const draw = () => {
     ctx.fillStyle = MIDNIGHT; ctx.fillRect(0, 0, W, height);
     ctx.fillStyle = GOLD; ctx.fillRect(0, 0, W, 14);
-    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    ctx.save(); ctx.translate(0, shift);
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = balance ? 'center' : 'left';
+    const X = balance ? W / 2 : MARGIN;
     ctx.fillStyle = GOLD; ctx.font = `600 26px ${SANS}`;
     if ('letterSpacing' in ctx) ctx.letterSpacing = '10px';
-    ctx.fillText('AFFIRMATION', MARGIN, eyebrowY);
+    ctx.fillText(eyebrow, balance ? X + 5 : X, eyebrowY);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
     ctx.fillStyle = IVORY; ctx.font = `700 60px ${DISPLAY}`;
-    head.forEach((l, i) => ctx.fillText(l, MARGIN, headY + 50 + i * 74));
-    ctx.fillStyle = GOLD; ctx.fillRect(MARGIN, ruleY, 96, 4);
+    head.forEach((l, i) => ctx.fillText(l, X, headY + 50 + i * 74));
+    ctx.fillStyle = GOLD; ctx.fillRect(balance ? X - 48 : MARGIN, ruleY, 96, 4);
     ctx.fillStyle = IVORY; ctx.font = `${bodyPx}px ${SERIF}`;
-    body.forEach((l, i) => ctx.fillText(l, MARGIN, bodyY + bodyPx + i * lh));
+    body.forEach((l, i) => ctx.fillText(l, X, bodyY + bodyPx + i * lh));
     ctx.fillStyle = GOLD; ctx.font = `600 36px ${SERIF}`;
-    attribution.forEach((l, i) => ctx.fillText(l, MARGIN, attrY + 36 + i * 48));
+    attribution.forEach((l, i) => ctx.fillText(l, X, attrY + 36 + i * 48));
     ctx.fillStyle = GOLD; ctx.font = `600 30px ${SERIF}`;
-    refLines.forEach((l, i) => ctx.fillText(l, MARGIN, refY + 30 + i * 44));
+    refLines.forEach((l, i) => ctx.fillText(l, X, refY + 30 + i * 44));
+    ctx.restore();
+    ctx.textAlign = balance ? 'center' : 'left';
     ctx.fillStyle = SLATE; ctx.font = `500 26px ${SANS}`;
-    ctx.fillText('The EO Multiversion Bible  \u00b7  eobibles.com', MARGIN, footY);
+    ctx.fillText('The EO Multiversion Bible  \u00b7  eobibles.com', X, balance ? height - 80 : footY);
   };
   return { height, draw };
 }
 
 /** A PNG of the affirmation. With `quote: true` the text is a chosen phrase, shown larger. */
-export async function renderCard({ title, text, refs = [], quote = false }) {
+export async function renderCard({ title, text, refs = [], quote = false, eyebrow, balance = false }) {
   try {
     await Promise.all(['34px', '600 30px'].map((f) => document.fonts.load(`${f} 'Source Serif 4'`)));
     await document.fonts.load("700 60px 'Playfair Display'");
     await document.fonts.ready;
   } catch { /* fall back to system fonts */ }
   const probe = document.createElement('canvas').getContext('2d');
-  const { height, draw } = layout(probe, { title, text, refs, quote });
+  const { height, draw } = layout(probe, { title, text, refs, quote, eyebrow, balance });
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = height;
   const ctx = canvas.getContext('2d');
-  const sized = layout(ctx, { title, text, refs, quote });
+  const sized = layout(ctx, { title, text, refs, quote, eyebrow, balance });
   sized.draw();
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('no image'))), 'image/png'));
 }
@@ -125,3 +131,7 @@ export async function shareOrSave(blob, name, title) {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
   return 'saved';
 }
+
+/** A Bible verse as a card: the verse large, then "\u2014 Reference \u00b7 Translation". */
+export const renderVerseCard = ({ ref, text, abbr }) =>
+  renderCard({ title: abbr ? `${ref} \u00b7 ${abbr}` : ref, text, quote: true, eyebrow: 'SCRIPTURE', balance: true });

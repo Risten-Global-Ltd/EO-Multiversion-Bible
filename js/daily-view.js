@@ -7,6 +7,8 @@ import * as audio from './audio.js';
 import { todaysVerse } from './daily-verse.js';
 import { slotMedia } from './visual-slot.js';
 import { el, clear, icon, toast, shareText } from './ui.js';
+import { openShare } from './share-sheet.js';
+import * as card from './affirmation-image.js';
 
 const key = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const longDate = (d = new Date()) => {
@@ -43,8 +45,13 @@ export async function render(host, params, navigate) {
   });
 
   const share = el('button', { class: 'dword__act', 'aria-label': 'Share', onclick: async () => {
-    const r = await shareText(v.ref, `\u201c${v.text}\u201d\n\u2014 ${v.ref} (${abbr})\n\nThe EO Multiversion Bible \u00b7 eobibles.com`);
-    if (r === 'copied') toast('Copied'); else if (r === 'failed') toast('Could not share');
+    const text = `\u201c${v.text}\u201d\n\u2014 ${v.ref} (${abbr})\n\nThe EO Multiversion Bible \u00b7 eobibles.com`;
+    try {
+      openShare({ title: v.ref, text, fileName: card.fileName(v.ref), makeImage: () => card.renderVerseCard({ ref: v.ref, text: v.text, abbr }) });
+    } catch {
+      const r = await shareText(v.ref, text);
+      if (r === 'copied') toast('Copied'); else if (r === 'failed') toast('Could not share');
+    }
   } }, el('span', { html: icon('share'), 'aria-hidden': 'true' }), el('span', { text: 'Share' }));
 
   const done = () => store.get('dailyVerseSeen', null) === key();

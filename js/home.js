@@ -15,6 +15,8 @@ import * as keep from './affirmation-study.js';
 import * as daily from './affirmations.js';
 import { DAILY, dayOfYear, dayIndex, cleanVerse, stripPsalmTitle } from './daily-verse.js';
 import { el, clear, icon, toast, shareText } from './ui.js';
+import { openShare } from './share-sheet.js';
+import * as picture from './affirmation-image.js';
 import { slotMedia } from './visual-slot.js';
 
 /** "Thursday 24th December" */
@@ -165,9 +167,20 @@ async function todayCard(tr, navigate) {
     const body = isAff
       ? (longAff ? daily.shareBody(longAff) : `${aff.text}\n\u2014 ${affRef}`)
       : `\u201c${verseText}\u201d\n\u2014 ${verseRef} (${abbr})`;
-    const result = await shareText(title, `${body}\n\nThe EO Multiversion Bible \u00b7 eobibles.com`);
-    if (result === 'copied') toast('Copied');
-    else if (result === 'failed') toast('Could not share');
+    const text = `${body}\n\nThe EO Multiversion Bible \u00b7 eobibles.com`;
+    try {
+      openShare({
+        title, text,
+        fileName: picture.fileName(isAff ? (longAff?.title || 'daily-affirmation') : verseRef),
+        makeImage: () => (isAff
+          ? picture.renderCard({ title: longAff?.title || 'Daily affirmation', text: longAff?.text || aff.text, refs: longAff?.refs || [affRef] })
+          : picture.renderVerseCard({ ref: verseRef, text: verseText, abbr })),
+      });
+    } catch {
+      const result = await shareText(title, text);
+      if (result === 'copied') toast('Copied');
+      else if (result === 'failed') toast('Could not share');
+    }
   }
   function onAmen() {
     if (!amenDone()) { markAmen(); toast('Amen. Have a blessed day.'); }
