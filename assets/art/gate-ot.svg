@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1529"/><stop offset=".55" stop-color="#1B2A4A"/><stop offset="1" stop-color="#8A6E34"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".66" cy=".6" r=".5">
+      <stop offset="0" stop-color="#F2D58A" stop-opacity=".95"/><stop offset=".25" stop-color="#D9B764" stop-opacity=".5"/><stop offset="1" stop-color="#B39349" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#sky)"/>
+  <rect width="400" height="500" fill="url(#sun)"/>
+  <circle cx="262" cy="300" r="13" fill="#F6E3A8"/>
+  <path d="M0 330 L58 268 L96 300 L158 226 L214 292 L262 258 L322 318 L400 262 V500 H0Z" fill="#26375C" opacity=".85"/>
+  <path d="M0 372 L70 312 L124 352 L190 290 L252 350 L318 306 L400 348 V500 H0Z" fill="#17243F"/>
+  <path d="M0 424 C80 396 140 410 210 400 C290 388 340 404 400 392 V500 H0Z" fill="#0B1529"/>
+  <path d="M40 470 l5-34 m-5 34 l-8-22 m8 22 l11-20" stroke="#B39349" stroke-width="2" stroke-linecap="round" fill="none" opacity=".55"/>
+</svg>

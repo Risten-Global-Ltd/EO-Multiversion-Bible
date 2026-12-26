@@ -16,17 +16,20 @@ try:
       t = pg.evaluate("""()=>{const c=getComputedStyle(document.querySelector('.today'));
         return {img:c.backgroundImage,shadow:c.boxShadow,radius:c.borderRadius,border:c.borderTopColor}}""")
       ok(f'{theme}: Today card is flat (no gradient, no shadow)', t['img'] == 'none' and t['shadow'] == 'none', str(t))
-      ok(f'{theme}: Today card radius is 12 px', t['radius'] == '12px', t['radius'])
-      ok(f'{theme}: Today card has a gold hairline', t['border'] == 'rgb(179, 147, 73)', t['border'])
+      w = pg.evaluate("document.querySelector('.today').getBoundingClientRect().width")
+      ok(f'{theme}: Today hero runs edge to edge on a phone with no card border', w >= 389 and t['radius'] == '0px', f'{w} {t["radius"]}')
+      hdr = pg.evaluate("getComputedStyle(document.querySelector('.topbar')).backgroundColor")
+      ok(f'{theme}: Home header is midnight navy', hdr == 'rgb(11, 21, 41)', hdr)
       navtop = pg.evaluate("document.querySelector('.nav').getBoundingClientRect().top")
       hero = pg.evaluate("document.querySelector('.dash-hero').getBoundingClientRect().bottom")
+      ctop = pg.evaluate("document.querySelector('.dash-hero').getBoundingClientRect().top")
       ok(f'{theme}: Continue/Start reading is on the first screen', hero <= navtop, f'{hero} <= {navtop}')
-      tst = pg.evaluate("document.querySelector('.testament').getBoundingClientRect().top")
-      ok(f'{theme}: first testament entry starts on the first screen', tst < navtop - 40, f'{tst} < {navtop}')
+      tst = pg.evaluate("document.querySelector('.hx-browse').getBoundingClientRect().top")
+      ok(f'{theme}: Browse the Bible heading starts on the first screen', tst < navtop - 4, f'{tst} < {navtop}')
       # copy unchanged: greeting, tabs, actions
       txt = pg.evaluate("document.querySelector('.today').innerText")
-      for w in ('Good', 'Verse', 'Affirmation', 'Amen'):
-        ok(f'{theme}: Today card still shows "{w}"', w in txt)
+      for w in ('Good', 'Today\u2019s Scripture', 'Affirmation', 'Amen', 'The Word.', 'Alive in You.'):
+        ok(f'{theme}: Today card still shows "{w}"', w.lower() in txt.lower())
       before_tab = txt
       pg.click('.today__tab[aria-selected="false"]'); pg.wait_for_timeout(200)
       after_tab = pg.evaluate("document.querySelector('.today').innerText")

@@ -81,9 +81,9 @@ try:
                 small = pg.evaluate(SMALL, 'main button, main input, main select, main a[href], .topbar button, .nav a')
                 ok(f'{name}: controls are 44 px', not small, str(small[:4]))
             pg.context.close()
-    # ---- Home keeps an ivory header (the Today card carries the navy)
+    # ---- Home carries a midnight header so the photographic hero runs on from it
     pg = page(b); pg.goto(B); pg.wait_for_timeout(800)
-    ok('home: header stays ivory', pg.evaluate("getComputedStyle(document.querySelector('.topbar')).backgroundColor") == 'rgb(248, 246, 240)'); pg.context.close()
+    ok('home: header is midnight navy', pg.evaluate("getComputedStyle(document.querySelector('.topbar')).backgroundColor") == 'rgb(11, 21, 41)'); pg.context.close()
     # ---- night mode: header and band stay legible and distinct from the page
     pg = page(b, theme='night'); pg.goto(B + '#/study'); pg.wait_for_timeout(700)
     ok('night: band uses the raised navy', pg.evaluate("getComputedStyle(document.querySelector('.band')).backgroundColor") == 'rgb(17, 30, 54)'); pg.context.close()

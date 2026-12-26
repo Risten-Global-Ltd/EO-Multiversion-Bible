@@ -16,7 +16,7 @@ Generated from `data/visual-assets.json` (run `node scripts/asset-requirements.m
 - Do not reuse one photograph in two slots.
 - Provide a one-sentence description for the alt text of each image (what is seen, not what it means).
 
-## Still needed (7)
+## Still needed (9)
 
 | Slot | Files and widths | Aspect ratio | Placement | Intended composition |
 |---|---|---|---|---|
@@ -27,12 +27,14 @@ Generated from `data/visual-assets.json` (run `node scripts/asset-requirements.m
 | `audio-listen` | `assets/photo/audio-listen-640.webp`, `assets/photo/audio-listen-1024.webp`, `assets/photo/audio-listen-1600.webp` (640×360, 1024×576, 1600×900) | 16:9 | Audio player artwork, behind the reading controls | Peaceful dusk landscape with a soft horizon; no people, no text. Text overlay: bottom. Focal point 50% 50%. |
 | `welcome-closing` | `assets/photo/welcome-closing-1024.webp`, `assets/photo/welcome-closing-1600.webp`, `assets/photo/welcome-closing-2400.webp` (1024×427, 1600×667, 2400×1000) | 12:5 | /welcome, closing verse section | Wide panoramic sky or mountain ridge at golden hour. Different image from the other slots. Text overlay: bottom. Focal point 50% 50%. |
 | `social-card` | `assets/photo/social-card-1200.jpg` (1200×630) | 1.91:1 | Open Graph / social share image | Brand-led: navy ground, gold arc, a single photographic element. Leave the centre third clear for the title. Text overlay: none. Focal point 50% 50%. |
+| `home-gate-old-testament` | `assets/photo/home-gate-old-testament-480.webp`, `assets/photo/home-gate-old-testament-800.webp` (480×600, 800×1000) | 4:5 (portrait) | Home, Old Testament gateway tile under Browse the Bible | Ancient landscape in portrait: stone hills, desert dawn or an olive grove with warm gold light. Keep the lower 40% darker and quiet; the title sits there. Text overlay: bottom. Focal point 50% 40%. |
+| `home-gate-new-testament` | `assets/photo/home-gate-new-testament-480.webp`, `assets/photo/home-gate-new-testament-800.webp` (480×600, 800×1000) | 4:5 (portrait) | Home, New Testament gateway tile under Browse the Bible | Galilee-style scene in portrait: still lake shore, a small wooden boat, olive trees or low hills at first light. Keep the lower 40% darker and quiet; the title sits there. Text overlay: bottom. Focal point 50% 40%. |
 
 ## Already supplied (1)
 
 | Slot | Files | Aspect ratio | Placement |
 |---|---|---|---|
-| `daily-word-sunrise` | `assets/photo/daily-word-sunrise-640.webp`, `assets/photo/daily-word-sunrise-1024.webp`, `assets/photo/daily-word-sunrise-1600.webp` | 16:9 | /welcome, Daily Word section directly below the product showcase |
+| `daily-word-sunrise` | `assets/photo/daily-word-sunrise-640.webp`, `assets/photo/daily-word-sunrise-1024.webp`, `assets/photo/daily-word-sunrise-1600.webp` | 16:9 | /welcome Daily Word section, and the Home hero directly below the header |
 
 ## Product showcase screenshots
 `assets/showcase/` holds authentic screenshots of the app used on /welcome. They are regenerated from the live interface with the Playwright scripts in `tests/tools/`, so they stay true to the product; replace them with iPhone captures if preferred (portrait 1170×2532 and a desktop 1600×1000 capture).

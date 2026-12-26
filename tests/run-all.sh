@@ -25,6 +25,7 @@ run "affirmation actions"   python3 tests/e2e/affirmation_actions.py .
 run "listen session / mini-player" python3 tests/e2e/phase6_audio.py .
 run "compare workspace"      python3 tests/e2e/phase6_compare.py .
 run "today card collapse"    python3 tests/e2e/phase7_today.py .
+run "home flagship"          python3 tests/e2e/phase8_home.py .
 git checkout -q sitemap.xml 2>/dev/null || true   # the page build rewrites the tracked sitemap
 [ $fail -eq 0 ] && echo "== EVERYTHING PASSED ==" || echo "== FAILURES ABOVE =="
 exit $fail

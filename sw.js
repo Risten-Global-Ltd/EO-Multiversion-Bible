@@ -7,7 +7,7 @@
  *                is immutable, so once a book is saved it is simply kept.
  */
 const VERSION = 'v1';
-const SHELL = 'eo-shell-v22'; // bumped: new type system (Manrope, Playfair Display, Source Serif 4); Scripture cache is kept
+const SHELL = 'eo-shell-v23'; // bumped: new type system (Manrope, Playfair Display, Source Serif 4); Scripture cache is kept
 const SCRIPTURE = `eo-scripture-${VERSION}`;
 const KEEP = new Set([SHELL, SCRIPTURE]);
 
@@ -37,6 +37,8 @@ const PRECACHE = [
   'js/mini-player.js',
   'data/visual-assets.json',
   'assets/art/dawn.svg',
+  'assets/art/gate-ot.svg',
+  'assets/art/gate-nt.svg',
   'js/reader.js',
   'js/search.js',
   'js/compare.js',

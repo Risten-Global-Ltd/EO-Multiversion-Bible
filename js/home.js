@@ -14,7 +14,7 @@ import * as audio from './audio.js';
 import * as keep from './affirmation-study.js';
 import * as daily from './affirmations.js';
 import { DAILY, dayOfYear, dayIndex, cleanVerse, stripPsalmTitle } from './daily-verse.js';
-import { el, clear, icon, toast, shareText, MONOGRAM } from './ui.js';
+import { el, clear, icon, toast, shareText } from './ui.js';
 import { slotMedia } from './visual-slot.js';
 
 /** "Thursday 24th December" */
@@ -69,6 +69,8 @@ export async function render(host, params, navigate) {
 
 async function todayCard(tr, navigate) {
   const [bookId, chapter, verse] = DAILY[dayIndex()];
+  /* the hero photograph is the largest element on the screen: start it before any data is awaited */
+  const heroMedia = slotMedia('daily-word-sunrise', { sizes: '(min-width: 62rem) 920px, 100vw', eager: true, className: 'today__media' });
   const affirmationsReady = loadAffirmations(); // fetched alongside the verse, not after it
   const dailyReady = daily.loadDaily();
   let verseText = '';
@@ -188,7 +190,7 @@ async function todayCard(tr, navigate) {
   const tabVerse = el('button', {
     class: 'today__tab', role: 'tab', id: 'tab-verse', 'aria-controls': 'today-panel',
     onclick: () => show('verse'),
-  }, 'Verse');
+  }, 'Today\u2019s Scripture');
   const tabAff = hasAff ? el('button', {
     class: 'today__tab', role: 'tab', id: 'tab-aff', 'aria-controls': 'today-panel',
     onclick: () => show('aff'),
@@ -234,9 +236,12 @@ async function todayCard(tr, navigate) {
   if (listenBtn) actions.append(listenBtn);
   actions.append(saveBtn, shareBtn, amenBtn);
 
-  const card = el('section', { class: 'today', id: 'today-card', 'aria-labelledby': 'today-greeting' },
-    el('div', { class: 'today__head' },
-      el('div', {},
+  /* Signature Daily Scripture hero: the photograph runs under the header, the headline sits in the sky,
+     and today's verse rests on a glass panel lifted over the foot of the picture. */
+  const stage = el('div', { class: 'hx-stage' },
+    el('div', { class: 'hx-shade', 'aria-hidden': 'true' }),
+    el('div', { class: 'hx-top' },
+      el('div', { class: 'hx-hello' },
         el('h2', { class: 'today__greeting', id: 'today-greeting', text: `${greeting()}.` }),
         el('p', { class: 'today__date', text: longDate() })),
       el('div', { class: 'today__tools' },
@@ -245,13 +250,13 @@ async function todayCard(tr, navigate) {
           type: 'button', class: 'today__close', 'aria-label': 'Close today\u2019s reading', 'aria-controls': 'today-card',
           onclick: () => setOpen(false, true), html: icon('close'),
         }))),
-    el('div', { class: 'today__rule', 'aria-hidden': 'true' }),
-    tabs, panel, actions);
+    el('p', { class: 'hx-title' }, 'The Word.', el('span', { class: 'hx-title__alive', text: 'Alive in You.' })));
 
-  /* Daily Word backdrop: a replaceable slot (photograph when supplied, brand artwork until then). */
-  const shade = el('div', { class: 'today__shade', 'aria-hidden': 'true' });
-  card.prepend(shade);
-  slotMedia('daily-word-app', { sizes: '(min-width: 62rem) 920px, 100vw', className: 'today__media' }).then((m) => card.prepend(m));
+  const card = el('section', { class: 'today', id: 'today-card', 'aria-labelledby': 'today-greeting' },
+    stage, el('div', { class: 'hx-panel' }, tabs, panel), actions);
+
+  /* Daily Word backdrop: a replaceable slot (the supplied sunrise photograph; brand artwork if it is ever missing). */
+  heroMedia.then((m) => stage.prepend(m));
 
   paintSave();
   paintAmen();
@@ -276,6 +281,7 @@ async function todayCard(tr, navigate) {
 async function buildDashboard(tr, navigate) {
   const dashboard = el('div', { id: 'dashboard' });
   dashboard.append(await todayCard(tr, navigate));
+  dashboard.append(ctaRow(navigate));
   dashboard.append(heroCard(tr, navigate));
   dashboard.append(testamentCards(navigate));
   dashboard.append(statGrid(navigate));
@@ -306,6 +312,16 @@ function themeToggle() {
   return btn;
 }
 
+/* The three approved calls to action. */
+function ctaRow(navigate) {
+  const mk = (cls, ico, label, route) => el('button', { type: 'button', class: `hx-cta ${cls}`.trim(), onclick: () => navigate(route) },
+    el('span', { class: 'hx-cta__icon', html: icon(ico), 'aria-hidden': 'true' }), el('span', { text: label }));
+  return el('div', { class: 'hx-ctas' },
+    mk('hx-cta--primary', 'book', 'Start Reading', '#/library'),
+    mk('', 'star', 'Today\u2019s Affirmation', '#/affirmation'),
+    mk('', 'headphones', 'Listen to Scripture', '#/audio'));
+}
+
 function heroCard(tr, navigate) {
   const pos = study.position();
   const target = pos || { translation: tr, bookId: 'JHN', chapter: 1 };
@@ -315,11 +331,12 @@ function heroCard(tr, navigate) {
     class: 'dash-hero',
     onclick: () => navigate(`#/read/${target.translation}/${target.bookId}/${target.chapter}`),
   },
-    el('div', { class: 'dash-hero__mark', html: MONOGRAM(), 'aria-hidden': 'true' }),
-    el('p', { class: 'dash-hero__eyebrow', text: pos ? 'Continue reading' : 'Start reading' }),
-    el('div', { class: 'dash-hero__ref', text: bible.formatRef(target.bookId, target.chapter) }),
-    el('div', { class: 'dash-hero__meta', text: pos ? `${t.abbr} · ${relative(pos.at)}` : `${t.abbr} · The Gospel of John` }),
-    el('span', { class: 'dash-hero__go', html: icon('chevronRight') })
+    el('span', { class: 'dash-hero__mark', html: icon('bookmark'), 'aria-hidden': 'true' }),
+    el('span', { class: 'dash-hero__text' },
+      el('span', { class: 'dash-hero__eyebrow', text: pos ? 'Continue reading' : 'Start reading' }),
+      el('span', { class: 'dash-hero__ref', text: bible.formatRef(target.bookId, target.chapter) }),
+      el('span', { class: 'dash-hero__meta', text: pos ? `${t.abbr} \u00b7 ${relative(pos.at)}` : `${t.abbr} \u00b7 The Gospel of John` })),
+    el('span', { class: 'dash-hero__go', html: icon('chevronRight'), 'aria-hidden': 'true' })
   );
 }
 
@@ -341,37 +358,40 @@ const STAT_META = {
 
 function statGrid(navigate) {
   const c = study.counts();
-  return el('div', { class: 'section' },
-    el('div', { class: 'section__head' }, el('p', { class: 'eyebrow', text: 'Your study' })),
-    el('div', { class: 'grid-2' },
+  return el('section', { class: 'section hx-study', 'aria-labelledby': 'hx-study-h' },
+    el('h2', { class: 'eyebrow', id: 'hx-study-h', text: 'Your study' }),
+    el('div', { class: 'hx-study__row' },
       ...Object.entries(STAT_META).map(([key, meta]) =>
         el('button', {
-          class: 'stat-tile', dataset: { hl: meta.hl },
+          type: 'button', class: 'stat-tile', dataset: { hl: meta.hl },
           onclick: () => navigate(`#/study?tab=${key}`),
         },
-          el('span', { class: 'stat-tile__icon', html: icon(meta.icon) }),
+          el('span', { class: 'stat-tile__icon', html: icon(meta.icon), 'aria-hidden': 'true' }),
           el('span', { class: 'stat-tile__n', text: String(c[key]) }),
           el('span', { class: 'stat-tile__l', text: meta.label })
-        ))
-    )
-  );
+        ))));
 }
 
+const GATE_SLOT = { OT: 'home-gate-old-testament', NT: 'home-gate-new-testament' };
 function testamentCards(navigate) {
-  return el('div', { class: 'section' },
-    el('div', { class: 'section__head' }, el('p', { class: 'eyebrow', text: 'Browse the Bible' })),
-    el('div', { class: 'stack' },
-      ...[library.TESTAMENTS.OT, library.TESTAMENTS.NT].map((t) => {
-        const books = bible.booksIn(t.id);
-        return el('button', {
-          class: 'card testament',
-          onclick: () => navigate(`#/library/${t.id}`),
-        },
-          el('span', { class: 'testament__body' },
-            el('span', { class: 'testament__name', text: t.name }),
-            el('span', { class: 'testament__blurb', text: t.blurb })),
-          el('span', { class: 'testament__go', html: icon('chevronRight') }));
-      })));
+  const row = el('div', { class: 'hx-gates' });
+  for (const t of [library.TESTAMENTS.OT, library.TESTAMENTS.NT]) {
+    const books = bible.booksIn(t.id);
+    const gate = el('button', {
+      type: 'button', class: `testament hx-gate hx-gate--${t.id.toLowerCase()}`,
+      'aria-describedby': `gate-${t.id}`, onclick: () => navigate(`#/library/${t.id}`),
+    },
+      el('span', { class: 'hx-gate__shade', 'aria-hidden': 'true' }),
+      el('span', { class: 'hx-gate__body' },
+        el('span', { class: 'testament__name', text: t.name }),
+        el('span', { class: 'hx-gate__count', text: `${books.length} Books` })),
+      el('span', { class: 'sr-only', id: `gate-${t.id}`, text: t.blurb }),
+      el('span', { class: 'testament__go', html: icon('chevronRight'), 'aria-hidden': 'true' }));
+    slotMedia(GATE_SLOT[t.id], { sizes: '(min-width: 62rem) 440px, 50vw', className: 'hx-gate__media' }).then((m) => gate.prepend(m));
+    row.append(gate);
+  }
+  return el('section', { class: 'section hx-browse', 'aria-labelledby': 'hx-browse-h' },
+    el('h2', { class: 'hx-h', id: 'hx-browse-h', text: 'Browse the Bible' }), row);
 }
 
 function recentSection(navigate) {

@@ -13,10 +13,10 @@
       "w": 1600,
       "h": 900,
       "ratio": "16:9",
-      "focal": "50% 62%",
+      "focal": "32% 55%",
       "overlay": "bottom",
       "alt": "A Bible lies open on a rock above a wooded valley at sunrise, with mist in the hollows.",
-      "placement": "/welcome, Daily Word section directly below the product showcase",
+      "placement": "/welcome Daily Word section, and the Home hero directly below the header",
       "composition": "Open Bible in the lower left third, sun on the horizon near the centre, clear sky and tree canopy for a bottom-weighted text overlay."
     },
     "daily-word-app": {
@@ -142,6 +142,40 @@
       "alt": "",
       "placement": "Open Graph / social share image",
       "composition": "Brand-led: navy ground, gold arc, a single photographic element. Leave the centre third clear for the title."
+    },
+    "home-gate-old-testament": {
+      "status": "pending",
+      "file": "assets/photo/home-gate-old-testament",
+      "ext": "webp",
+      "widths": [
+        480,
+        800
+      ],
+      "w": 800,
+      "h": 1000,
+      "ratio": "4:5 (portrait)",
+      "focal": "50% 40%",
+      "overlay": "bottom",
+      "alt": "",
+      "placement": "Home, Old Testament gateway tile under Browse the Bible",
+      "composition": "Ancient landscape in portrait: stone hills, desert dawn or an olive grove with warm gold light. Keep the lower 40% darker and quiet; the title sits there."
+    },
+    "home-gate-new-testament": {
+      "status": "pending",
+      "file": "assets/photo/home-gate-new-testament",
+      "ext": "webp",
+      "widths": [
+        480,
+        800
+      ],
+      "w": 800,
+      "h": 1000,
+      "ratio": "4:5 (portrait)",
+      "focal": "50% 40%",
+      "overlay": "bottom",
+      "alt": "",
+      "placement": "Home, New Testament gateway tile under Browse the Bible",
+      "composition": "Galilee-style scene in portrait: still lake shore, a small wooden boat, olive trees or low hills at first light. Keep the lower 40% darker and quiet; the title sits there."
     }
   }
 }

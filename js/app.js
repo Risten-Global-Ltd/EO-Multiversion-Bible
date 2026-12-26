@@ -183,7 +183,8 @@ async function route() {
         break;
       }
       default: {
-        titleNode.textContent = 'EO Multiversion Bible';
+        titleNode.textContent = 'EO ';
+        titleNode.append(Object.assign(document.createElement('span'), { className: 'topbar__gold', textContent: 'Bibles' }));
         setNav('#/');
         await home.render(outlet, params, navigate);
       }
