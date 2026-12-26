@@ -1935,3 +1935,17 @@ html[data-view='home'] .topbar__settings { grid-column: 3; justify-self: end; }
 @media (min-width: 62rem) { html[data-view='home'] .topbar__search { margin-right: 0; } }
 @media (max-width: 24rem) { html[data-view='home'] .topbar__word { font-size: 1.0625rem; } html[data-view='home'] .topbar__brand { gap: .3rem; } }
 @media (max-width: 22.4rem) { html[data-view='home'] .topbar__word { display: none; } }
+
+/* Home hero: greeting, date and headline centred (tools stay top right) */
+#dashboard .hx-top { flex-direction: column; align-items: stretch; gap: .25rem; }
+#dashboard .today__tools { order: -1; justify-content: flex-end; }
+#dashboard .hx-hello { flex: none; padding-top: 0; text-align: center; }
+#dashboard .hx-title { text-align: center; }
+#dashboard .hx-stage { justify-content: flex-start; }
+#dashboard .hx-title { margin-top: auto; }
+#dashboard .hx-shade {
+  background:
+    radial-gradient(ellipse 85% 42% at 50% 62%, rgba(9,15,28,.5) 0%, rgba(9,15,28,.3) 55%, rgba(9,15,28,0) 100%),
+    linear-gradient(90deg, rgba(9,15,28,.46) 0%, rgba(9,15,28,.3) 50%, rgba(9,15,28,.46) 100%),
+    linear-gradient(180deg, rgba(9,15,28,.8) 0%, rgba(9,15,28,.62) 36%, rgba(9,15,28,.14) 60%, rgba(9,15,28,.55) 84%, var(--midnight) 100%);
+}

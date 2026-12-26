@@ -32,6 +32,8 @@ try:
             cen = pg.evaluate("(()=>{const b=document.getElementById('brand-btn').getBoundingClientRect();const t=document.getElementById('translation-btn').getBoundingClientRect();const v=[...document.querySelectorAll('#search-btn,#settings-btn')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect());return {mid:(b.left+b.right)/2,vw:document.documentElement.clientWidth,clearL:b.left-t.right,clearR:v.length?Math.min(...v.map(x=>x.left))-b.right:99}})()")
             ok(f'[{label}] Home: brand is centred in the header', abs(cen['mid'] - cen['vw'] / 2) <= 1.5, str(cen))
             ok(f'[{label}] Home: brand clear of Webster pill and search/settings', cen['clearL'] >= 2 and cen['clearR'] >= 2, str(cen))
+            hc = pg.evaluate("(()=>{const m=s=>{const r=document.querySelector(s).getBoundingClientRect();return (r.left+r.right)/2};const c=m('.hx-stage');return {title:m('.hx-title')-c,hello:m('.hx-hello')-c,align:getComputedStyle(document.querySelector('.hx-title')).textAlign,tools:document.querySelector('.today__tools').getBoundingClientRect().right<=document.documentElement.clientWidth}})()")
+            ok(f'[{label}] Home hero: headline and greeting are centred', abs(hc['title']) <= 1.5 and abs(hc['hello']) <= 1.5 and hc['align'] == 'center' and hc['tools'], str(hc))
             # tap on the wordmark itself (not only the logo)
             pg.evaluate("window.scrollTo(0, 400)"); pg.wait_for_timeout(200)
             y0 = pg.evaluate('window.scrollY')
