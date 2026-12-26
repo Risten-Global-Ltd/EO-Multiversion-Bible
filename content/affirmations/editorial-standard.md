@@ -6,7 +6,7 @@ Owner: Risten Global Ltd. Language: British English (en-GB). Programme: 25 Decem
 A powerful first-person declaration meant to be spoken aloud. It is not a short quotation, a devotional, a sermon or a motivational essay. The seven December entries in `2026/12.json` are the approved editorial benchmark for depth, intensity, rhythm and length.
 
 ## Length
-Ideal 190–215 words; acceptable 175–230; target average about 205. Titles, dates and references are not counted. One paragraph.
+Editorial revision 2.0 (owner correction, 26 December 2026): target 140–160 words, maximum 175, average about 150. Titles, dates and references are not counted. Two or three short paragraphs separated by a blank line are allowed; the text is never truncated mechanically. Each entry is reviewed individually, removes redundant declarations, unnecessary adjectives and lengthy explanation, keeps a natural spoken rhythm and ends in faith, victory, gratitude or praise.
 
 ## Every entry shows
 Identity in Christ; confidence in God's Word; spiritual assurance; bold and purposeful expression; awareness of divine grace; constructive thinking; courage and strength; faith-inspired action; personal responsibility; joyful thanksgiving.
@@ -18,7 +18,7 @@ Biblical revelation → personal identity → consciousness of divine realities 
 Original to EO Bibles. No impersonation of any minister or author, and no reproduction of existing devotional publications. Do not reword one entry into another.
 
 ## Scripture
-Three to six references per entry, held separately from the text. Each must exist in the Scripture datasets and be used in its context. Automated checks confirm existence only; contextual review is still required.
+Three to four references per entry, held separately from the text. Each must exist in the Scripture datasets and be used in its context. Automated checks confirm existence only; contextual review is still required.
 
 The affirmations paraphrase Scripture far more than they quote it, and where a passage is echoed closely it follows the sense of a modern translation rather than any of the five public-domain texts in the app. Before any entry is approved, the owner must check that no passage reproduces the wording of a copyrighted translation (ESV, NIV, NLT and similar) beyond what is permitted, and reword it where it does. Do not mark entries approved without that review.
 

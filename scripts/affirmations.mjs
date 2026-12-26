@@ -29,7 +29,8 @@ const CHECK_ONLY = process.argv.includes('--check');
 const START = '2026-12-25';
 const END = '2027-12-31';
 const STATUSES = new Set(['draft', 'reviewed', 'approved', 'pending_owner_review']);
-const WORDS = { min: 175, max: 230, idealMin: 190, idealMax: 215 };
+/* Editorial standard v2 (owner correction, 26 Dec 2026): target 140–160 words, never more than 175. */
+const WORDS = { min: 130, max: 175, idealMin: 140, idealMax: 160 };
 const THEMES = {
   '2026-12': 'Christmas, gratitude and renewed expectation',
   '2027-01': 'Identity in Christ, new beginnings, purpose and renewed expectations',
@@ -119,10 +120,10 @@ for (const r of records) {
   if (r.wordCount !== wc) err(`${at}: wordCount says ${r.wordCount}, text has ${wc}`);
   if (wc < WORDS.min || wc > WORDS.max) err(`${at}: ${wc} words (acceptable ${WORDS.min}\u2013${WORDS.max})`);
   else if (wc < WORDS.idealMin || wc > WORDS.idealMax) warn(`${at}: ${wc} words (ideal ${WORDS.idealMin}\u2013${WORDS.idealMax})`);
-  if (!/^[^\n]+$/.test(text)) err(`${at}: affirmation must be a single paragraph`);
+  if (/(?<!\n)\n(?!\n)|\n{3,}|^\s|\s$/.test(text)) err(`${at}: paragraphs must be separated by exactly one blank line, with no stray line breaks`);
   if (/[\u201c\u201d]/.test(text) === false && /"/.test(text)) warn(`${at}: straight double quotes in text`);
   const refs = r.scriptureReferences;
-  if (!Array.isArray(refs) || refs.length < 3 || refs.length > 6) err(`${at}: needs 3\u20136 scripture references`);
+  if (!Array.isArray(refs) || refs.length < 3 || refs.length > 4) err(`${at}: needs 3\u20134 scripture references`);
   else for (const ref of refs) { const bad = checkRef(ref); if (bad) err(`${at}: reference "${ref}": ${bad}`); }
   if (new Set(refs || []).size !== (refs || []).length) err(`${at}: repeated scripture reference`);
   if (/\b(color|favor|honor|center|savior|realize|recognize|organize|labor)\b/i.test(text)) warn(`${at}: possible American spelling`);
