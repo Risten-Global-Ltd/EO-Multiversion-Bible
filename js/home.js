@@ -41,6 +41,9 @@ const localDateKey = () => {
 };
 const amenDone = () => store.get('dailyVerseSeen', null) === localDateKey();
 const markAmen = () => store.set('dailyVerseSeen', localDateKey());
+/* The card can be folded away for the rest of the day (device calendar), and returns tomorrow. */
+const todayClosed = () => store.get('todayClosed', null) === localDateKey();
+const setTodayClosed = (on) => store.set('todayClosed', on ? localDateKey() : null);
 
 function greeting() {
   const mode = settings.get('greetingMode');
@@ -167,6 +170,17 @@ async function todayCard(tr, navigate) {
   function onAmen() {
     if (!amenDone()) { markAmen(); toast('Amen. Have a blessed day.'); }
     paintAmen();
+    setOpen(false, true);
+  }
+
+  /* fold away / bring back; the slim bar is always the way back */
+  function setOpen(open, focus = false) {
+    if (!open) { audio.stop(); resetListen(); }
+    setTodayClosed(!open);
+    card.hidden = !open;
+    bar.hidden = open;
+    if (!focus) return;
+    (open ? tabVerse : barBtn).focus({ preventScroll: true });
   }
 
   /* panel and tabs */
@@ -220,12 +234,17 @@ async function todayCard(tr, navigate) {
   if (listenBtn) actions.append(listenBtn);
   actions.append(saveBtn, shareBtn, amenBtn);
 
-  const card = el('section', { class: 'today', 'aria-labelledby': 'today-greeting' },
+  const card = el('section', { class: 'today', id: 'today-card', 'aria-labelledby': 'today-greeting' },
     el('div', { class: 'today__head' },
       el('div', {},
         el('h2', { class: 'today__greeting', id: 'today-greeting', text: `${greeting()}.` }),
         el('p', { class: 'today__date', text: longDate() })),
-      themeToggle()),
+      el('div', { class: 'today__tools' },
+        themeToggle(),
+        el('button', {
+          type: 'button', class: 'today__close', 'aria-label': 'Close today\u2019s reading', 'aria-controls': 'today-card',
+          onclick: () => setOpen(false, true), html: icon('close'),
+        }))),
     el('div', { class: 'today__rule', 'aria-hidden': 'true' }),
     tabs, panel, actions);
 
@@ -237,7 +256,20 @@ async function todayCard(tr, navigate) {
   paintSave();
   paintAmen();
   show('verse');
-  return card;
+
+  const barBtn = el('button', {
+    type: 'button', class: 'today-bar__btn', 'aria-expanded': 'false', 'aria-controls': 'today-card',
+    onclick: () => setOpen(true, true),
+  },
+  el('span', { class: 'today-bar__text' },
+    el('span', { class: 'today-bar__title', text: 'Today\u2019s reading' }),
+    el('span', { class: 'today-bar__sub', text: `${verseRef}${hasAff ? ' \u00b7 Affirmation' : ''}` })),
+  el('span', { class: 'today-bar__icon', html: icon('chevronDown'), 'aria-hidden': 'true' }));
+  const bar = el('div', { class: 'today-bar' }, barBtn);
+  const wrap = el('div', { class: 'today-wrap' }, card, bar);
+  card.hidden = todayClosed();
+  bar.hidden = !card.hidden;
+  return wrap;
 }
 
 /* ---- the dashboard: a premium overview, revealed once the gate closes ----- */
