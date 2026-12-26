@@ -16,6 +16,8 @@ import * as studyView from './study-view.js';
 import * as plansView from './plans-view.js';
 import * as settingsView from './settings-view.js';
 import * as affirmationView from './affirmations.js';
+import * as dailyView from './daily-view.js';
+import * as audioView from './audio-view.js';
 
 const outlet = document.getElementById('outlet');
 const titleNode = document.getElementById('view-title');
@@ -141,8 +143,20 @@ async function route() {
       }
       case 'affirmation': {
         titleNode.textContent = 'Affirmation';
-        setNav('#/');
+        setNav('#/affirmation');
         await affirmationView.render(outlet, params, navigate, segments[1]);
+        break;
+      }
+      case 'daily': {
+        titleNode.textContent = 'Daily Word';
+        setNav('#/daily');
+        await dailyView.render(outlet, params, navigate);
+        break;
+      }
+      case 'audio': {
+        titleNode.textContent = 'Listen';
+        setNav('#/audio');
+        await audioView.render(outlet, params, navigate);
         break;
       }
       case 'settings': {
@@ -183,6 +197,7 @@ for (const item of navItems) {
 }
 document.getElementById('brand-btn')?.addEventListener('click', () => navigate('/'));
 document.getElementById('settings-btn')?.addEventListener('click', () => navigate('/settings'));
+document.getElementById('search-btn')?.addEventListener('click', () => navigate('/search'));
 document.getElementById('skip-link')?.addEventListener('click', () => {
   outlet.focus();
   outlet.scrollIntoView({ block: 'start' });

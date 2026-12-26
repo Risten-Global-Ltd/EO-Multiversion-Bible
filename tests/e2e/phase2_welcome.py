@@ -32,7 +32,7 @@ for cls, body in paras:
 ok('checked at least 12 paragraphs', checked >= 12, str(checked))
 heads = re.findall(r'<h[123][^>]*>(.*?)</h[123]>', w, flags=re.S)
 for h in heads:
-    t = squash(plain(h)); ok(f'heading is existing copy: {t}', t in pool or t in ('The EO Multiversion Bible', 'Five translations. One Scripture library.', 'The Word. Alive in You.'))
+    t = squash(plain(h)); ok(f'heading is existing copy: {t}', t in pool or t in ('The EO Multiversion Bible', 'Five translations. One Scripture library.', 'The Word. Alive in You.', 'Daily Word'))
 
 # 3. structure and assets
 ok('exactly one h1', len(re.findall(r'<h1[ >]', w)) == 1)

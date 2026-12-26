@@ -92,6 +92,29 @@ body.welcome .w-btn--line:hover { border-color: var(--gold); color: var(--gold);
 .w-device--phone { border-radius: 1.75rem; border-width: 4px; border-color: #1B2A48; background: #060B16; }
 .w-stage .w-device--phone { position: absolute; right: 4%; bottom: 0; width: 34%; max-width: 12rem; }
 
+/* Daily Word: full-bleed 16:9 photograph with live Scripture (text is never part of the image).
+ * Wide screens: the text sits on a scrim at the lower right so the open Bible stays clear.
+ * Phones: the photograph shows whole, and the verse sits on a navy panel directly beneath it. */
+.w-daily { position: relative; isolation: isolate; background: var(--midnight); color: var(--ivory); }
+.w-daily__media { position: relative; aspect-ratio: 16 / 10; }
+.w-daily__shade { display: none; }
+.w-daily__body { padding-top: 2.5rem; padding-bottom: 3rem; }
+body.welcome .w-daily h2 { margin: 0 0 1rem; font-size: var(--fs-16); font-family: var(--sans); font-weight: 700; letter-spacing: .02em; color: #E3C783; }
+.w-daily__verse { margin: 0; max-width: 44rem; }
+.welcome .w-daily__verse p { margin: 0; font-family: var(--serif); font-size: clamp(1.1875rem, .9rem + 1.2vw, 1.75rem); line-height: 1.5; color: var(--white); }
+.welcome .w-daily p.w-daily__ref { margin: 1rem 0 0; font-size: var(--fs-14); font-weight: 700; color: #E3C783; }
+.w-daily .w-actions { margin-top: 1.5rem; }
+@media (min-width: 48rem) {
+  .w-daily { aspect-ratio: 16 / 9; display: flex; align-items: flex-end; overflow: hidden; }
+  .w-daily__media { position: absolute; inset: 0; aspect-ratio: auto; z-index: -2; }
+  .w-daily__shade { display: block; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(to top, rgba(9,15,28,.62) 0%, rgba(9,15,28,.18) 30%, rgba(9,15,28,0) 52%),
+                linear-gradient(to left, rgba(9,15,28,.7) 0%, rgba(9,15,28,.5) 26%, rgba(9,15,28,0) 52%); }
+  .w-daily__body { padding-top: 0; padding-bottom: 3.5rem; }
+  .w-daily__col { width: min(27rem, 40%); margin-left: auto; }
+  .welcome .w-daily__verse p { text-shadow: 0 1px 14px rgba(0,0,0,.5); }
+}
+
 /* editorial lists */
 .w-section { padding: 4rem 0; }
 .w-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }

@@ -283,7 +283,6 @@ export async function render(outlet, params, navigate, which) {
   paintText(); paintSave(); paintNote(false);
   outlet.append(el('article', { class: 'aff-page' },
     el('p', { class: 'aff-page__label', text: isToday ? 'Today\u2019s affirmation' : 'Earlier affirmation' }),
-    el('p', { class: 'aff-page__eyebrow', 'aria-hidden': 'true', text: 'AFFIRMATION' }),
     el('h1', { class: 'aff-page__title', text: e.title }),
     textEl,
     panel,

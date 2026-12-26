@@ -9,6 +9,8 @@
  */
 import * as bible from './bible-engine.js';
 import * as settings from './settings.js';
+import * as study from './study.js';
+import { slotMedia } from './visual-slot.js';
 import { el, clear, icon, toast } from './ui.js';
 
 export const TESTAMENTS = {
@@ -25,6 +27,58 @@ export const TESTAMENTS = {
     span: 'Matthew to Revelation',
   },
 };
+
+/* The books in reading order, grouped the way people look for them. Names only; the text is never touched. */
+export const GROUPS = {
+  OT: [
+    { label: 'The Law', ids: ['GEN', 'EXO', 'LEV', 'NUM', 'DEU'] },
+    { label: 'History', ids: ['JOS', 'JDG', 'RUT', '1SA', '2SA', '1KI', '2KI', '1CH', '2CH', 'EZR', 'NEH', 'EST'] },
+    { label: 'Poetry and wisdom', ids: ['JOB', 'PSA', 'PRO', 'ECC', 'SNG'] },
+    { label: 'The major prophets', ids: ['ISA', 'JER', 'LAM', 'EZK', 'DAN'] },
+    { label: 'The minor prophets', ids: ['HOS', 'JOL', 'AMO', 'OBA', 'JON', 'MIC', 'NAM', 'HAB', 'ZEP', 'HAG', 'ZEC', 'MAL'] },
+  ],
+  NT: [
+    { label: 'The Gospels and Acts', ids: ['MAT', 'MRK', 'LUK', 'JHN', 'ACT'] },
+    { label: 'Letters of Paul', ids: ['ROM', '1CO', '2CO', 'GAL', 'EPH', 'PHP', 'COL', '1TH', '2TH', '1TI', '2TI', 'TIT', 'PHM'] },
+    { label: 'General letters', ids: ['HEB', 'JAS', '1PE', '2PE', '1JN', '2JN', '3JN', 'JUD'] },
+    { label: 'Revelation', ids: ['REV'] },
+  ],
+};
+
+const ago = (ts) => {
+  if (!ts) return '';
+  const mins = Math.round((Date.now() - ts) / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins} min ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs} hr ago`;
+  const days = Math.round(hrs / 24);
+  return days === 1 ? 'yesterday' : `${days} days ago`;
+};
+
+/** One testament as an editorial section: a slim image band, then the books in their groups. */
+function testamentSection(t, navigate, { link = true } = {}) {
+  const all = bible.booksIn(t.id);
+  const chapters = all.reduce((a, b) => a + b.chapters.length, 0);
+  const head = el('header', { class: `lib-head lib-head--${t.id.toLowerCase()}` });
+  slotMedia(t.id === 'OT' ? 'library-old-testament' : 'library-new-testament', { sizes: '(min-width: 62rem) 900px, 100vw', className: 'lib-head__media' })
+    .then((m) => head.prepend(m));
+  head.append(el('div', { class: 'lib-head__text' },
+    el('h2', { class: 'lib-head__name', id: `lib-${t.id}`, text: t.name }),
+    el('p', { class: 'lib-head__meta', text: `${all.length} books \u00b7 ${chapters} chapters \u00b7 ${t.span}` })));
+  const sec = el('section', { class: 'lib-test', 'aria-labelledby': `lib-${t.id}`, id: `testament-${t.id}` }, head);
+  const groups = el('div', { class: 'lib-groups' });
+  for (const g of GROUPS[t.id]) {
+    const books = g.ids.map((id) => bible.book(id)).filter(Boolean);
+    if (!books.length) continue;
+    groups.append(el('div', { class: 'lib-group' },
+      el('h3', { class: 'lib-group__name', text: g.label }),
+      el('div', { class: 'lib-group__books' }, ...books.map((b) => bookRow(b, navigate, false)))));
+  }
+  sec.append(groups);
+  if (link) sec.append(el('p', { class: 'lib-test__more' }, el('button', { class: 'lib-link', onclick: () => navigate(`#/library/${t.id}`) }, `Open the ${t.name} on its own page`)));
+  return sec;
+}
 
 export function render(host, params, navigate) {
   host.className = 'view';
@@ -135,7 +189,7 @@ function bookRow(b, navigate, showTestamentTag) {
 const noMatches = (query) => el('div', { class: 'empty', style: 'margin-top:1rem' },
   `No book matches “${query}”.`);
 
-/* ---- level 1: the two testaments ------------------------------------------ */
+/* ---- level 1: the whole Bible, both testaments on one page ----------------- */
 function renderHome(host, navigate) {
   document.title = 'Bible · EO Multiversion Bible';
 
@@ -143,37 +197,34 @@ function renderHome(host, navigate) {
     el('p', { class: 'eyebrow', text: 'The Bible' }),
     el('h1', { class: 'page-title', text: 'Sixty-six books' })));
 
-  const testamentSection = el('div', {});
-  const list = el('div', { class: 'stack' });
-  for (const t of [TESTAMENTS.OT, TESTAMENTS.NT]) {
-    const books = bible.booksIn(t.id);
-    const chapters = books.reduce((a, b) => a + b.chapters.length, 0);
-    list.append(el('button', {
-      class: 'card testament',
-      onclick: () => navigate(`#/library/${t.id}`),
-    },
-      el('span', { class: 'testament__body' },
-        el('span', { class: 'testament__name', text: t.name }),
-        el('span', { class: 'testament__blurb', text: t.blurb }),
-        el('span', { class: 'testament__meta',
-                     text: `${books.length} books · ${chapters} chapters · ${t.span}` })
-      ),
-      el('span', { class: 'testament__go', html: icon('chevronRight') })
-    ));
+  /* Continue reading: only a real saved position, never an invented one. */
+  const pos = study.position();
+  if (pos && bible.book(pos.bookId)) {
+    const t = bible.getTranslation(pos.translation);
+    host.append(el('button', { class: 'lib-continue', onclick: () => navigate(`#/read/${pos.translation}/${pos.bookId}/${pos.chapter}`) },
+      el('span', { class: 'lib-continue__text' },
+        el('span', { class: 'lib-continue__label', text: 'Continue reading' }),
+        el('span', { class: 'lib-continue__ref', text: bible.formatRef(pos.bookId, pos.chapter) }),
+        el('span', { class: 'lib-continue__meta', text: `${t.abbr} \u00b7 ${ago(pos.at)}` })),
+      el('span', { class: 'lib-continue__go', html: icon('chevronRight') })));
   }
-  testamentSection.append(list);
+
+  const sections = el('div', { class: 'lib-sections' });
+  sections.append(testamentSection(TESTAMENTS.OT, navigate), testamentSection(TESTAMENTS.NT, navigate));
 
   const results = el('div', { class: 'books', style: 'margin-top:1rem' });
   const allBooks = bible.books();
 
+  const jump = el('div', { class: 'lib-jump', role: 'group', 'aria-label': 'Jump to a testament' },
+    ...['OT', 'NT'].map((id) => el('button', {
+      class: 'lib-jump__btn', text: TESTAMENTS[id].name,
+      onclick: () => document.getElementById(`testament-${id}`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }),
+    })));
+
   function paint(query) {
-    if (!query.trim()) {
-      testamentSection.hidden = false;
-      results.hidden = true;
-      return;
-    }
-    testamentSection.hidden = true;
-    results.hidden = false;
+    const on = !query.trim();
+    sections.hidden = !on; jump.hidden = !on; results.hidden = on;
+    if (on) return;
     clear(results);
     const found = allBooks.filter((b) => matches(b, query));
     if (!found.length) { results.append(noMatches(query)); return; }
@@ -186,8 +237,8 @@ function renderHome(host, navigate) {
   }
 
   host.append(el('p', { class: 'eyebrow', style: 'margin:1.25rem 0 .5rem', text: 'Find a book' }));
-  host.append(filterBox('Find a book — try “genesis” or “rom”', paint, openBest));
-  host.append(testamentSection, results);
+  host.append(filterBox('Find a book \u2014 try \u201cgenesis\u201d or \u201crom\u201d', paint, openBest));
+  host.append(jump, sections, results);
   results.hidden = true;
 
   host.append(el('p', { class: 'eyebrow', style: 'margin:2rem 0 .5rem', text: 'Version' }));
@@ -212,12 +263,16 @@ function renderBooks(host, testament, navigate) {
   const books = bible.booksIn(testament);
   const list = el('div', { class: 'books' });
   const empty = el('div', {});
+  const grouped = testamentSection(t, navigate, { link: false });
+  grouped.querySelector('.lib-head')?.remove();
 
   function paint(query) {
-    clear(list);
+    const on = !query.trim();
+    grouped.hidden = !on; list.hidden = on;
+    clear(list); clear(empty);
+    if (on) return;
     const found = books.filter((b) => matches(b, query));
-    if (!found.length) { clear(empty); empty.append(noMatches(query)); return; }
-    clear(empty);
+    if (!found.length) { empty.append(noMatches(query)); return; }
     for (const b of found) list.append(bookRow(b, navigate, false));
   }
 
@@ -228,7 +283,7 @@ function renderBooks(host, testament, navigate) {
 
   host.append(el('p', { class: 'eyebrow', style: 'margin:1.25rem 0 .5rem', text: 'Find a book' }));
   host.append(filterBox(`Find a book in the ${t.name}`, paint, openBest));
-  host.append(list, empty);
+  host.append(grouped, list, empty);
   paint('');
 
   host.append(el('p', { class: 'eyebrow', style: 'margin:2rem 0 .5rem', text: 'Version' }));

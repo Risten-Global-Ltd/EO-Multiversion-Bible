@@ -14,7 +14,7 @@ const SERIF = "'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Palatin
 const DISPLAY = "'Playfair Display', 'Source Serif 4', Georgia, serif";
 const SANS = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 
-function wrap(ctx, text, maxWidth) {
+function wrapPara(ctx, text, maxWidth) {
   const lines = []; let line = '';
   for (const word of String(text).split(/\s+/).filter(Boolean)) {
     const test = line ? `${line} ${word}` : word;
@@ -22,6 +22,18 @@ function wrap(ctx, text, maxWidth) {
   }
   if (line) lines.push(line);
   return lines;
+}
+
+/* Paragraph breaks in the manuscript (a blank line) become a blank line on the card. */
+function wrap(ctx, text, maxWidth) {
+  const out = [];
+  for (const para of String(text).split(/\n\s*\n/)) {
+    const lines = wrapPara(ctx, para, maxWidth);
+    if (!lines.length) continue;
+    if (out.length) out.push('');
+    out.push(...lines);
+  }
+  return out;
 }
 
 /** Lay the card out for a given size, returning the height and a function that draws it. */

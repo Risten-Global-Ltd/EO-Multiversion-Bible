@@ -13,29 +13,9 @@ import * as store from './storage.js';
 import * as audio from './audio.js';
 import * as keep from './affirmation-study.js';
 import * as daily from './affirmations.js';
+import { DAILY, dayOfYear, dayIndex, cleanVerse, stripPsalmTitle } from './daily-verse.js';
 import { el, clear, icon, toast, shareText, MONOGRAM } from './ui.js';
-
-/* A rota of references, not text. The verse itself is always read from the
-   chosen translation's own file. */
-const DAILY = [
-  ['PSA', 23, 1], ['JHN', 3, 16], ['PRO', 3, 5], ['ISA', 40, 31], ['ROM', 8, 28],
-  ['PHP', 4, 13], ['JOS', 1, 9], ['MAT', 6, 33], ['PSA', 46, 1], ['JER', 29, 11],
-  ['HEB', 11, 1], ['GAL', 5, 22], ['PSA', 119, 105], ['1CO', 13, 4], ['EPH', 2, 8],
-  ['MAT', 11, 28], ['PSA', 27, 1], ['ROM', 12, 2], ['ISA', 41, 10], ['2CO', 5, 17],
-  ['PRO', 16, 3], ['JAS', 1, 5], ['PSA', 34, 8], ['COL', 3, 23], ['1PE', 5, 7],
-  ['MIC', 6, 8], ['PSA', 91, 1], ['JHN', 14, 6], ['ROM', 5, 8], ['LAM', 3, 22],
-  ['ECC', 3, 1], ['MAT', 5, 16], ['PSA', 51, 10], ['HEB', 12, 1], ['1JN', 4, 19],
-  ['PSA', 121, 1], ['PRO', 18, 10], ['ACT', 1, 8], ['GAL', 2, 20], ['PHP', 4, 6],
-  ['DEU', 31, 6], ['PSA', 139, 14], ['MRK', 12, 30], ['ROM', 15, 13], ['1TH', 5, 16],
-  ['JOB', 19, 25], ['PSA', 103, 2], ['ISA', 53, 5], ['LUK', 6, 31], ['2TI', 1, 7],
-];
-
-const dayOfYear = () => {
-  const d = new Date();
-  const start = Date.UTC(d.getFullYear(), 0, 0);
-  return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - start) / 86400000);
-};
-const dayIndex = () => dayOfYear() % DAILY.length;
+import { slotMedia } from './visual-slot.js';
 
 /** "Thursday 24th December" */
 function longDate(d = new Date()) {
@@ -51,21 +31,6 @@ let affirmationsPromise = null;
 const loadAffirmations = () => (affirmationsPromise ||= fetch('data/affirmations.json')
   .then((r) => (r.ok ? r.json() : []))
   .catch(() => []));
-
-/* Webster's marks supplied words in [square brackets]; a reading card looks
-   better without them. */
-const cleanVerse = (t) => String(t || '').replace(/[\[\]]/g, '');
-
-/* In some translations a Psalm's heading ("To the chief Musician… A Psalm of
-   David.") is printed as part of verse 1. The heading is not the verse, so
-   the Today card shows only what follows it. */
-const TITLE_LEAD = /^(?:To the chief Musician[^.]*\.\s*)?(?:(?:A |An |Maschil|Michtam|Shiggaion|Al-taschith)[^.]*\.\s*)?/;
-const stripPsalmTitle = (t, bookId, verse) => {
-  if (bookId === 'PSA') t = t.replace(/^[A-Z]{3,6}\.\s+(?=[A-Z])/, ''); // Psalm 119's Hebrew letter headings
-  if (bookId !== 'PSA' || verse !== 1) return t;
-  const rest = t.replace(TITLE_LEAD, '');
-  return rest.length > 20 ? rest : t;
-};
 
 /* ---- Today ----------------------------------------------------------------
  * Keyed to the device's local calendar date, not a session. The storage key
@@ -218,6 +183,7 @@ async function todayCard(tr, navigate) {
   function show(which) {
     if (which !== current) { audio.stop(); resetListen(); }
     current = which;
+    card.classList.toggle('today--photo', which === 'verse'); // the affirmation is never set over an image
     tabVerse.setAttribute('aria-selected', String(which === 'verse'));
     tabAff?.setAttribute('aria-selected', String(which === 'aff'));
     panel.setAttribute('aria-labelledby', which === 'verse' ? 'tab-verse' : 'tab-aff');
@@ -263,6 +229,11 @@ async function todayCard(tr, navigate) {
     el('div', { class: 'today__rule', 'aria-hidden': 'true' }),
     tabs, panel, actions);
 
+  /* Daily Word backdrop: a replaceable slot (photograph when supplied, brand artwork until then). */
+  const shade = el('div', { class: 'today__shade', 'aria-hidden': 'true' });
+  card.prepend(shade);
+  slotMedia('daily-word-app', { sizes: '(min-width: 62rem) 920px, 100vw', className: 'today__media' }).then((m) => card.prepend(m));
+
   paintSave();
   paintAmen();
   show('verse');
@@ -276,6 +247,7 @@ async function buildDashboard(tr, navigate) {
   dashboard.append(heroCard(tr, navigate));
   dashboard.append(testamentCards(navigate));
   dashboard.append(statGrid(navigate));
+  dashboard.append(moreLinks(navigate));
   dashboard.append(recentSection(navigate));
   dashboard.append(el('div', { class: 'ad-slot', 'data-slot': 'home', 'aria-hidden': 'true', hidden: true },
     el('span', { class: 'ad-footnote__label', text: 'Advertisement' }),
@@ -317,6 +289,15 @@ function heroCard(tr, navigate) {
     el('div', { class: 'dash-hero__meta', text: pos ? `${t.abbr} · ${relative(pos.at)}` : `${t.abbr} · The Gospel of John` }),
     el('span', { class: 'dash-hero__go', html: icon('chevronRight') })
   );
+}
+
+/* Search, plans and study are not in the phone's five-tab bar, so Home keeps them one tap away. */
+function moreLinks(navigate) {
+  const row = el('div', { class: 'more-links' });
+  for (const [label, ico, route] of [['Search', 'search', '#/search'], ['Reading plans', 'calendar', '#/plans'], ['Study', 'bookmark', '#/study'], ['Settings', 'settings', '#/settings']]) {
+    row.append(el('button', { class: 'more-link', onclick: () => navigate(route) }, el('span', { html: icon(ico), 'aria-hidden': 'true' }), el('span', { text: label })));
+  }
+  return el('section', { class: 'more', 'aria-label': 'More' }, row);
 }
 
 const STAT_META = {

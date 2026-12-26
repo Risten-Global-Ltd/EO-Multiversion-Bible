@@ -115,7 +115,7 @@ try:
         ok('translation button has a descriptive name', 'Change translation' in (pg.locator('.topbar button[aria-label*="Change translation"]').first.get_attribute('aria-label') or ''))
 
         # ---- library names contain their visible text --------------------------------
-        go('#/library'); pg.wait_for_selector('.testament')
+        go('#/library'); pg.wait_for_selector('.lib-test')
         bad = pg.evaluate("""() => [...document.querySelectorAll('button,a,[role=button]')].filter(e => {
             const l = (e.getAttribute('aria-label')||'').trim().toLowerCase(); if (!l) return false;
             const t = (e.innerText||'').trim().toLowerCase().replace(/\\s+/g,' ');
@@ -123,7 +123,7 @@ try:
         }).map(e => e.getAttribute('aria-label'))""")
         ok('library: no label that omits visible text', not bad, str(bad[:3]))
         go('#/library/OT'); pg.wait_for_selector('.book-row')
-        ok('book rows read "Genesis GEN 50 chapters"', pg.locator('.book-row').first.inner_text().split() == ['Genesis', 'GEN', '50', 'chapters'] or
+        ok('book rows read "Genesis GEN 50 chapters"', pg.locator('.book-row').first.inner_text().split() in (['Genesis', 'GEN', '50', 'chapters'], ['Genesis', '50', 'chapters']) or
            re.sub(r'\s+', ' ', pg.locator('.book-row').first.evaluate("e=>e.textContent")).strip() .startswith('Genesis GEN 50'))
         pg.locator('.book-row').first.click(); pg.wait_for_selector('.book-link')
         ok('book link reads its own visible text', pg.locator('.book-link').get_attribute('aria-label') is None)

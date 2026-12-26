@@ -45,7 +45,7 @@ const appUrl = (tr, b, n) => `/#/read/${tr}/${b.id}/${n}`;
 
 /* ---- shared page shell ------------------------------------------------------ */
 const NAV = [['/', 'Open the app'], ['/bible', 'Bible'], ['/translations', 'Translations'], ['/how-to-use', 'How to use'], ['/about', 'About']];
-function page({ path, title, description, body, type = 'website', bodyClass = 'doc', mainClass = 'doc__main', topbar = null, preload = [] }) {
+function page({ path, title, description, body, type = 'website', bodyClass = 'doc', mainClass = 'doc__main', topbar = null, preload = [], scripts = [] }) {
   const url = SITE + path;
   return `<!DOCTYPE html>
 <html lang="en-GB" data-theme="day">
@@ -79,6 +79,7 @@ ${body}
 <p>${esc(APP_NAME)} is free to read, with five public-domain English translations. Scripture text is in the public domain.</p>
 <p><a href="/legal/privacy">Privacy</a> · <a href="/legal/terms">Terms</a> · <a href="/legal/licences">Scripture licensing</a> · <a href="/legal/faq">FAQ</a> · <a href="mailto:admin@risten.co.uk">Contact</a></p>
 </footer>
+${scripts.map((u) => `<script type="module" src="${u}"></script>`).join('\n')}
 </body>
 </html>
 `;
@@ -242,6 +243,16 @@ const first = (t) => (t.includes('. ') ? t.slice(0, t.indexOf('. ') + 1) : t);
 const monogram = readFileSync(join(ROOT, 'assets/eo-monogram.svg'), 'utf8').trim().replace(' role="img" aria-label="EO"', ' aria-hidden="true" focusable="false"');
 const SHOW = (name, w, h) => ({ src: `/assets/showcase/${name}-${w[0]}.webp`, srcset: w.map((x) => `/assets/showcase/${name}-${x}.webp ${x}w`).join(', '), width: w[w.length - 1], height: h });
 const img = (name, widths, h, sizes, alt, { eager = false } = {}) => { const o = SHOW(name, widths, h); return `<img src="${o.src}" srcset="${o.srcset}" sizes="${sizes}" width="${widths[0]}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${esc(alt)}">`; };
+const SLOTS = JSON.parse(readFileSync(join(ROOT, 'data/visual-assets.json'), 'utf8')).slots;
+/* A visual slot: the supplied photograph as a responsive <img>, or the original brand artwork when still pending. */
+const slotImg = (id, sizes, { eager = false } = {}) => {
+  const s = SLOTS[id];
+  if (!s || s.status !== 'supplied') return '';
+  const set = s.widths.map((w) => `/${s.file}-${w}.${s.ext} ${w}w`).join(', ');
+  return `<img src="/${s.file}-${s.widths[Math.min(1, s.widths.length - 1)]}.${s.ext}" srcset="${set}" sizes="${sizes}" width="${s.w}" height="${s.h}" alt="${esc(s.alt)}" style="object-position:${s.focal}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+};
+const psaBook = canon.find((b) => b.id === 'PSA');
+const dailyFallback = verseOf('webster', 'PSA', 23, 1);
 const welcomeTop = `<header class="w-top">
 <div class="w-top__in">
 <a class="w-top__brand" href="/welcome" aria-label="${esc(APP_NAME)}, home">${monogram}<span>${esc(APP_NAME)}</span></a>
@@ -263,6 +274,16 @@ const welcomeBody = `<section class="w-hero" aria-labelledby="w-title">
 <div class="w-device w-device--phone">${img('affirmation-mobile', [390, 780], 844, '(min-width: 64rem) 190px, 34vw', 'The app on a phone: a daily affirmation set in a large serif on ivory, under a Playfair Display title, with the bottom navigation bar.', { eager: true })}</div>
 </div>
 </div>
+</section>
+<section class="w-daily" aria-labelledby="w-daily-h">
+<div class="slot ${SLOTS['daily-word-sunrise']?.status === 'supplied' ? '' : 'slot--art'} w-daily__media" data-slot="daily-word-sunrise">${slotImg('daily-word-sunrise', '100vw')}</div>
+<div class="w-daily__shade" aria-hidden="true"></div>
+<div class="w-inner w-daily__body"><div class="w-daily__col">
+<h2 id="w-daily-h">Daily Word</h2>
+<blockquote class="w-daily__verse"><p id="w-daily-text">${esc(dailyFallback)}</p></blockquote>
+<p class="w-daily__ref" id="w-daily-ref">${esc(psaBook.name)} 23:1 · ${esc(TRANSLATION.label)}</p>
+<p class="w-actions"><a class="w-btn w-btn--primary" href="/">Read in the app</a></p>
+</div></div>
 </section>
 <section class="w-section w-section--trs">
 <div class="w-inner w-split">
@@ -307,6 +328,7 @@ emit('/welcome', {
   mainClass: 'welcome__main',
   topbar: welcomeTop,
   preload: ['playfair-display.woff2', 'manrope.woff2'],
+  scripts: ['/js/welcome-daily.js'],
   body: welcomeBody,
 });
 

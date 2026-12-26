@@ -1,0 +1,147 @@
+{
+  "_comment": "Replaceable visual slots. Drop an approved image at the listed path (name-WIDTH.ext for each width) and set status to 'supplied'. A slot with status 'pending' shows the original navy and gold artwork instead, so no component changes when a photo arrives.",
+  "slots": {
+    "daily-word-sunrise": {
+      "status": "supplied",
+      "file": "assets/photo/daily-word-sunrise",
+      "ext": "webp",
+      "widths": [
+        640,
+        1024,
+        1600
+      ],
+      "w": 1600,
+      "h": 900,
+      "ratio": "16:9",
+      "focal": "50% 62%",
+      "overlay": "bottom",
+      "alt": "A Bible lies open on a rock above a wooded valley at sunrise, with mist in the hollows.",
+      "placement": "/welcome, Daily Word section directly below the product showcase",
+      "composition": "Open Bible in the lower left third, sun on the horizon near the centre, clear sky and tree canopy for a bottom-weighted text overlay."
+    },
+    "daily-word-app": {
+      "status": "pending",
+      "file": "assets/photo/daily-word-app",
+      "ext": "webp",
+      "widths": [
+        640,
+        1024,
+        1600
+      ],
+      "w": 1600,
+      "h": 900,
+      "ratio": "16:9 (also cropped to 4:5 on phones)",
+      "focal": "50% 40%",
+      "overlay": "bottom",
+      "alt": "",
+      "placement": "In-app Today screen, behind today's verse",
+      "composition": "Calm natural landscape (still water, dawn hills or open sky). Keep the lower 45% quiet and darker so the verse is legible. Different image from the welcome page."
+    },
+    "daily-word-night": {
+      "status": "pending",
+      "file": "assets/photo/daily-word-night",
+      "ext": "webp",
+      "widths": [
+        640,
+        1024,
+        1600
+      ],
+      "w": 1600,
+      "h": 900,
+      "ratio": "16:9",
+      "focal": "50% 45%",
+      "overlay": "bottom",
+      "alt": "",
+      "placement": "In-app Today screen in the Midnight appearance (optional, falls back to daily-word-app)",
+      "composition": "Night sky over still water or hills, deep navy tones with a warm gold horizon glow."
+    },
+    "library-old-testament": {
+      "status": "pending",
+      "file": "assets/photo/library-old-testament",
+      "ext": "webp",
+      "widths": [
+        640,
+        1024,
+        1600
+      ],
+      "w": 1800,
+      "h": 750,
+      "ratio": "12:5",
+      "focal": "50% 50%",
+      "overlay": "left",
+      "alt": "",
+      "placement": "Bible Library, Old Testament band",
+      "composition": "Ancient landscape: desert dawn, olive grove or stone hills. Warm gold light. Quiet on the left third for the heading."
+    },
+    "library-new-testament": {
+      "status": "pending",
+      "file": "assets/photo/library-new-testament",
+      "ext": "webp",
+      "widths": [
+        640,
+        1024,
+        1600
+      ],
+      "w": 1800,
+      "h": 750,
+      "ratio": "12:5",
+      "focal": "50% 50%",
+      "overlay": "left",
+      "alt": "",
+      "placement": "Bible Library, New Testament band",
+      "composition": "Galilee-style shoreline or a hillside at first light. Clear sky. Quiet on the left third for the heading."
+    },
+    "audio-listen": {
+      "status": "pending",
+      "file": "assets/photo/audio-listen",
+      "ext": "webp",
+      "widths": [
+        640,
+        1024,
+        1600
+      ],
+      "w": 1600,
+      "h": 900,
+      "ratio": "16:9",
+      "focal": "50% 50%",
+      "overlay": "bottom",
+      "alt": "",
+      "placement": "Audio player artwork, behind the reading controls",
+      "composition": "Peaceful dusk landscape with a soft horizon; no people, no text."
+    },
+    "welcome-closing": {
+      "status": "pending",
+      "file": "assets/photo/welcome-closing",
+      "ext": "webp",
+      "widths": [
+        1024,
+        1600,
+        2400
+      ],
+      "w": 2400,
+      "h": 1000,
+      "ratio": "12:5",
+      "focal": "50% 50%",
+      "overlay": "bottom",
+      "alt": "",
+      "placement": "/welcome, closing verse section",
+      "composition": "Wide panoramic sky or mountain ridge at golden hour. Different image from the other slots."
+    },
+    "social-card": {
+      "status": "pending",
+      "file": "assets/photo/social-card",
+      "ext": "jpg",
+      "widths": [
+        1200
+      ],
+      "w": 1200,
+      "h": 630,
+      "ratio": "1.91:1",
+      "focal": "50% 50%",
+      "overlay": "none",
+      "alt": "",
+      "placement": "Open Graph / social share image",
+      "composition": "Brand-led: navy ground, gold arc, a single photographic element. Leave the centre third clear for the title."
+    }
+  }
+}
