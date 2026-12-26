@@ -19,7 +19,7 @@ HOME = ('', '#/', '#')
 try:
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for label, vp, mob in (('phone', {'width': 390, 'height': 844}, True), ('small', {'width': 320, 'height': 640}, True), ('desktop', {'width': 1440, 'height': 900}, False)):
+        for label, vp, mob in (('phone', {'width': 390, 'height': 844}, True), ('phone375', {'width': 375, 'height': 667}, True), ('phone360', {'width': 360, 'height': 740}, True), ('small', {'width': 320, 'height': 640}, True), ('desktop', {'width': 1440, 'height': 900}, False)):
             ctx = b.new_context(viewport=vp, is_mobile=mob, has_touch=mob, locale='en-GB', service_workers='block')
             pg = ctx.new_page(); errs = []
             pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -29,6 +29,9 @@ try:
             if label != 'small':
                 ok(f'[{label}] Home: the whole "EO Bibles" wordmark sits inside the button', pg.evaluate("(()=>{const b=document.getElementById('brand-btn').getBoundingClientRect(),w=document.querySelector('.topbar__word').getBoundingClientRect();return w.width>40&&w.left>=b.left&&w.right<=b.right+1})()"))
             ok(f'[{label}] Home: accessible name', pg.get_attribute('#brand-btn', 'aria-label') == 'EO Bibles, go to Home')
+            cen = pg.evaluate("(()=>{const b=document.getElementById('brand-btn').getBoundingClientRect();const t=document.getElementById('translation-btn').getBoundingClientRect();const v=[...document.querySelectorAll('#search-btn,#settings-btn')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect());return {mid:(b.left+b.right)/2,vw:document.documentElement.clientWidth,clearL:b.left-t.right,clearR:v.length?Math.min(...v.map(x=>x.left))-b.right:99}})()")
+            ok(f'[{label}] Home: brand is centred in the header', abs(cen['mid'] - cen['vw'] / 2) <= 1.5, str(cen))
+            ok(f'[{label}] Home: brand clear of Webster pill and search/settings', cen['clearL'] >= 2 and cen['clearR'] >= 2, str(cen))
             # tap on the wordmark itself (not only the logo)
             pg.evaluate("window.scrollTo(0, 400)"); pg.wait_for_timeout(200)
             y0 = pg.evaluate('window.scrollY')

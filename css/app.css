@@ -1921,3 +1921,17 @@ html[data-view='home'] .topbar__spacer { display: none; }
   html[data-view]:not([data-view='home']) .topbar__title { font-size: .9375rem; min-width: 4.75rem; }
   html[data-view]:not([data-view='home']) .topbar .topbar__tr { padding-inline: .6rem; }
 }
+
+/* Home header: Webster pill left, brand centred on the screen, search + settings right */
+html[data-view='home'] .topbar {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: .25rem; row-gap: 0;
+}
+html[data-view='home'] .topbar > * { grid-row: 1; }
+html[data-view='home'] .topbar__tr { grid-column: 1; justify-self: start; }
+html[data-view='home'] .topbar__brand { grid-column: 2; justify-self: center; flex: none; padding: 0 .25rem; gap: .4rem; }
+html[data-view='home'] .topbar__word { font-size: 1.25rem; }
+html[data-view='home'] .topbar__search { grid-column: 3; justify-self: end; margin-right: calc(var(--target) + .125rem); }
+html[data-view='home'] .topbar__settings { grid-column: 3; justify-self: end; }
+@media (min-width: 62rem) { html[data-view='home'] .topbar__search { margin-right: 0; } }
+@media (max-width: 24rem) { html[data-view='home'] .topbar__word { font-size: 1.0625rem; } html[data-view='home'] .topbar__brand { gap: .3rem; } }
+@media (max-width: 22.4rem) { html[data-view='home'] .topbar__word { display: none; } }
