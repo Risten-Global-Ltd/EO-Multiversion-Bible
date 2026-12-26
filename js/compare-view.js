@@ -65,7 +65,7 @@ export async function render(host, { bookId, chapter, verse, t }, navigate) {
         },
       }));
     }
-    grid.append(el('div', { class: 'cmp__head', role: 'row' }, el('span', { class: 'cmp__n', role: 'columnheader', 'aria-label': 'Verse' }),
+    grid.append(el('div', { class: 'cmp__head', role: 'row' }, el('span', { class: 'cmp__n', role: 'columnheader' }, el('span', { class: 'sr-only', text: 'Verse' })),
       ...trs.map((tr) => el('span', { class: 'cmp__th', role: 'columnheader' }, el('strong', { text: tr.abbr }), el('span', { text: tr.name })))));
     for (let i = 0; i < count; i += 1) {
       const n = i + 1;
@@ -75,13 +75,13 @@ export async function render(host, { bookId, chapter, verse, t }, navigate) {
           const text = byId.get(tr.id)?.[i];
           return el('p', { class: `cmp__cell${text ? '' : ' is-missing'}`, role: 'cell', dataset: { tr: tr.abbr }, text: text || (byId.get(tr.id) ? 'Not included in this translation.' : 'Not available offline yet.') });
         }),
-        el('button', {
+        el('span', { class: 'cmp__act', role: 'cell' }, el('button', {
           type: 'button', class: 'cmp__copy', 'aria-label': `Copy verse ${n} in every shown translation`,
           onclick: async () => {
             const body = trs.map((tr) => `${tr.abbr}: ${byId.get(tr.id)?.[i] || '\u2014'}`).join('\n\n');
             toast(await copyText(`${ref}:${n}\n\n${body}`) ? 'Verse copied' : 'Could not copy');
           },
-        }, el('span', { html: icon('copy'), 'aria-hidden': 'true' })));
+        }, el('span', { html: icon('copy'), 'aria-hidden': 'true' }))));
       grid.append(row);
     }
   };
