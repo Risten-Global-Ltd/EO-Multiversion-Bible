@@ -8,6 +8,7 @@ import * as mini from './mini-player.js';
 import * as ads from './ads.js';
 import * as reminders from './reminders.js';
 import { openGoTo } from './goto-picker.js';
+import * as backStack from './back-stack.js';
 import { el, clear, icon, toast } from './ui.js';
 
 import * as home from './home.js';
@@ -52,11 +53,33 @@ function syncAddressBar() {
   }
 }
 
-const navigate = (target) => {
-  currentRoute = normalise(target);
+const groupOf = (r) => String(r).replace(/^#?\/?/, '').split(/[/?]/)[0] || 'home';
+
+/* Every move remembers the screen it left, so Back can return to it. Chapter-to-chapter moves
+   in the Reader (and Compare) do not add steps, and going to the place Back would lead is a step back. */
+const navigate = (target, opts = {}) => {
+  const next = normalise(target);
+  if (next !== currentRoute) {
+    const from = groupOf(currentRoute); const to = groupOf(next);
+    if (to === 'home' || opts.fresh) backStack.reset();
+    else if (from === to && (from === 'read' || from === 'compare')) { /* browsing chapters */ }
+    else if (backStack.peek()?.route === next) backStack.pop();
+    else backStack.push(currentRoute, window.scrollY);
+  }
+  currentRoute = next;
   syncAddressBar();
-  route();
+  return route();
 };
+
+async function goBack() {
+  const e = backStack.pop();
+  if (!e) return;
+  currentRoute = e.route;
+  syncAddressBar();
+  await route();
+  window.scrollTo(0, e.y || 0);
+}
+backStack.register(goBack);
 
 function parse() {
   const [pathPart, queryPart] = currentRoute.replace(/^\//, '').split('?');
@@ -210,7 +233,7 @@ function setNav(target) {
 }
 
 for (const item of navItems) {
-  item.addEventListener('click', () => navigate(item.dataset.route));
+  item.addEventListener('click', () => navigate(item.dataset.route, { fresh: true }));
 }
 /* The brand is the way Home from anywhere; on Home itself it brings the page back to the top. */
 document.getElementById('brand-btn')?.addEventListener('click', () => {
@@ -276,6 +299,7 @@ setInterval(newDayCheck, 30000);
 window.addEventListener('hashchange', () => {
   const fromBar = normalise(location.hash || '/');
   if (fromBar !== currentRoute) {
+    backStack.reset(); // an address-bar change is a fresh start, not a step
     currentRoute = fromBar;
     route();
   }

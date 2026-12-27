@@ -2,6 +2,7 @@
  * One chapter, several translations side by side: parallel columns on wide screens, each verse stacked with its
  * translation labels on phones. Choose which translations to show (at least two), step through chapters, and
  * copy a verse in every shown translation. Scripture is always inserted as text, never as markup. */
+import { backButton } from './back-stack.js';
 import * as bible from './bible-engine.js';
 import * as settings from './settings.js';
 import { el, clear, icon, toast, copyText } from './ui.js';
@@ -25,6 +26,8 @@ export async function render(host, { bookId, chapter, verse, t }, navigate) {
   const prev = bible.step(bookId, chapter, -1); const next = bible.step(bookId, chapter, 1);
   const go = (s) => navigate(`#/compare/${s.bookId}/${s.chapter}`);
 
+  const backTop = backButton('backstrip__btn');
+  if (backTop) host.append(el('div', { class: 'backstrip' }, backTop));
   host.append(el('header', { class: 'band cmpview__band' },
     el('p', { class: 'eyebrow', text: 'Compare translations' }),
     el('h1', { class: 'page-title', text: ref }),

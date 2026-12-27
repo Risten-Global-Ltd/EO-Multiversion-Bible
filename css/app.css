@@ -1971,3 +1971,17 @@ html[data-view='home'] .topbar__settings { grid-column: 3; justify-self: end; }
 @media (max-width: 21.99rem) {
   html[data-view]:not([data-view='home']) .topbar__title { font-size: .875rem; padding-right: .25rem; }
 }
+
+/* Back to the previous page: a slim strip above the chapter and a button after the last verse */
+.backstrip { margin: calc(var(--sp-2) * -1) 0 var(--sp-2); }
+.backstrip__btn, .backend__btn {
+  display: inline-flex; align-items: center; gap: .25rem; min-height: var(--target); padding: 0 var(--sp-3) 0 var(--sp-2);
+  background: transparent; border: 0; border-radius: var(--radius-ctl); color: var(--accent);
+  font: 600 var(--fs-14)/1.2 var(--sans); cursor: pointer; text-align: left;
+}
+.backstrip__btn svg, .backend__btn svg { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.backstrip__btn:hover, .backend__btn:hover { text-decoration: underline; text-underline-offset: .2em; }
+.backstrip__btn:focus-visible, .backend__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.backend { display: flex; justify-content: center; margin-top: var(--sp-3); }
+.backend__btn { border: 1px solid var(--rule); background: var(--surface); padding: 0 var(--sp-4) 0 var(--sp-3); }
+.cmpview .backstrip { margin: 0 0 var(--sp-2); }

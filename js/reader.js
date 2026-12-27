@@ -14,6 +14,7 @@ import { openCrossReferences } from './cross-refs-view.js';
 import { openTranslationPicker } from './version-picker.js';
 import { openGoTo } from './goto-picker.js';
 import { openShare } from './share-sheet.js';
+import { backButton } from './back-stack.js';
 import * as picture from './affirmation-image.js';
 
 let state = null;      // { translation, bookId, chapter, focusVerse }
@@ -83,6 +84,8 @@ export async function render(host, { translation, bookId, chapter, verse, autoLi
 
   clear(inner);
   const listenBridge = { onJump: null };
+  const backTop = backButton('backstrip__btn');
+  if (backTop) inner.append(el('div', { class: 'backstrip' }, backTop));
   inner.append(chapterPlate(data, translation));
   inner.append(readerTools(data, navigate, autoListen, listenBridge));
   // The hint every verse points at (aria-describedby). It sits beside the Scripture, never inside it,
@@ -91,6 +94,8 @@ export async function render(host, { translation, bookId, chapter, verse, autoLi
     scriptureBody(data, listenBridge));
   inner.append(footnoteAdSlot());
   inner.append(chapterNav(navigate));
+  const backEnd = backButton('backend__btn');
+  if (backEnd) inner.append(el('div', { class: 'backend' }, backEnd));
 
   attachRailTracking();
   attachSwipe(host);
