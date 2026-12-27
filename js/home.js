@@ -19,15 +19,6 @@ import { openShare } from './share-sheet.js';
 import * as picture from './affirmation-image.js';
 import { slotMedia } from './visual-slot.js';
 
-/** "Thursday 24th December" */
-function longDate(d = new Date()) {
-  const n = d.getDate();
-  const suffix = (n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
-  const weekday = d.toLocaleDateString('en-GB', { weekday: 'long' });
-  const month = d.toLocaleDateString('en-GB', { month: 'long' });
-  return `${weekday} ${n}${suffix} ${month}`;
-}
-
 /* The affirmations are original text, one is shown per day. */
 let affirmationsPromise = null;
 const loadAffirmations = () => (affirmationsPromise ||= fetch('data/affirmations.json')
@@ -46,18 +37,6 @@ const markAmen = () => store.set('dailyVerseSeen', localDateKey());
 /* The card can be folded away for the rest of the day (device calendar), and returns tomorrow. */
 const todayClosed = () => store.get('todayClosed', null) === localDateKey();
 const setTodayClosed = (on) => store.set('todayClosed', on ? localDateKey() : null);
-
-function greeting() {
-  const mode = settings.get('greetingMode');
-  if (mode === 'morning') return 'Good morning';
-  if (mode === 'afternoon') return 'Good afternoon';
-  if (mode === 'evening') return 'Good evening';
-  const h = new Date().getHours();
-  if (h < 5) return 'Good evening';
-  if (h < 12) return 'Good morning';
-  if (h < 18) return 'Good afternoon';
-  return 'Good evening';
-}
 
 export async function render(host, params, navigate) {
   host.className = 'view';
@@ -254,9 +233,7 @@ async function todayCard(tr, navigate) {
   const stage = el('div', { class: 'hx-stage' },
     el('div', { class: 'hx-shade', 'aria-hidden': 'true' }),
     el('div', { class: 'hx-top' },
-      el('div', { class: 'hx-hello' },
-        el('h2', { class: 'today__greeting', id: 'today-greeting', text: `${greeting()}.` }),
-        el('p', { class: 'today__date', text: longDate() })),
+      el('h2', { class: 'sr-only', id: 'today-greeting', text: 'Today' }),
       el('div', { class: 'today__tools' },
         themeToggle(),
         el('button', {

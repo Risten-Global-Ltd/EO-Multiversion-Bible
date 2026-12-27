@@ -173,15 +173,14 @@ try:
                 return r.width < 24 || r.height < 24 }).map(e => (e.getAttribute('aria-label')||e.innerText||e.className).slice(0,30))""")
             ok(f'{route}: no target under 24x24 px (WCAG 2.5.8)', not small, str(small[:4]))
 
-        # ---- greeting at 200% text on the smallest phone, whatever the time of day ------------
+        # ---- headline and tools at 200% text on the smallest phone ------------------------------
         small = b.new_context(viewport={'width': 320, 'height': 800}, service_workers='block', locale='en-GB')
         small.add_init_script("try{localStorage.setItem('eo.bible.v1.gate','x')}catch(e){}")
-        sp = small.new_page(); sp.goto(URL + 'index.html'); sp.wait_for_selector('.today__greeting')
+        sp = small.new_page(); sp.goto(URL + 'index.html'); sp.wait_for_selector('.hx-title')
         sp.evaluate("document.documentElement.style.fontSize='200%'")
-        sp.evaluate("document.querySelector('.today__greeting').textContent='Good afternoon.'")   # the longest greeting
         sp.wait_for_timeout(300)
-        g = sp.evaluate("(()=>{const g=document.querySelector('.today__greeting').getBoundingClientRect(),c=document.querySelector('.today').getBoundingClientRect();return [g.right,c.right,document.documentElement.scrollWidth,innerWidth]})()")
-        ok('longest greeting stays inside the Today card at 200% text, 320 px', g[0] <= g[1] + 0.5 and g[2] <= g[3], str(g))
+        g = sp.evaluate("(()=>{const g=document.querySelector('.hx-title').getBoundingClientRect(),c=document.querySelector('.today').getBoundingClientRect();return [g.right,c.right,document.documentElement.scrollWidth,innerWidth]})()")
+        ok('headline stays inside the Today card at 200% text, 320 px', g[0] <= g[1] + 0.5 and g[2] <= g[3], str(g))
         small.close()
 
         # ---- desktop: the side rail is a vertical, labelled list that starts under the top bar ----

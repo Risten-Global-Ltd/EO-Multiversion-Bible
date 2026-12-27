@@ -1996,3 +1996,30 @@ html[data-view='home'] .topbar__settings { grid-column: 3; justify-self: end; }
 #dashboard .hx-gate__shade { background: linear-gradient(180deg, rgba(9,15,28,0) 25%, rgba(9,15,28,.9) 100%); }
 @media (max-width: 22rem) { #dashboard .hx-gate .testament__name { font-size: 1.125rem; } }
 @media (min-width: 40rem) { #dashboard .hx-gate { aspect-ratio: 2 / 1; max-height: 14rem; } #dashboard .hx-gate .testament__name { font-size: 1.5rem; } }
+
+/* Home, one screen: no greeting or date. The sun/moon and close buttons stack beside the headline. */
+@media (max-width: 39.99rem) {
+  #dashboard .today--photo .hx-top { position: absolute; top: .5rem; right: .625rem; z-index: 2; display: block; }
+  #dashboard .today--photo .today__tools { flex-direction: column; gap: .375rem; order: 0; }
+  #dashboard .today--photo .hx-stage { min-height: 9.25rem; padding: .75rem 3.5rem 3rem; justify-content: center; }
+  #dashboard .today--photo .hx-title { margin-top: 0; }
+}
+@media (min-width: 40rem) {
+  #dashboard .today--photo .hx-top { position: absolute; top: 1rem; right: 1.25rem; z-index: 2; display: block; }
+  #dashboard .today--photo .today__tools { flex-direction: row; order: 0; }
+}
+#dashboard .today:not(.today--photo) .hx-top { display: flex; justify-content: flex-end; }
+#dashboard .hx-ctas { margin-top: .625rem; }
+#dashboard .hx-cta { min-height: 3.75rem; padding-block: .4rem; gap: .25rem; }
+#dashboard .hx-cta__icon svg { width: 1.2rem; height: 1.2rem; }
+#dashboard .continue { padding: .5rem 0; }
+#dashboard .hx-browse { margin-top: 1rem; }
+#dashboard .hx-h { margin-bottom: .5rem; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); }
+#dashboard .hx-gate { aspect-ratio: auto; min-height: 6.75rem; }
+@media (min-width: 40rem) { #dashboard .hx-gate { aspect-ratio: 2 / 1; min-height: 0; } }
+@media (max-width: 22rem) {
+  #dashboard .today--photo .hx-stage { padding-inline: 3.5rem; min-height: 8.5rem; }
+  #dashboard .today--photo .hx-title { font-size: 2.375rem; }
+  #dashboard .today__tabs { gap: 1rem; flex-wrap: nowrap; }
+  #dashboard .today__tab { font-size: .6875rem; letter-spacing: .09em; white-space: nowrap; }
+}
