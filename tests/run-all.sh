@@ -31,6 +31,7 @@ run "brand returns home"     python3 tests/e2e/phase10_brand_home.py .
 run "share as image     "     python3 tests/e2e/phase11_share_image.py .
 run "reader share image  "     python3 tests/e2e/phase12_reader_share_image.py .
 run "back to previous     "     python3 tests/e2e/phase13_back.py .
+run "compact gateways      "     python3 tests/e2e/phase14_gates.py .
 git checkout -q sitemap.xml 2>/dev/null || true   # the page build rewrites the tracked sitemap
 [ $fail -eq 0 ] && echo "== EVERYTHING PASSED ==" || echo "== FAILURES ABOVE =="
 exit $fail
