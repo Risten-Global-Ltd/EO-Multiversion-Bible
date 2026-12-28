@@ -26,9 +26,9 @@ try:
       ok(f'{theme}: Continue/Start reading is on the first screen', hero <= navtop, f'{hero} <= {navtop}')
       tst = pg.evaluate("document.querySelector('.hx-browse').getBoundingClientRect().top")
       ok(f'{theme}: Browse the Bible heading starts on the first screen', tst < navtop - 4, f'{tst} < {navtop}')
-      # copy unchanged: greeting, tabs, actions
+      # copy unchanged: tabs, actions (the greeting was removed from Home on purpose)
       txt = pg.evaluate("document.querySelector('.today').innerText")
-      for w in ('Good', 'Today\u2019s Scripture', 'Affirmation', 'Amen', 'The Word.', 'Alive in You.'):
+      for w in ('Today\u2019s Scripture', 'Affirmation', 'Amen', 'The Word.', 'Alive in You.'):
         ok(f'{theme}: Today card still shows "{w}"', w.lower() in txt.lower())
       before_tab = txt
       pg.click('.today__tab[aria-selected="false"]'); pg.wait_for_timeout(200)

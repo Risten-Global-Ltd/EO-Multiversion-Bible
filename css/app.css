@@ -2023,3 +2023,11 @@ html[data-view='home'] .topbar__settings { grid-column: 3; justify-self: end; }
   #dashboard .today__tabs { gap: 1rem; flex-wrap: nowrap; }
   #dashboard .today__tab { font-size: .6875rem; letter-spacing: .09em; white-space: nowrap; }
 }
+
+/* Affirmation body text is justified (last line of each paragraph stays left). Automatic hyphenation
+   (page language is en-GB) keeps the word gaps even on narrow phones. */
+.aff-page__text,
+#dashboard .today__text--aff {
+  text-align: justify; text-align-last: left; text-justify: inter-word;
+  hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 3; overflow-wrap: break-word;
+}

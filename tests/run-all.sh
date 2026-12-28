@@ -33,6 +33,7 @@ run "reader share image  "     python3 tests/e2e/phase12_reader_share_image.py .
 run "back to previous     "     python3 tests/e2e/phase13_back.py .
 run "compact gateways      "     python3 tests/e2e/phase14_gates.py .
 run "one-screen home        "     python3 tests/e2e/phase15_one_screen.py .
+run "justified affirmations  "     python3 tests/e2e/phase16_justify.py .
 git checkout -q sitemap.xml 2>/dev/null || true   # the page build rewrites the tracked sitemap
 [ $fail -eq 0 ] && echo "== EVERYTHING PASSED ==" || echo "== FAILURES ABOVE =="
 exit $fail
